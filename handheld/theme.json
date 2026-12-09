@@ -133,8 +133,7 @@
           "children": [
             {"type": "button", "w": 110, "h": 44, "font_size": 18, "label": "BACK", "on_click": "set_state:play"},
             {"type": "spacer", "flex": 1},
-            {"type": "button", "w": 120, "h": 44, "font_size": 18, "label": "COLOUR", "on_click": "cycle_theme"},
-            {"type": "button", "w": 160, "h": 44, "font_size": 18, "label": "NEXT THEME", "on_click": "sys:cycle_theme"}
+            {"type": "button", "w": 120, "h": 44, "font_size": 18, "label": "COLOUR", "on_click": "cycle_theme"}
           ]
         },
         {

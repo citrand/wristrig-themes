@@ -116,8 +116,7 @@
             },
             {"type": "spacer", "flex": 1},
             {"type": "button", "w": 100, "h": 40, "shape": "pill", "label": "Sleep", "on_click": "set_state:sleep"},
-            {"type": "button", "w": 136, "h": 40, "shape": "pill", "label": "Next colour", "on_click": "cycle_theme"},
-            {"type": "button", "w": 136, "h": 40, "shape": "pill", "label": "Next theme", "on_click": "sys:cycle_theme"}
+            {"type": "button", "w": 136, "h": 40, "shape": "pill", "label": "Next colour", "on_click": "cycle_theme"}
           ]
         },
         {"type": "settings_panel", "h": 420, "tab_position": "top", "tab_style": "pill", "layout": "list"}

@@ -10,22 +10,29 @@ Each theme is a single `theme.json` rendered by the WristRig core. No code runs 
 Each theme starts from a situation or a look instead of a list of widgets, so they differ in shape
 as well as colour.
 
-| Folder | Name | Who it is for |
-|---|---|---|
-| `instant/` | Instant | Anyone who wants to wear a favourite picture. An instant-photo print with the time written in the white margin. |
-| `tape/` | Tape | Streetwear and sticker looks. A black label with a huge clock, off-white stickers and strips of masking tape. |
-| `nightlight/` | Nightlight | People who sleep in VR. Huge dim red digits on nothing, and one button to wake the rest up. |
-| `booth/` | Booth | Music listeners and club worlds. The playing track, a big transport and the volume in front of a club backdrop. Needs the Media app. |
-| `on-air/` | On Air | Streamers. A tally sign, stream and record buttons, scene switching and the session clock. Needs the OBS Remote app. |
-| `ticket/` | Ticket | Lovers of paper goods. A boarding-pass stub whose tear-off end holds the buttons; apps and settings print out below as a receipt. |
-| `charm/` | Charm | Cute avatars and pastel outfits. A round charm trimmed with lace and a ribbon bow. |
-| `handheld/` | Handheld | Retro-game fans. A chunky coloured shell with a pea-green LCD. |
+| Folder | Name | Made for | Who it is for |
+|---|---|---|---|
+| `band/` | Band | wrist | Sporty outfits and people who move a lot. A rubber sports band with the time in huge digits, the headset battery as a ring and two round buttons. |
+| `cuff/` | Cuff | wrist | Dresses and smart outfits. A polished metal cuff with the time engraved in it; the cut stones at both ends are the buttons. |
+| `gauge/` | Gauge | wrist | Techwear, military and sci-fi looks. A round instrument in a knurled bezel; the outer ring is the headset battery. |
+| `charm/` | Charm | wrist or world | Cute avatars and pastel outfits. A round charm trimmed with lace and a ribbon bow. |
+| `ticket/` | Ticket | world (wide enough for the wrist, but its small print is hard to read there) | Lovers of paper goods. A boarding-pass stub whose tear-off end holds the buttons; apps and settings print out below as a receipt. |
+| `instant/` | Instant | world, or held up in the hand | Anyone who wants to wear favourite pictures. An instant-photo print with the time written in the white margin. |
+| `tape/` | Tape | world | Streetwear and sticker looks. A black label with a huge clock, off-white stickers and strips of masking tape. |
+| `nightlight/` | Nightlight | world (bedside) or head | People who sleep in VR. Huge dim red digits on nothing, and one button to wake the rest up. |
+| `booth/` | Booth | world | Music listeners and club worlds. The playing track, a big transport and the volume in front of a club backdrop. Needs the Media app. |
+| `on-air/` | On Air | world or head | Streamers. A tally sign, stream and record buttons, scene switching and the session clock. Needs the OBS Remote app. |
+| `handheld/` | Handheld | world, or held in the hand | Retro-game fans. A chunky coloured shell with a pea-green LCD. |
 
-All eight need **WristRig 0.1.10 or later**: their settings view is sized for the five fixed tabs
+The three wrist themes are short and wide (or a compact face) with few, large targets, because
+they are read at arm's length at about 14 cm wide. Their apps and settings open as floating
+windows instead of crowding the face.
+
+All of them need **WristRig 0.1.10 or later**: their settings view is sized for the five fixed tabs
 of the settings panel introduced in that version, and they use free placement (0.1.7+).
 
 Every theme has five colour presets. The settings view of each theme has a **Next colour** button
-to step through them and a **Next theme** button to step through the installed themes.
+to step through them.
 
 ### Pictures
 
@@ -33,10 +40,14 @@ Several themes are built around PNG files that sit next to `theme.json` (`instan
 `booth/backdrop.png`, `ticket/ticket.png`, `charm/lace.png` and so on). All of them were drawn for
 this repository by `scripts/make_art.py`; none is a photograph or third-party artwork.
 
-To use your own picture, replace the file and keep its name, for example put a square picture at
-`themes/instant/photo.png`. WristRig stretches a picture to the box the theme gives it (it does
-not crop), so keep the proportions of the file you replace. Pictures are drawn only when WristRig
-renders with the GPU, which is the default.
+To use your own picture, replace the file and keep its name. WristRig stretches a picture to the
+box the theme gives it (it does not crop), so keep the proportions of the file you replace.
+Pictures are drawn only when WristRig renders with the GPU, which is the default.
+
+**Instant** shows a slideshow: put square `.png` / `.jpg` pictures into `themes/instant/photos/`
+and it shows one at random and changes it every minute (`interval_secs` on the image node).
+This needs a WristRig version with folder pictures (newer than 0.1.12); older versions show
+`instant/photo.png` instead.
 
 ## Getting a theme into WristRig
 
@@ -52,8 +63,7 @@ https://raw.githubusercontent.com/citrand/wristrig-themes/main/registry.json
 
 **Straight from a checkout (to try a theme before it is released).** Copy the theme's folder,
 for example `instant/`, into the `themes` folder next to `wristrig.exe`, so that
-`themes/instant/theme.json` exists (with its pictures beside it). Then pick it under Settings → Display → Theme, or step to it
-with a theme's **Next theme** button. If it is not in the list yet, restart WristRig.
+`themes/instant/theme.json` exists (with its pictures beside it). Then pick it under Settings → Display → Theme. If it is not in the list yet, restart WristRig.
 
 **By hand from a release.** Download `wristrig-theme-<id>.zip` from the
 [latest release](https://github.com/citrand/wristrig-themes/releases/latest), unpack it into a folder

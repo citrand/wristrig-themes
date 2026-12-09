@@ -179,8 +179,7 @@
             },
             {"type": "spacer", "flex": 1},
             {"type": "button", "w": 90, "h": 40, "label": "Deck", "on_click": "set_state:deck"},
-            {"type": "button", "w": 146, "h": 40, "label": "Next colour", "on_click": "cycle_theme"},
-            {"type": "button", "w": 140, "h": 40, "label": "Next theme", "on_click": "sys:cycle_theme"}
+            {"type": "button", "w": 146, "h": 40, "label": "Next colour", "on_click": "cycle_theme"}
           ]
         },
         {"type": "settings_panel", "h": 420, "tab_position": "left", "tab_style": "rect", "layout": "list"}

@@ -107,8 +107,7 @@
             { "type": "text", "w": 110, "text": "{time.hhmm}", "size": 32, "color": "#f2f0e9ff" },
             { "type": "spacer", "flex": 1 },
             { "type": "button", "w": 100, "h": 40, "label": "HOME", "on_click": "set_state:home" },
-            { "type": "button", "w": 160, "h": 40, "label": "NEXT COLOUR", "on_click": "cycle_theme" },
-            { "type": "button", "w": 150, "h": 40, "label": "NEXT THEME", "on_click": "sys:cycle_theme" }
+            { "type": "button", "w": 160, "h": 40, "label": "NEXT COLOUR", "on_click": "cycle_theme" }
           ]
         },
         { "type": "settings_panel", "h": 420, "tab_position": "left", "tab_style": "rect", "layout": "list" }

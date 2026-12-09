@@ -105,7 +105,6 @@
                 {"type": "text", "w": 260, "text": "RECEIPT  /  SETTINGS", "size": 15, "font": "mono"},
                 {"type": "spacer", "flex": 1},
                 {"type": "button", "w": 150, "h": 38, "label": "NEXT COLOUR", "on_click": "cycle_theme"},
-                {"type": "button", "w": 140, "h": 38, "label": "NEXT THEME", "on_click": "sys:cycle_theme"},
                 {"type": "button", "w": 120, "h": 38, "label": "TEAR OFF", "on_click": "set_state:stub"}
               ]
             },

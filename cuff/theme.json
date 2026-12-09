@@ -1,0 +1,138 @@
+{
+  "schema_version": 3,
+  "id": "cuff",
+  "name": "Cuff",
+  "version": "1.0.0",
+  "author": "WristRig Contributors",
+  "license": "MIT",
+  "description": "A piece of jewellery for the wrist: a polished metal cuff with the time engraved in it and a cut stone at each end. The stones are the buttons; apps and settings open as floating windows.",
+  "tags": ["wrist", "jewellery", "light"],
+  "min_wristrig_version": "0.1.10",
+  "anchor": "top",
+  "animation": {"transition_ms": 220, "hover_ms": 120, "window_open": "scale_fade", "window_open_ms": 220, "window_close": "reverse", "easing": "in_out"},
+  "canvas": {"width": 700, "height": 210, "transparent": true},
+  "style": {"corner_radius": 22.0, "button_radius": 22.0, "glass_sheen": false, "toggle_style": "pill", "bg_color": "#fbf5e6f8", "surface_color": "#f1e6c8ff", "border_color": "#b8935a90", "button_bg": "#ffffffff", "button_hover_bg": "#fff0c8ff", "text_color": "#4a3418ff", "muted_color": "#8a7350ff", "success_color": "#3f8f5fff", "danger_color": "#c8442eff"},
+  "floating_frame": {"card": "bg", "border": "border", "radius": 22.0, "padding": 14.0, "shadow": false, "close_button_shape": "pill", "default_width_meters": 0.42, "default_distance_meters": 0.65, "default_curvature": 0.05},
+  "default_state": "face",
+  "icon_style": "none",
+  "default_color": "ruby",
+  "colors": {
+    "ruby": {"label": "Ruby", "accent": "#c2185bff"},
+    "emerald": {"label": "Emerald", "accent": "#0f8a5fff"},
+    "sapphire": {"label": "Sapphire", "accent": "#1f4fd8ff"},
+    "amethyst": {"label": "Amethyst", "accent": "#7b3fc4ff"},
+    "onyx": {"label": "Onyx", "accent": "#2b2b33ff"}
+  },
+  "root": {
+    "type": "col",
+    "padding": 0,
+    "children": [
+      {"type": "state_switch"}
+    ]
+  },
+  "states": {
+    "face": {
+      "type": "col",
+      "w": 700,
+      "h": 210,
+      "children": [
+        {"type": "image", "x": 10, "y": 10, "w": 680, "h": 190, "src": "cuff.png"},
+        {"type": "text", "x": 164, "y": 34, "w": 270, "text": "{time.hhmm}", "size": 104, "color": "#fff8e0c0"},
+        {"type": "text", "x": 162, "y": 32, "w": 270, "text": "{time.hhmm}", "size": 104, "color": "#4a3418ff"},
+        {"type": "text", "x": 434, "y": 70, "w": 112, "text": "{time.date}", "size": 18, "font": "mono", "color": "#4a3418ff"},
+        {"type": "text", "x": 434, "y": 98, "w": 112, "text": "HMD {vr.hmd_battery}", "size": 18, "font": "mono", "color": "#4a3418ff"},
+        {"type": "col", "x": 34, "y": 49, "w": 112, "h": 112, "card": "accent", "border": "none", "radius": 56, "solid": true},
+        {"type": "image", "x": 34, "y": 49, "w": 112, "h": 112, "src": "gem.png"},
+        {"type": "button", "x": 34, "y": 49, "w": 112, "h": 112, "shape": "circle", "borderless": true, "label": " ", "on_click": "toggle_window:apps"},
+        {"type": "text", "x": 64, "y": 90, "w": 60, "text": "Apps", "size": 24, "color": "#ffffffff"},
+        {"type": "col", "x": 554, "y": 49, "w": 112, "h": 112, "card": "accent", "border": "none", "radius": 56, "solid": true},
+        {"type": "image", "x": 554, "y": 49, "w": 112, "h": 112, "src": "gem.png"},
+        {"type": "button", "x": 554, "y": 49, "w": 112, "h": 112, "shape": "circle", "borderless": true, "label": " ", "on_click": "toggle_window:settings"},
+        {"type": "text", "x": 592, "y": 90, "w": 50, "text": "Set", "size": 24, "color": "#ffffffff"}
+      ]
+    }
+  },
+  "windows": {
+    "apps": {
+      "width_meters": 0.5,
+      "distance_meters": 0.6,
+      "curvature": 0.04,
+      "canvas": {"width": 780, "height": 560, "transparent": true},
+      "default_state": "main",
+      "root": {
+        "type": "col",
+        "padding": 14,
+        "gap": 10,
+        "card": "bg",
+        "border": "border",
+        "radius": 24,
+        "children": [
+          {
+            "type": "row",
+            "h": 52,
+            "gap": 10,
+            "align": "center",
+            "children": [
+              {"type": "text", "w": 200, "text": " Apps", "size": 24},
+              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "accent"},
+              {"type": "spacer", "flex": 1},
+              {"type": "button", "w": 120, "h": 48, "shape": "pill", "font_size": 18, "label": "Close", "on_click": "close_window:apps"}
+            ]
+          },
+          {"type": "state_switch"}
+        ]
+      },
+      "states": {
+        "main": {
+          "type": "col",
+          "gap": 10,
+          "children": [
+            {"type": "widget_embed", "empty_text": "Turn on Media in Settings to get music buttons here."},
+            {"type": "widget_grid", "h": 216, "columns": 4, "rows": 2, "title": "Apps", "empty_text": "No apps turned on yet."},
+            {"type": "list", "h": 140, "title": "Notifications", "items_key": "notifications.items", "empty_text": "No notifications yet."}
+          ]
+        }
+      }
+    },
+    "settings": {
+      "width_meters": 0.5,
+      "distance_meters": 0.6,
+      "curvature": 0.04,
+      "canvas": {"width": 780, "height": 560, "transparent": true},
+      "default_state": "main",
+      "root": {
+        "type": "col",
+        "padding": 14,
+        "gap": 10,
+        "card": "bg",
+        "border": "border",
+        "radius": 24,
+        "children": [
+          {
+            "type": "row",
+            "h": 52,
+            "gap": 10,
+            "align": "center",
+            "children": [
+              {"type": "text", "w": 200, "text": " Settings", "size": 24},
+              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "accent"},
+              {"type": "spacer", "flex": 1},
+              {"type": "button", "w": 170, "h": 48, "shape": "pill", "font_size": 18, "label": "Next colour", "on_click": "cycle_theme"},
+              {"type": "button", "w": 120, "h": 48, "shape": "pill", "font_size": 18, "label": "Close", "on_click": "close_window:settings"}
+            ]
+          },
+          {"type": "state_switch"}
+        ]
+      },
+      "states": {
+        "main": {
+          "type": "col",
+          "gap": 10,
+          "children": [
+            {"type": "settings_panel", "h": 440, "tab_position": "top", "tab_style": "underline", "layout": "list"}
+          ]
+        }
+      }
+    }
+  }
+}

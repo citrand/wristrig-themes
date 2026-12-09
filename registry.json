@@ -3,11 +3,62 @@
   "themes": [
     {
       "kind": "theme",
+      "id": "band",
+      "name": "Band",
+      "version": "1.0.0",
+      "author": "citrand",
+      "description": "A sports band for the wrist: a wide rubber strap with the time in huge digits, the headset battery as a ring and two big round buttons. Apps and settings open as floating windows so the strap stays clear.",
+      "release_notes": "First release.",
+      "tags": [
+        "wrist",
+        "sport",
+        "dark"
+      ],
+      "min_wristrig_version": "0.1.10",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-band.zip",
+      "sha256": ""
+    },
+    {
+      "kind": "theme",
+      "id": "cuff",
+      "name": "Cuff",
+      "version": "1.0.0",
+      "author": "citrand",
+      "description": "A piece of jewellery for the wrist: a polished metal cuff with the time engraved in it and a cut stone at each end. The stones are the buttons; apps and settings open as floating windows.",
+      "release_notes": "First release.",
+      "tags": [
+        "wrist",
+        "jewellery",
+        "light"
+      ],
+      "min_wristrig_version": "0.1.10",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-cuff.zip",
+      "sha256": ""
+    },
+    {
+      "kind": "theme",
+      "id": "gauge",
+      "name": "Gauge",
+      "version": "1.0.0",
+      "author": "citrand",
+      "description": "A wrist instrument: a compact round face inside a knurled bezel, with the headset battery as the outer ring and both controllers as bars. Two wide keys under it open apps and settings as floating windows.",
+      "release_notes": "First release.",
+      "tags": [
+        "wrist",
+        "instrument",
+        "dark"
+      ],
+      "min_wristrig_version": "0.1.10",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-gauge.zip",
+      "sha256": ""
+    },
+    {
+      "kind": "theme",
       "id": "instant",
       "name": "Instant",
       "version": "1.0.0",
       "author": "citrand",
-      "description": "An instant-film print on your wrist: your favourite picture fills the frame and the time is written in the white margin under it. Replace photo.png with your own square picture.",
+      "description": "An instant-film print on your wrist: your favourite picture fills the frame and the time is written in the white margin under it. Drop your own square pictures into the photos folder and it shows one at random, changing every minute.",
       "release_notes": "First release.",
       "tags": [
         "photo",

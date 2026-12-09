@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "author": "WristRig Contributors",
   "license": "MIT",
-  "description": "An instant-film print on your wrist: your favourite picture fills the frame and the time is written in the white margin under it. Replace photo.png with your own square picture.",
+  "description": "An instant-film print on your wrist: your favourite picture fills the frame and the time is written in the white margin under it. Drop your own square pictures into the photos folder and it shows one at random, changing every minute.",
   "tags": ["photo", "light", "portrait"],
   "min_wristrig_version": "0.1.10",
   "anchor": "center",
@@ -60,6 +60,7 @@
       "h": 562,
       "children": [
         { "type": "image", "x": 0, "y": 0, "w": 440, "h": 440, "src": "photo.png" },
+        { "type": "image", "x": 0, "y": 0, "w": 440, "h": 440, "src": "photos", "interval_secs": 60 },
         { "type": "text", "x": 0, "y": 438, "w": 170, "text": "{time.hhmm}", "size": 60, "color": "text" },
         { "type": "text", "x": 180, "y": 458, "w": 258, "text": "{time.date}", "size": 16, "font": "mono", "color": "accent" },
         { "type": "text", "x": 180, "y": 482, "w": 258, "text": "HMD {vr.hmd_battery}  L {vr.left_battery}  R {vr.right_battery}", "size": 12, "font": "mono", "color": "muted" },
@@ -96,8 +97,7 @@
           "children": [
             { "type": "button", "w": 96, "h": 40, "shape": "pill", "label": "Photo", "on_click": "set_state:photo" },
             { "type": "spacer", "flex": 1 },
-            { "type": "button", "w": 136, "h": 40, "shape": "pill", "label": "Next colour", "on_click": "cycle_theme" },
-            { "type": "button", "w": 136, "h": 40, "shape": "pill", "label": "Next theme", "on_click": "sys:cycle_theme" }
+            { "type": "button", "w": 136, "h": 40, "shape": "pill", "label": "Next colour", "on_click": "cycle_theme" }
           ]
         },
         { "type": "settings_panel", "h": 440, "tab_position": "top", "tab_style": "underline", "layout": "list" }

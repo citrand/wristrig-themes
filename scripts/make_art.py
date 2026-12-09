@@ -78,6 +78,83 @@ def instant_photo():
     print("instant/photo.png  880x880")
 
 
+def _save_photo(img, name):
+    path = ROOT / "instant" / "photos" / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.convert("RGB").save(path, optimize=True)
+    print(f"instant/photos/{name}  {img.size[0]}x{img.size[1]}")
+
+
+def instant_photos():
+    """Placeholder pictures for the Instant slideshow. Drop your own into instant/photos/."""
+    w = h = 660
+    # 1: the dusk picture, smaller
+    (ROOT / "instant" / "photos").mkdir(parents=True, exist_ok=True)
+    Image.open(ROOT / "instant" / "photo.png").resize((w, h), Image.LANCZOS).save(ROOT / "instant" / "photos" / "01-dusk.png", optimize=True)
+    print("instant/photos/01-dusk.png  660x660")
+    # 2: noon sea with a sail
+    rnd = random.Random(11)
+    img = vgradient(w, h, [(0, (58, 140, 226)), (0.55, (170, 220, 250)), (0.56, (30, 120, 170)), (1, (12, 60, 110))]).convert("RGBA")
+    d = ImageDraw.Draw(img)
+    d.ellipse([70, 60, 170, 160], fill=(255, 250, 220, 255))
+    for cx, cy, r in [(430, 130, 46), (480, 120, 60), (540, 136, 42), (240, 220, 30), (275, 212, 40), (315, 224, 28)]:
+        d.ellipse([cx - r, cy - r * 0.6, cx + r, cy + r * 0.6], fill=(255, 255, 255, 235))
+    for _ in range(90):
+        x, y = rnd.randrange(w), rnd.randrange(int(h * 0.58), h)
+        ln = rnd.randrange(10, 46)
+        d.line([x, y, x + ln, y], fill=(255, 255, 255, rnd.randrange(40, 130)), width=2)
+    d.polygon([(330, 250), (330, 372), (420, 372)], fill=(255, 255, 255, 255))
+    d.polygon([(322, 270), (322, 372), (262, 372)], fill=(255, 120, 90, 255))
+    d.polygon([(250, 380), (440, 380), (410, 404), (280, 404)], fill=(60, 40, 40, 255))
+    _save_photo(img, "02-sea.png")
+    # 3: night city
+    rnd = random.Random(23)
+    img = vgradient(w, h, [(0, (8, 10, 34)), (0.7, (40, 30, 90)), (1, (120, 60, 120))]).convert("RGBA")
+    d = ImageDraw.Draw(img)
+    for _ in range(120):
+        x, y = rnd.randrange(w), rnd.randrange(int(h * 0.5))
+        d.point((x, y), fill=(255, 255, 240, rnd.randrange(90, 255)))
+    d.ellipse([470, 70, 560, 160], fill=(250, 240, 210, 255))
+    x = 0
+    while x < w:
+        bw = rnd.randrange(44, 96)
+        top = rnd.randrange(int(h * 0.32), int(h * 0.72))
+        d.rectangle([x, top, x + bw - 4, h], fill=(14, 14, 30, 255))
+        for wy in range(top + 10, h - 8, 18):
+            for wx in range(x + 8, x + bw - 12, 14):
+                if rnd.random() < 0.45:
+                    d.rectangle([wx, wy, wx + 6, wy + 9], fill=rnd.choice([(255, 214, 120, 255), (255, 240, 190, 255), (120, 220, 255, 255)]))
+        x += bw
+    _save_photo(img, "03-city.png")
+    # 4: balloons over a meadow
+    rnd = random.Random(31)
+    img = vgradient(w, h, [(0, (120, 196, 250)), (0.7, (226, 244, 252)), (0.71, (120, 190, 90)), (1, (50, 130, 60))]).convert("RGBA")
+    d = ImageDraw.Draw(img)
+    for cx, cy, r, col in [(180, 200, 78, (240, 80, 90)), (400, 130, 58, (250, 190, 60)), (520, 270, 46, (140, 100, 230)), (300, 330, 34, (60, 180, 170))]:
+        d.ellipse([cx - r, cy - r, cx + r, cy + r * 1.15], fill=col + (255,))
+        d.ellipse([cx - r * 0.45, cy - r, cx + r * 0.45, cy + r * 1.15], fill=tuple(min(255, c + 40) for c in col) + (255,))
+        d.line([cx - r * 0.5, cy + r * 1.0, cx - r * 0.14, cy + r * 1.5], fill=(70, 50, 40, 255), width=2)
+        d.line([cx + r * 0.5, cy + r * 1.0, cx + r * 0.14, cy + r * 1.5], fill=(70, 50, 40, 255), width=2)
+        d.rectangle([cx - r * 0.16, cy + r * 1.5, cx + r * 0.16, cy + r * 1.72], fill=(120, 80, 50, 255))
+    for _ in range(260):
+        x, y = rnd.randrange(w), rnd.randrange(int(h * 0.74), h)
+        d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=rnd.choice([(255, 255, 255, 255), (255, 220, 90, 255), (250, 140, 170, 255)]))
+    _save_photo(img, "04-balloons.png")
+    # 5: snowy peaks
+    rnd = random.Random(41)
+    img = vgradient(w, h, [(0, (250, 170, 150)), (0.5, (250, 220, 200)), (1, (200, 220, 250))]).convert("RGBA")
+    d = ImageDraw.Draw(img)
+    for px, py, half, col in [(150, 250, 260, (110, 120, 170)), (470, 180, 300, (80, 92, 150)), (330, 330, 240, (56, 66, 120))]:
+        d.polygon([(px, py), (px - half, h), (px + half, h)], fill=col + (255,))
+        d.polygon([(px, py), (px - half * 0.22, py + (h - py) * 0.22), (px - half * 0.05, py + (h - py) * 0.17), (px + half * 0.08, py + (h - py) * 0.25), (px + half * 0.22, py + (h - py) * 0.22)], fill=(255, 255, 255, 255))
+    d.rectangle([0, int(h * 0.86), w, h], fill=(244, 248, 255, 255))
+    for x in range(20, w, 52):
+        x += rnd.randrange(-14, 14)
+        base = h * 0.9 + rnd.randrange(-10, 20)
+        d.polygon([(x, base - 70), (x - 20, base), (x + 20, base)], fill=(30, 70, 70, 255))
+    _save_photo(img, "05-peaks.png")
+
+
 def tape_strip(path, w, h, angle, tint, seed):
     """A strip of masking tape with torn ends, drawn at an angle."""
     rnd = random.Random(seed)
@@ -277,8 +354,86 @@ def nightlight_moon():
     finish(img, w, h, "nightlight/moon.png")
 
 
+def cuff_body():
+    """Polished champagne-metal cuff with rolled edges for the Cuff theme."""
+    w, h = 680, 190
+    rnd = random.Random(5)
+    metal = vgradient(w * SS, h * SS, [(0, (255, 248, 226)), (0.08, (224, 200, 150)), (0.2, (246, 232, 196)), (0.55, (222, 198, 148)), (0.85, (232, 212, 166)), (0.93, (176, 146, 96)), (1, (130, 104, 66))]).convert("RGBA")
+    d = ImageDraw.Draw(metal)
+    # a soft sheen across the middle; polished metal has no visible grain at this size
+    sheen = Image.new("L", (w * SS, 1))
+    sheen.putdata([round(70 * math.exp(-(((x / (w * SS)) - 0.42) / 0.16) ** 2)) for x in range(w * SS)])
+    metal = Image.composite(Image.new("RGBA", metal.size, (255, 255, 250, 255)), metal, sheen.resize(metal.size))
+    mask = Image.new("L", metal.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w * SS - 1, h * SS - 1], radius=h * SS // 2, fill=255)
+    metal.putalpha(mask)
+    d = ImageDraw.Draw(metal)
+    d.rounded_rectangle([10 * SS, 10 * SS, (w - 10) * SS, (h - 10) * SS], radius=(h - 20) * SS // 2, outline=(120, 88, 44, 130), width=SS)
+    d.rounded_rectangle([13 * SS, 13 * SS, (w - 13) * SS, (h - 13) * SS], radius=(h - 26) * SS // 2, outline=(255, 250, 230, 150), width=SS)
+    finish(metal, w, h, "cuff/cuff.png")
+
+
+def cuff_gem():
+    """Facet highlights laid over a coloured disc to make it read as a cut stone."""
+    w = h = 112
+    img = canvas(w, h)
+    d = ImageDraw.Draw(img)
+    c = w * SS / 2
+    r = c - 2 * SS
+    n = 8
+    for i in range(n):
+        a0, a1 = math.tau * i / n, math.tau * (i + 1) / n
+        shade = (255, 255, 255, 70) if i % 2 == 0 else (0, 0, 0, 46)
+        d.polygon([(c, c), (c + r * math.cos(a0), c + r * math.sin(a0)), (c + r * math.cos(a1), c + r * math.sin(a1))], fill=shade)
+    d.regular_polygon((c, c, r * 0.56), n, rotation=22.5, fill=(255, 255, 255, 40))
+    d.ellipse([c - r, c - r, c + r, c + r], outline=(120, 88, 44, 255), width=3 * SS)
+    d.ellipse([c - r + 3 * SS, c - r + 3 * SS, c + r - 3 * SS, c + r - 3 * SS], outline=(255, 246, 220, 220), width=SS)
+    mask = Image.new("L", img.size, 0)
+    ImageDraw.Draw(mask).ellipse([c - r, c - r, c + r, c + r], fill=255)
+    img.putalpha(ImageChops.multiply(img.getchannel("A"), mask))
+    finish(img, w, h, "cuff/gem.png")
+
+
+def gauge_bezel():
+    """Knurled black bezel with minute ticks for the Gauge theme; the middle is left open."""
+    w = h = 400
+    img = canvas(w, h)
+    d = ImageDraw.Draw(img)
+    c = w * SS / 2
+    ro, ri = c - 2 * SS, c - 44 * SS
+    d.ellipse([c - ro, c - ro, c + ro, c + ro], fill=(24, 26, 28, 255))
+    d.ellipse([c - ro + 3 * SS, c - ro + 3 * SS, c + ro - 3 * SS, c + ro - 3 * SS], outline=(90, 94, 98, 255), width=2 * SS)
+    for i in range(120):
+        a = math.tau * i / 120
+        d.line([c + (ro - 2 * SS) * math.cos(a), c + (ro - 2 * SS) * math.sin(a), c + (ro - 8 * SS) * math.cos(a), c + (ro - 8 * SS) * math.sin(a)], fill=(70, 74, 78, 255), width=SS)
+    for i in range(60):
+        a = math.tau * i / 60 - math.pi / 2
+        major = i % 5 == 0
+        r0 = ro - (30 if major else 22) * SS
+        d.line([c + r0 * math.cos(a), c + r0 * math.sin(a), c + (ro - 13 * SS) * math.cos(a), c + (ro - 13 * SS) * math.sin(a)], fill=(236, 236, 228, 255) if major else (150, 152, 150, 255), width=(4 if major else 2) * SS)
+    d.polygon([(c, c - ro + 34 * SS), (c - 12 * SS, c - ro + 12 * SS), (c + 12 * SS, c - ro + 12 * SS)], fill=(255, 122, 26, 255))
+    hole = Image.new("L", img.size, 255)
+    ImageDraw.Draw(hole).ellipse([c - ri, c - ri, c + ri, c + ri], fill=0)
+    img.putalpha(ImageChops.multiply(img.getchannel("A"), hole))
+    d = ImageDraw.Draw(img)
+    d.ellipse([c - ri - SS, c - ri - SS, c + ri + SS, c + ri + SS], outline=(90, 94, 98, 255), width=2 * SS)
+    finish(img, w, h, "gauge/bezel.png")
+
+
+def band_holes():
+    """Row of strap holes for the tail of the Band theme."""
+    w, h = 120, 40
+    img = canvas(w, h)
+    d = ImageDraw.Draw(img)
+    for i in range(4):
+        x = (16 + i * 28) * SS
+        d.ellipse([x - 8 * SS, 12 * SS, x + 8 * SS, 28 * SS], fill=(0, 0, 0, 150), outline=(255, 255, 255, 50), width=SS)
+    finish(img, w, h, "band/holes.png")
+
+
 if __name__ == "__main__":
     instant_photo()
+    instant_photos()
     tape_strip("tape/tape-a.png", 220, 90, 8, (222, 204, 150, 215), 3)
     tape_strip("tape/tape-b.png", 200, 90, -11, (222, 204, 150, 215), 5)
     tape_burst()
@@ -290,3 +445,7 @@ if __name__ == "__main__":
     charm_bow()
     handheld_grille()
     nightlight_moon()
+    cuff_body()
+    cuff_gem()
+    gauge_bezel()
+    band_holes()
