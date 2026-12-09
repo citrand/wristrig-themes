@@ -41,6 +41,19 @@ apps and settings as floating windows.
 light, glows, text outlines, `line` and `arc` nodes and per-preset palettes, which v0.1.13 and
 earlier ignore; there the lines and arcs are missing and the lettering has no edge or light.
 
+### Fonts shipped with themes
+
+Four themes carry their own lettering in a `fonts/` folder, each with its licence text next to
+it. The font files are unmodified copies from the Google Fonts repository
+(`github.com/google/fonts`). The MIT licence of this repository does not cover them.
+
+| Theme | Font | Author | Licence | File |
+|---|---|---|---|---|
+| Ink | Special Elite | Astigmatic | Apache License 2.0 | `ink/fonts/LICENSE-SpecialElite.txt` |
+| Rosace | Cinzel | Natanael Gama | SIL Open Font License 1.1 | `rosace/fonts/OFL-Cinzel.txt` |
+| Shippo | Zen Antique (with Japanese glyphs, about 5.5 MB) | Yoshimichi Ohira | SIL Open Font License 1.1 | `shippo/fonts/OFL-ZenAntique.txt` |
+| Riot | Anton | Vernon Adams | SIL Open Font License 1.1 | `riot/fonts/OFL-Anton.txt` |
+
 The fixed words printed on Festival, Cassette and Stamp ("APPS", "SETTINGS" and so on) are part
 of the pictures, drawn by `scripts/make_art.py` with fonts that ship with Windows.
 
