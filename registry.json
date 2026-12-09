@@ -5,7 +5,7 @@
       "kind": "theme",
       "id": "ink",
       "name": "Ink",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "citrand",
       "description": "A fine-line tattoo: the time in typewriter lettering between two ruled lines, a row of moon phases over it and the date under it, drawn straight onto the skin with nothing behind. The colour presets change the ink.",
       "release_notes": "First release.",
@@ -14,7 +14,7 @@
         "tattoo",
         "line"
       ],
-      "min_wristrig_version": "0.1.10",
+      "min_wristrig_version": "0.1.14",
       "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-ink.zip",
       "sha256": ""
     },
@@ -22,7 +22,7 @@
       "kind": "theme",
       "id": "rosace",
       "name": "Rosace",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "citrand",
       "description": "A rose window drawn in light over your hand, for gothic and lolita outfits: fine concentric circles, a ring of beads, the time in the middle and the headset battery as the glowing arc around it.",
       "release_notes": "First release.",
@@ -31,7 +31,7 @@
         "hologram",
         "gothic"
       ],
-      "min_wristrig_version": "0.1.10",
+      "min_wristrig_version": "0.1.14",
       "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-rosace.zip",
       "sha256": ""
     },
@@ -39,7 +39,7 @@
       "kind": "theme",
       "id": "shippo",
       "name": "Shippo",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "citrand",
       "description": "A band of light for kimono and other Japanese dress: the time between two rows of the interlocking-circles pattern, with the date written the Japanese way.",
       "release_notes": "First release.",
@@ -48,7 +48,7 @@
         "hologram",
         "japanese"
       ],
-      "min_wristrig_version": "0.1.10",
+      "min_wristrig_version": "0.1.14",
       "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-shippo.zip",
       "sha256": ""
     },
@@ -56,7 +56,7 @@
       "kind": "theme",
       "id": "riot",
       "name": "Riot",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "citrand",
       "description": "Loud light for punk and street outfits: the time huge and printed twice, slightly off, a solid slab of colour under it for the date, and hard cut-corner boxes for the two buttons.",
       "release_notes": "First release.",
@@ -65,7 +65,7 @@
         "hologram",
         "punk"
       ],
-      "min_wristrig_version": "0.1.10",
+      "min_wristrig_version": "0.1.14",
       "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-riot.zip",
       "sha256": ""
     },
