@@ -1,0 +1,131 @@
+{
+  "schema_version": 3,
+  "id": "pocket",
+  "name": "Pocket",
+  "version": "1.0.0",
+  "author": "WristRig Contributors",
+  "license": "MIT",
+  "description": "A tall, phone-shaped panel in soft pastel colours with a status line on top, a home screen you arrange yourself and a navigation bar at the bottom.",
+  "tags": ["portrait", "phone", "pastel"],
+  "min_wristrig_version": "0.1.10",
+  "anchor": "center",
+  "animation": {
+    "transition_ms": 180,
+    "hover_ms": 100,
+    "swipe_transition": "slide_fade",
+    "swipe_distance_px": 90.0,
+    "swipe_rubber_band": true
+  },
+  "canvas": { "width": 480, "height": 800, "transparent": true },
+  "style": {
+    "corner_radius": 26.0,
+    "button_radius": 18.0,
+    "glass_sheen": true,
+    "toggle_style": "pill",
+    "bg_color": "#1d1733f2",
+    "surface_color": "#2b2250ff",
+    "border_color": "#ffffff30",
+    "button_bg": "#ffffff1a",
+    "button_hover_bg": "#ffffff38",
+    "text_color": "#fdf7ffff",
+    "muted_color": "#b9add6ff",
+    "success_color": "#8ce6b8ff",
+    "danger_color": "#ff8fa3ff"
+  },
+  "floating_frame": {
+    "card": "bg",
+    "border": "border",
+    "radius": 26.0,
+    "padding": 16.0,
+    "shadow": true,
+    "close_button_shape": "pill",
+    "default_width_meters": 0.42,
+    "default_distance_meters": 0.65,
+    "default_curvature": 0.06
+  },
+  "default_state": "home",
+  "swipe": { "order": ["home", "apps", "settings"], "wrap": true, "threshold_px": 52.0 },
+  "icon_style": "circle",
+  "default_color": "sakura",
+  "colors": {
+    "sakura": { "label": "Sakura", "accent": "#ff9ec7ff" },
+    "lemon":  { "label": "Lemon",  "accent": "#ffd966ff" },
+    "mint":   { "label": "Mint",   "accent": "#8ce6b8ff" },
+    "sky":    { "label": "Sky",    "accent": "#8fc7ffff" },
+    "lilac":  { "label": "Lilac",  "accent": "#c4a7ffff" }
+  },
+  "root": {
+    "type": "col",
+    "padding": 14,
+    "gap": 10,
+    "card": "bg",
+    "border": "border",
+    "radius": 40,
+    "children": [
+      {
+        "type": "row",
+        "h": 22,
+        "padding": 0,
+        "gap": 10,
+        "align": "center",
+        "children": [
+          { "type": "spacer", "flex": 0 },
+          { "type": "text", "text": "  {time.hhmm}", "size": 13, "font": "mono", "color": "text" },
+          { "type": "spacer", "flex": 1 },
+          { "type": "text", "text": "HMD {vr.hmd_battery}  L {vr.left_battery}  R {vr.right_battery}  ", "size": 12, "font": "mono", "color": "muted" }
+        ]
+      },
+      { "type": "state_switch" },
+      {
+        "type": "row",
+        "h": 56,
+        "padding": 6,
+        "gap": 8,
+        "align": "center",
+        "card": "surface",
+        "radius": 28,
+        "children": [
+          { "type": "button", "flex": 1, "h": 44, "shape": "pill", "borderless": true, "active_state": "home",     "label": "Home",     "on_click": "set_state:home" },
+          { "type": "button", "flex": 1, "h": 44, "shape": "pill", "borderless": true, "active_state": "apps",     "label": "Apps",     "on_click": "set_state:apps" },
+          { "type": "button", "flex": 1, "h": 44, "shape": "pill", "borderless": true, "active_state": "settings", "label": "Settings", "on_click": "set_state:settings" }
+        ]
+      }
+    ]
+  },
+  "states": {
+    "home": {
+      "type": "col",
+      "gap": 10,
+      "children": [
+        {
+          "type": "col",
+          "padding": 6,
+          "gap": 2,
+          "align": "center",
+          "children": [
+            { "type": "text", "text": "{time.hhmm}", "size": 76, "color": "text" },
+            { "type": "text", "text": "{time.date}", "size": 14, "font": "mono", "color": "accent" },
+            { "type": "text", "text": "In VR for {vr.elapsed}", "size": 13, "color": "muted" }
+          ]
+        },
+        { "type": "home_board", "h": 400, "columns": 3, "rows": 3, "gap": 10 },
+        { "type": "favorites_bar", "h": 64, "max_items": 4, "shape": "circle", "gap": 12 }
+      ]
+    },
+    "apps": {
+      "type": "col",
+      "gap": 10,
+      "children": [
+        { "type": "widget_grid", "h": 330, "columns": 2, "rows": 3, "card_height": 82, "title": "Apps", "empty_text": "No enabled apps yet." },
+        { "type": "list", "h": 296, "title": "Notifications", "items_key": "notifications.items", "empty_text": "No notifications yet." }
+      ]
+    },
+    "settings": {
+      "type": "col",
+      "gap": 10,
+      "children": [
+        { "type": "settings_panel", "h": 636, "tab_position": "top", "tab_style": "pill", "layout": "list" }
+      ]
+    }
+  }
+}

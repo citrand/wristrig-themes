@@ -1,0 +1,132 @@
+{
+  "schema_version": 3,
+  "id": "bento",
+  "name": "Bento",
+  "version": "1.0.0",
+  "author": "WristRig Contributors",
+  "license": "MIT",
+  "description": "A lunch-box home screen: freely placed tiles for the clock, batteries, now playing, favourites and notifications, with Apps and Settings one tap away.",
+  "tags": ["dark", "tiles", "free-placement"],
+  "min_wristrig_version": "0.1.10",
+  "anchor": "top",
+  "animation": { "transition_ms": 160, "hover_ms": 100 },
+  "canvas": { "width": 760, "height": 520, "transparent": true },
+  "style": {
+    "corner_radius": 22.0,
+    "button_radius": 22.0,
+    "glass_sheen": false,
+    "toggle_style": "pill",
+    "bg_color": "#1c1917f4",
+    "surface_color": "#292524ff",
+    "border_color": "#fff7ed24",
+    "button_bg": "#fff7ed14",
+    "button_hover_bg": "#fff7ed30",
+    "text_color": "#fff7edff",
+    "muted_color": "#b8aca0ff",
+    "success_color": "#84cc16ff",
+    "danger_color": "#f87171ff"
+  },
+  "floating_frame": {
+    "card": "bg",
+    "border": "border",
+    "radius": 22.0,
+    "padding": 16.0,
+    "shadow": true,
+    "close_button_shape": "pill",
+    "default_width_meters": 0.42,
+    "default_distance_meters": 0.65,
+    "default_curvature": 0.06
+  },
+  "default_state": "home",
+  "swipe": { "order": ["home", "apps", "settings"], "wrap": true, "threshold_px": 56.0 },
+  "icon_style": "squircle",
+  "default_color": "tangerine",
+  "colors": {
+    "tangerine": { "label": "Tangerine", "accent": "#ff8a3dff" },
+    "matcha":    { "label": "Matcha",    "accent": "#a3d95bff" },
+    "ramune":    { "label": "Ramune",    "accent": "#4fd6d0ff" },
+    "umeboshi":  { "label": "Umeboshi",  "accent": "#ff5d8fff" },
+    "tamago":    { "label": "Tamago",    "accent": "#ffd166ff" }
+  },
+  "root": {
+    "type": "col",
+    "padding": 10,
+    "children": [
+      { "type": "state_switch" }
+    ]
+  },
+  "states": {
+    "home": {
+      "type": "col",
+      "w": 740,
+      "h": 372,
+      "children": [
+        {
+          "type": "col", "x": 0, "y": 0, "w": 360, "h": 200, "card": "bg", "border": "border",
+          "children": [
+            { "type": "text", "x": 24, "y": 16, "w": 320, "text": "{time.hhmm}", "size": 88, "color": "text" },
+            { "type": "text", "x": 28, "y": 132, "w": 300, "text": "{time.date}", "size": 16, "font": "mono", "color": "accent" },
+            { "type": "text", "x": 28, "y": 160, "w": 300, "text": "In VR for {vr.elapsed}", "size": 14, "color": "muted" }
+          ]
+        },
+        {
+          "type": "col", "x": 370, "y": 0, "w": 180, "h": 200, "padding": 18, "gap": 8, "justify": "center", "card": "surface", "border": "border",
+          "children": [
+            { "type": "text", "text": "HMD  {vr.hmd_battery}", "size": 13, "font": "mono", "color": "text" },
+            { "type": "bar", "h": 8, "value_key": "vr.hmd_battery_num" },
+            { "type": "spacer", "flex": 0 },
+            { "type": "text", "text": "LEFT  {vr.left_battery}", "size": 13, "font": "mono", "color": "text" },
+            { "type": "bar", "h": 8, "value_key": "vr.left_battery_num" },
+            { "type": "spacer", "flex": 0 },
+            { "type": "text", "text": "RIGHT  {vr.right_battery}", "size": 13, "font": "mono", "color": "text" },
+            { "type": "bar", "h": 8, "value_key": "vr.right_battery_num" }
+          ]
+        },
+        {
+          "type": "col", "x": 560, "y": 0, "w": 180, "h": 200, "padding": 10, "gap": 10, "card": "bg", "border": "border",
+          "children": [
+            { "type": "button", "flex": 1, "badge": "OPEN", "label": "Apps", "sublabel": "launcher", "on_click": "set_state:apps" },
+            { "type": "button", "flex": 1, "badge": "OPEN", "label": "Settings", "sublabel": "display & system", "on_click": "set_state:settings" }
+          ]
+        },
+        { "type": "favorites_bar", "x": 0, "y": 210, "w": 360, "h": 90, "max_items": 4, "shape": "circle", "gap": 10 },
+        { "type": "widget_embed", "x": 0, "y": 310, "w": 360, "empty_text": "Enable an app with a home widget." },
+        { "type": "list", "x": 370, "y": 210, "w": 370, "h": 162, "title": "Notifications", "items_key": "notifications.items", "empty_text": "No notifications yet." }
+      ]
+    },
+    "apps": {
+      "type": "col",
+      "gap": 10,
+      "children": [
+        {
+          "type": "row", "h": 56, "padding": 8, "gap": 10, "align": "center", "card": "bg", "border": "border", "radius": 28,
+          "children": [
+            { "type": "button", "w": 110, "h": 40, "shape": "pill", "label": "Home", "on_click": "set_state:home" },
+            { "type": "text", "text": "Apps", "size": 18, "color": "text" },
+            { "type": "spacer", "flex": 1 },
+            { "type": "text", "text": "{time.hhmm}", "size": 16, "font": "mono", "color": "accent" },
+            { "type": "button", "w": 120, "h": 40, "shape": "pill", "label": "Settings", "on_click": "set_state:settings" }
+          ]
+        },
+        { "type": "widget_grid", "h": 256, "columns": 4, "rows": 2, "card_height": 96, "title": "All apps", "empty_text": "No enabled apps. Open Settings to enable." }
+      ]
+    },
+    "settings": {
+      "type": "col",
+      "gap": 10,
+      "children": [
+        {
+          "type": "row", "h": 56, "padding": 8, "gap": 10, "align": "center", "card": "bg", "border": "border", "radius": 28,
+          "children": [
+            { "type": "button", "w": 110, "h": 40, "shape": "pill", "label": "Home", "on_click": "set_state:home" },
+            { "type": "text", "text": "Settings", "size": 18, "color": "text" },
+            { "type": "spacer", "flex": 1 },
+            { "type": "button", "w": 110, "h": 40, "shape": "pill", "label": "Colour", "on_click": "cycle_theme" },
+            { "type": "button", "w": 110, "h": 40, "shape": "pill", "label": "Apps", "on_click": "set_state:apps" }
+          ]
+        },
+        { "type": "settings_panel", "h": 420, "tab_position": "left", "tab_style": "rect", "layout": "list" }
+      ]
+    }
+  }
+}

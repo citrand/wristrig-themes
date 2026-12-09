@@ -1,0 +1,124 @@
+{
+  "schema_version": 3,
+  "id": "paper-slate",
+  "name": "Paper Slate",
+  "version": "1.0.0",
+  "author": "WristRig Contributors",
+  "license": "MIT",
+  "description": "A light theme: one flat sheet of warm paper with ink-coloured text, an editorial header and underlined tabs.",
+  "tags": ["light", "flat", "paper"],
+  "min_wristrig_version": "0.1.10",
+  "anchor": "top",
+  "animation": { "transition_ms": 140, "hover_ms": 90 },
+  "canvas": { "width": 720, "height": 600, "transparent": true },
+  "style": {
+    "corner_radius": 10.0,
+    "button_radius": 8.0,
+    "glass_sheen": false,
+    "toggle_style": "pill",
+    "bg_color": "#f4efe6f6",
+    "surface_color": "#eae3d4ff",
+    "border_color": "#2b2a2738",
+    "button_bg": "#2b2a2714",
+    "button_hover_bg": "#2b2a272c",
+    "text_color": "#22201cff",
+    "muted_color": "#6b655aff",
+    "success_color": "#2f855aff",
+    "danger_color": "#c53030ff"
+  },
+  "floating_frame": {
+    "card": "bg",
+    "border": "border",
+    "radius": 10.0,
+    "padding": 14.0,
+    "shadow": true,
+    "close_button_shape": "rect",
+    "default_width_meters": 0.42,
+    "default_distance_meters": 0.65,
+    "default_curvature": 0.04
+  },
+  "default_state": "home",
+  "swipe": { "order": ["home", "apps", "settings"], "wrap": true, "threshold_px": 56.0 },
+  "icon_style": "soft",
+  "icon_color": "accent",
+  "default_color": "ink",
+  "colors": {
+    "ink":       { "label": "Ink Blue",  "accent": "#1f5fa8ff" },
+    "vermilion": { "label": "Vermilion", "accent": "#d1432bff" },
+    "forest":    { "label": "Forest",    "accent": "#2f7d4fff" },
+    "plum":      { "label": "Plum",      "accent": "#7b3f8cff" },
+    "ochre":     { "label": "Ochre",     "accent": "#b7791fff" }
+  },
+  "root": {
+    "type": "col",
+    "padding": 18,
+    "gap": 10,
+    "card": "bg",
+    "border": "border",
+    "children": [
+      {
+        "type": "row",
+        "gap": 16,
+        "align": "end",
+        "children": [
+          { "type": "text", "text": "{time.hhmm}", "size": 54, "color": "text" },
+          {
+            "type": "col",
+            "gap": 2,
+            "children": [
+              { "type": "text", "text": "{time.date}", "size": 14, "font": "mono", "color": "accent" },
+              { "type": "text", "text": "In VR for {vr.elapsed}", "size": 13, "color": "muted" }
+            ]
+          },
+          { "type": "spacer", "flex": 1 },
+          {
+            "type": "col",
+            "gap": 2,
+            "align": "end",
+            "children": [
+              { "type": "text", "text": "HMD {vr.hmd_battery}", "size": 13, "font": "mono", "color": "text" },
+              { "type": "text", "text": "L {vr.left_battery}   R {vr.right_battery}", "size": 13, "font": "mono", "color": "muted" }
+            ]
+          }
+        ]
+      },
+      { "type": "divider", "color": "text" },
+      {
+        "type": "tabs",
+        "h": 40,
+        "style": "underline",
+        "items": [
+          { "label": "Home", "state": "home" },
+          { "label": "Apps", "state": "apps" },
+          { "label": "Settings", "state": "settings" }
+        ]
+      },
+      { "type": "state_switch" }
+    ]
+  },
+  "states": {
+    "home": {
+      "type": "col",
+      "gap": 10,
+      "children": [
+        { "type": "home_board", "h": 300, "columns": 4, "rows": 2, "gap": 10 },
+        { "type": "favorites_bar", "h": 58, "max_items": 5, "shape": "rect", "gap": 8 }
+      ]
+    },
+    "apps": {
+      "type": "col",
+      "gap": 10,
+      "children": [
+        { "type": "widget_grid", "h": 216, "columns": 4, "rows": 2, "title": "All apps" },
+        { "type": "list", "h": 150, "title": "Notifications", "items_key": "notifications.items", "empty_text": "No notifications yet." }
+      ]
+    },
+    "settings": {
+      "type": "col",
+      "gap": 10,
+      "children": [
+        { "type": "settings_panel", "h": 400, "tab_position": "top", "tab_style": "underline", "layout": "list" }
+      ]
+    }
+  }
+}

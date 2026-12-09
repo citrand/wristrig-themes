@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "themes": [
+    {
+      "kind": "theme",
+      "id": "paper-slate",
+      "name": "Paper Slate",
+      "version": "1.0.0",
+      "author": "citrand",
+      "description": "A light theme: one flat sheet of warm paper with ink-coloured text, an editorial header and underlined tabs.",
+      "release_notes": "First release.",
+      "tags": ["light", "flat", "paper"],
+      "min_wristrig_version": "0.1.10",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-paper-slate.zip",
+      "sha256": ""
+    },
+    {
+      "kind": "theme",
+      "id": "bento",
+      "name": "Bento",
+      "version": "1.0.0",
+      "author": "citrand",
+      "description": "A lunch-box home screen: freely placed tiles for the clock, batteries, now playing, favourites and notifications, with Apps and Settings one tap away.",
+      "release_notes": "First release.",
+      "tags": ["dark", "tiles", "free-placement"],
+      "min_wristrig_version": "0.1.10",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-bento.zip",
+      "sha256": ""
+    },
+    {
+      "kind": "theme",
+      "id": "pocket",
+      "name": "Pocket",
+      "version": "1.0.0",
+      "author": "citrand",
+      "description": "A tall, phone-shaped panel in soft pastel colours with a status line on top, a home screen you arrange yourself and a navigation bar at the bottom.",
+      "release_notes": "First release.",
+      "tags": ["portrait", "phone", "pastel"],
+      "min_wristrig_version": "0.1.10",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-pocket.zip",
+      "sha256": ""
+    },
+    {
+      "kind": "theme",
+      "id": "slim-bar",
+      "name": "Slim Bar",
+      "version": "1.0.0",
+      "author": "citrand",
+      "description": "A thin smoked-glass strip that stays out of the way: clock, batteries and favourites on one line, with Apps and Settings dropping down only when you ask for them.",
+      "release_notes": "First release.",
+      "tags": ["minimal", "glass", "low-profile"],
+      "min_wristrig_version": "0.1.10",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-slim-bar.zip",
+      "sha256": ""
+    }
+  ]
+}
