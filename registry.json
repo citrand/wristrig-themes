@@ -3,6 +3,23 @@
   "themes": [
     {
       "kind": "theme",
+      "id": "ink",
+      "name": "Ink",
+      "version": "1.0.0",
+      "author": "citrand",
+      "description": "A fine-line tattoo: the time in typewriter lettering between two ruled lines, a row of moon phases over it and the date under it, drawn straight onto the skin with nothing behind. The colour presets change the ink.",
+      "release_notes": "First release.",
+      "tags": [
+        "wrist",
+        "tattoo",
+        "line"
+      ],
+      "min_wristrig_version": "0.1.10",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-ink.zip",
+      "sha256": ""
+    },
+    {
+      "kind": "theme",
       "id": "rosace",
       "name": "Rosace",
       "version": "1.0.0",

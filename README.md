@@ -12,6 +12,7 @@ as well as colour.
 
 | Folder | Name | Made for | Who it is for |
 |---|---|---|---|
+| `ink/` | Ink | wrist | Anyone whose style includes a tattoo. Fine-line work drawn straight onto the skin: the time in typewriter lettering between two ruled lines, moon phases above, the date below, nothing behind. The colour presets change the ink (the default is black, so pick White Ink or UV Glow in dark worlds). |
 | `rosace/` | Rosace | wrist | Gothic and lolita outfits. A rose window drawn in light: fine concentric circles, a ring of beads, and the headset battery as the arc around the time. |
 | `shippo/` | Shippo | wrist | Kimono and other Japanese dress. The time between two bands of the interlocking-circles pattern, with the date written the Japanese way. |
 | `riot/` | Riot | wrist | Punk and street outfits. The time huge and printed twice, slightly off, on a solid slab of colour, with hard cut-corner boxes for buttons. |

@@ -1,0 +1,151 @@
+{
+  "schema_version": 3,
+  "id": "ink",
+  "name": "Ink",
+  "version": "1.0.0",
+  "author": "WristRig Contributors",
+  "license": "MIT",
+  "description": "A fine-line tattoo: the time in typewriter lettering between two ruled lines, a row of moon phases over it and the date under it, drawn straight onto the skin with nothing behind. The colour presets change the ink.",
+  "tags": ["wrist", "tattoo", "line"],
+  "min_wristrig_version": "0.1.10",
+  "anchor": "top",
+  "animation": {"transition_ms": 200, "hover_ms": 100, "window_open": "fade", "window_open_ms": 220, "window_close": "fade", "easing": "in_out"},
+  "canvas": {"width": 600, "height": 220, "transparent": true},
+  "style": {"corner_radius": 4.0, "button_radius": 4.0, "glass_sheen": false, "toggle_style": "badge", "bg_color": "#f3ecdcf8", "surface_color": "#e8dfcaff", "border_color": "#16161a80", "button_bg": "#16161a14", "button_hover_bg": "#8080803c", "text_color": "#16161aff", "muted_color": "#5c574eff", "success_color": "#2f7d4fff", "danger_color": "#b3202aff"},
+  "floating_frame": {"card": "bg", "border": "border", "radius": 4.0, "padding": 14.0, "shadow": false, "close_button_shape": "rect", "default_width_meters": 0.42, "default_distance_meters": 0.65, "default_curvature": 0.05},
+  "default_state": "face",
+  "icon_style": "none",
+  "default_color": "black",
+  "colors": {
+    "black": {"label": "Black Ink", "accent": "#16161aff"},
+    "blue": {"label": "Blue-Black", "accent": "#1f3a7aff"},
+    "red": {"label": "Red Ink", "accent": "#b3202aff"},
+    "white": {"label": "White Ink", "accent": "#f6f3ecff"},
+    "uv": {"label": "UV Glow", "accent": "#7dff5aff"}
+  },
+  "root": {
+    "type": "col",
+    "padding": 0,
+    "children": [
+      {"type": "state_switch"}
+    ]
+  },
+  "states": {
+    "face": {
+      "type": "col",
+      "w": 600,
+      "h": 220,
+      "children": [
+        {"type": "text", "x": 188, "y": 2, "w": 230, "text": "◯ ◔ ◑ ◕ ● ◕ ◑ ◔ ◯", "size": 22, "font": "mono", "color": "accent"},
+        {"type": "col", "x": 150, "y": 42, "w": 300, "h": 2, "card": "accent", "border": "none", "radius": 0, "solid": true},
+        {"type": "col", "x": 150, "y": 156, "w": 300, "h": 2, "card": "accent", "border": "none", "radius": 0, "solid": true},
+        {"type": "text", "x": 128, "y": 30, "w": 22, "text": "◇", "size": 20, "color": "accent"},
+        {"type": "text", "x": 452, "y": 30, "w": 22, "text": "◇", "size": 20, "color": "accent"},
+        {"type": "text", "x": 128, "y": 144, "w": 22, "text": "◇", "size": 20, "color": "accent"},
+        {"type": "text", "x": 452, "y": 144, "w": 22, "text": "◇", "size": 20, "color": "accent"},
+        {"type": "text", "x": 157, "y": 36, "w": 290, "text": "{time.hhmm}", "size": 104, "font": "mono", "color": "accent"},
+        {"type": "text", "x": 232, "y": 166, "w": 140, "text": "{time.date}", "size": 20, "font": "mono", "color": "accent"},
+        {"type": "text", "x": 250, "y": 192, "w": 110, "text": "hmd {vr.hmd_battery}", "size": 15, "font": "mono", "color": "accent"},
+        {"type": "ring", "x": 24, "y": 58, "w": 84, "h": 84, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 36, "y": 70, "w": 60, "h": 60, "value_key": "_none.zero", "thickness": 1, "color": "accent", "track_color": "accent"},
+        {"type": "text", "x": 52, "y": 80, "w": 30, "text": "✦", "size": 28, "color": "accent"},
+        {"type": "text", "x": 44, "y": 150, "w": 50, "text": "apps", "size": 18, "font": "mono", "color": "accent"},
+        {"type": "ring", "x": 492, "y": 58, "w": 84, "h": 84, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 504, "y": 70, "w": 60, "h": 60, "value_key": "_none.zero", "thickness": 1, "color": "accent", "track_color": "accent"},
+        {"type": "text", "x": 520, "y": 80, "w": 30, "text": "✧", "size": 28, "color": "accent"},
+        {"type": "text", "x": 518, "y": 150, "w": 40, "text": "set", "size": 18, "font": "mono", "color": "accent"},
+        {"type": "col", "x": 114, "y": 99, "w": 3, "h": 3, "card": "accent", "border": "none", "radius": 2, "solid": true},
+        {"type": "col", "x": 469, "y": 99, "w": 3, "h": 3, "card": "accent", "border": "none", "radius": 2, "solid": true},
+        {"type": "col", "x": 122, "y": 99, "w": 3, "h": 3, "card": "accent", "border": "none", "radius": 2, "solid": true},
+        {"type": "col", "x": 477, "y": 99, "w": 3, "h": 3, "card": "accent", "border": "none", "radius": 2, "solid": true},
+        {"type": "col", "x": 130, "y": 99, "w": 3, "h": 3, "card": "accent", "border": "none", "radius": 2, "solid": true},
+        {"type": "col", "x": 485, "y": 99, "w": 3, "h": 3, "card": "accent", "border": "none", "radius": 2, "solid": true},
+        {"type": "button", "x": 14, "y": 48, "w": 104, "h": 128, "borderless": true, "label": " ", "on_click": "toggle_window:apps"},
+        {"type": "button", "x": 482, "y": 48, "w": 104, "h": 128, "borderless": true, "label": " ", "on_click": "toggle_window:settings"}
+      ]
+    }
+  },
+  "windows": {
+    "apps": {
+      "width_meters": 0.5,
+      "distance_meters": 0.6,
+      "curvature": 0.04,
+      "canvas": {"width": 780, "height": 560, "transparent": true},
+      "default_state": "main",
+      "root": {
+        "type": "col",
+        "padding": 14,
+        "gap": 10,
+        "card": "bg",
+        "border": "#16161aff",
+        "radius": 4,
+        "children": [
+          {
+            "type": "row",
+            "h": 52,
+            "gap": 10,
+            "align": "center",
+            "children": [
+              {"type": "text", "w": 200, "text": " Apps", "size": 24},
+              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "#16161aff"},
+              {"type": "spacer", "flex": 1},
+              {"type": "button", "w": 120, "h": 48, "shape": "rect", "font_size": 18, "label": "Close", "on_click": "close_window:apps"}
+            ]
+          },
+          {"type": "state_switch"}
+        ]
+      },
+      "states": {
+        "main": {
+          "type": "col",
+          "gap": 10,
+          "children": [
+            {"type": "widget_embed", "empty_text": "Turn on Media in Settings to get music buttons here."},
+            {"type": "widget_grid", "h": 216, "columns": 4, "rows": 2, "title": "Apps", "empty_text": "No apps turned on yet."},
+            {"type": "list", "h": 140, "title": "Notifications", "items_key": "notifications.items", "empty_text": "No notifications yet."}
+          ]
+        }
+      }
+    },
+    "settings": {
+      "width_meters": 0.5,
+      "distance_meters": 0.6,
+      "curvature": 0.04,
+      "canvas": {"width": 780, "height": 560, "transparent": true},
+      "default_state": "main",
+      "root": {
+        "type": "col",
+        "padding": 14,
+        "gap": 10,
+        "card": "bg",
+        "border": "#16161aff",
+        "radius": 4,
+        "children": [
+          {
+            "type": "row",
+            "h": 52,
+            "gap": 10,
+            "align": "center",
+            "children": [
+              {"type": "text", "w": 200, "text": " Settings", "size": 24},
+              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "#16161aff"},
+              {"type": "spacer", "flex": 1},
+              {"type": "button", "w": 170, "h": 48, "shape": "rect", "font_size": 18, "label": "Next colour", "on_click": "cycle_theme"},
+              {"type": "button", "w": 120, "h": 48, "shape": "rect", "font_size": 18, "label": "Close", "on_click": "close_window:settings"}
+            ]
+          },
+          {"type": "state_switch"}
+        ]
+      },
+      "states": {
+        "main": {
+          "type": "col",
+          "gap": 10,
+          "children": [
+            {"type": "settings_panel", "h": 440, "tab_position": "top", "tab_style": "underline", "layout": "list"}
+          ]
+        }
+      }
+    }
+  }
+}
