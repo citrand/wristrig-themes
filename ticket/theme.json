@@ -44,8 +44,8 @@
           {"type": "text", "x": 250, "y": 114, "w": 60, "text": "IN VR", "size": 11, "font": "mono", "color": "muted"},
           {"type": "text", "x": 250, "y": 130, "w": 170, "text": "{vr.elapsed}", "size": 22, "font": "mono"},
           {"type": "text", "x": 34, "y": 176, "w": 380, "text": "HMD {vr.hmd_battery}    L {vr.left_battery}    R {vr.right_battery}", "size": 15, "font": "mono"},
-          {"type": "col", "x": 426, "y": 66, "w": 100, "h": 100, "card": "none", "border": "accent", "radius": 50},
-          {"type": "col", "x": 434, "y": 74, "w": 84, "h": 84, "card": "none", "border": "accent", "radius": 42},
+          {"type": "col", "x": 426, "y": 66, "w": 100, "h": 100, "card": "none", "solid": true, "border": "accent", "radius": 50},
+          {"type": "col", "x": 434, "y": 74, "w": 84, "h": 84, "card": "none", "solid": true, "border": "accent", "radius": 42},
           {"type": "text", "x": 454, "y": 92, "w": 60, "text": "VR", "size": 34, "color": "accent"},
           {"type": "button", "x": 566, "y": 26, "w": 156, "h": 60, "active_state": "apps", "label": "APPS", "on_click": "set_state:apps"},
           {"type": "button", "x": 566, "y": 98, "w": 156, "h": 60, "visible_if": "media._connected", "label": "{media.play_label}", "on_click": "widget:media:play_pause"},
@@ -65,7 +65,7 @@
           "type": "col",
           "padding": 14,
           "gap": 10,
-          "card": "bg",
+          "card": "bg", "solid": true,
           "children": [
             {
               "type": "row",
@@ -94,7 +94,7 @@
           "type": "col",
           "padding": 14,
           "gap": 10,
-          "card": "bg",
+          "card": "bg", "solid": true,
           "children": [
             {
               "type": "row",

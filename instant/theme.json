@@ -46,7 +46,7 @@
   "root": {
     "type": "col",
     "padding": 20,
-    "card": "bg",
+    "card": "bg", "solid": true,
     "border": "border",
     "shadow": true,
     "children": [

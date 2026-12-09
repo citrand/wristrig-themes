@@ -38,16 +38,16 @@
       "w": 440,
       "h": 462,
       "children": [
-        {"type": "col", "x": 60, "y": 50, "w": 320, "h": 320, "card": "accent", "border": "accent", "radius": 160},
+        {"type": "col", "x": 60, "y": 50, "w": 320, "h": 320, "card": "accent", "solid": true, "border": "accent", "radius": 160},
         {"type": "image", "x": 50, "y": 40, "w": 340, "h": 340, "src": "lace.png"},
         {"type": "image", "x": 135, "y": 2, "w": 170, "h": 96, "src": "bow.png"},
         {"type": "text", "x": 172, "y": 126, "w": 120, "text": "{time.date}", "size": 17, "font": "mono", "color": "#ffffffff"},
         {"type": "text", "x": 116, "y": 142, "w": 220, "text": "{time.hhmm}", "size": 84, "color": "#ffffffff"},
         {"type": "text", "x": 181, "y": 246, "w": 110, "text": "HMD {vr.hmd_battery}", "size": 15, "font": "mono", "color": "#ffffffff"},
         {"type": "text", "x": 166, "y": 270, "w": 140, "text": "L {vr.left_battery}  R {vr.right_battery}", "size": 13, "font": "mono", "color": "#ffffffe0"},
-        {"type": "col", "x": 109, "y": 382, "w": 2, "h": 22, "card": "#d6b278ff", "border": "#d6b278ff", "radius": 1},
-        {"type": "col", "x": 219, "y": 388, "w": 2, "h": 16, "card": "#d6b278ff", "border": "#d6b278ff", "radius": 1},
-        {"type": "col", "x": 329, "y": 382, "w": 2, "h": 22, "card": "#d6b278ff", "border": "#d6b278ff", "radius": 1},
+        {"type": "col", "x": 109, "y": 382, "w": 2, "h": 22, "card": "#d6b278ff", "solid": true, "border": "#d6b278ff", "radius": 1},
+        {"type": "col", "x": 219, "y": 388, "w": 2, "h": 16, "card": "#d6b278ff", "solid": true, "border": "#d6b278ff", "radius": 1},
+        {"type": "col", "x": 329, "y": 382, "w": 2, "h": 22, "card": "#d6b278ff", "solid": true, "border": "#d6b278ff", "radius": 1},
         {"type": "button", "x": 58, "y": 404, "w": 104, "h": 52, "shape": "pill", "label": "Apps", "on_click": "set_state:apps"},
         {"type": "button", "x": 168, "y": 404, "w": 104, "h": 52, "shape": "pill", "visible_if": "media._connected", "label": "{media.play_label}", "on_click": "widget:media:play_pause"},
         {"type": "button", "x": 278, "y": 404, "w": 104, "h": 52, "shape": "pill", "label": "Settings", "on_click": "set_state:settings"}
@@ -64,7 +64,7 @@
           "padding": 8,
           "gap": 10,
           "align": "center",
-          "card": "bg",
+          "card": "bg", "solid": true,
           "border": "border",
           "radius": 28,
           "children": [
@@ -74,7 +74,7 @@
             {"type": "button", "w": 110, "h": 40, "shape": "pill", "label": "Settings", "on_click": "set_state:settings"}
           ]
         },
-        {"type": "widget_embed", "empty_text": "Turn on Media in Settings to get music buttons here."},
+        {"type": "col", "card": "#fff8fbff", "border": "none", "radius": 18, "solid": true, "children": [{"type": "widget_embed", "empty_text": "Turn on Media in Settings to get music buttons here."}]},
         {"type": "widget_grid", "h": 216, "columns": 2, "rows": 2, "title": "Apps", "empty_text": "No apps turned on yet."},
         {"type": "list", "h": 160, "title": "Notifications", "items_key": "notifications.items", "empty_text": "No notifications yet."}
       ]
@@ -90,7 +90,7 @@
           "padding": 8,
           "gap": 10,
           "align": "center",
-          "card": "bg",
+          "card": "bg", "solid": true,
           "border": "border",
           "radius": 28,
           "children": [

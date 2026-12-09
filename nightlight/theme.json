@@ -10,44 +10,26 @@
   "min_wristrig_version": "0.1.10",
   "anchor": "top",
   "animation": {"transition_ms": 420, "hover_ms": 160, "state_transition": "fade", "easing": "in_out", "state_out_ms": 200},
-  "canvas": { "width": 760, "height": 560, "transparent": true },
-  "style": {
-    "corner_radius": 20.0,
-    "button_radius": 16.0,
-    "glass_sheen": false,
-    "toggle_style": "badge",
-    "bg_color": "#0a0303ee",
-    "surface_color": "#120505f0",
-    "border_color": "#ff6a4a2c",
-    "button_bg": "#ff6a4a12",
-    "button_hover_bg": "#ff6a4a2c",
-    "text_color": "#c9705cd8",
-    "muted_color": "#a8604ee0",
-    "success_color": "#9a8a3ad0",
-    "danger_color": "#ff5a4ad0"
-  },
-  "floating_frame": {
-    "card": "bg", "border": "border", "radius": 20.0, "padding": 14.0, "shadow": false,
-    "close_button_shape": "pill",
-    "default_width_meters": 0.42, "default_distance_meters": 0.65, "default_curvature": 0.06
-  },
+  "canvas": {"width": 760, "height": 560, "transparent": true},
+  "style": {"corner_radius": 20.0, "button_radius": 16.0, "glass_sheen": false, "toggle_style": "badge", "bg_color": "#0a0303ee", "surface_color": "#120505f0", "border_color": "#ff6a4a2c", "button_bg": "#2a0c08b8", "button_hover_bg": "#431510e0", "text_color": "#c9705cd8", "muted_color": "#a8604ee0", "success_color": "#9a8a3ad0", "danger_color": "#ff5a4ad0"},
+  "floating_frame": {"card": "bg", "border": "border", "radius": 20.0, "padding": 14.0, "shadow": false, "close_button_shape": "pill", "default_width_meters": 0.42, "default_distance_meters": 0.65, "default_curvature": 0.06},
   "default_state": "sleep",
-  "swipe": { "order": ["sleep", "awake", "settings"], "wrap": true, "threshold_px": 64.0 },
+  "swipe": {"order": ["sleep", "awake", "settings"], "wrap": true, "threshold_px": 64.0},
   "icon_style": "none",
   "icon_color": "muted",
   "default_color": "ember",
   "colors": {
-    "ember": { "label": "Ember",     "accent": "#ff5a36b4" },
-    "amber": { "label": "Amber",     "accent": "#ffae42a8" },
-    "moon":  { "label": "Moonlight", "accent": "#9fb4d6a0" },
-    "moss":  { "label": "Moss",      "accent": "#8fd08a98" },
-    "plum":  { "label": "Plum",      "accent": "#c58cffa0" }
+    "ember": {"label": "Ember", "accent": "#ff5a36b4"},
+    "amber": {"label": "Amber", "accent": "#ffae42a8"},
+    "moon": {"label": "Moonlight", "accent": "#9fb4d6a0"},
+    "moss": {"label": "Moss", "accent": "#8fd08a98"},
+    "plum": {"label": "Plum", "accent": "#c58cffa0"}
   },
   "root": {
     "type": "col",
     "padding": 8,
     "children": [
-      { "type": "state_switch" }
+      {"type": "state_switch"}
     ]
   },
   "states": {
@@ -56,13 +38,13 @@
       "w": 744,
       "h": 318,
       "children": [
-        { "type": "image", "x": 32, "y": 70, "w": 72, "h": 72, "src": "moon.png", "opacity": 0.7 },
-        { "type": "text", "x": 124, "y": 0, "w": 520, "text": "{time.hhmm}", "size": 200, "color": "accent" },
-        { "type": "text", "x": 128, "y": 214, "w": 260, "text": "{time.date}", "size": 20, "font": "mono", "color": "muted" },
-        { "type": "text", "x": 470, "y": 214, "w": 200, "text": "HMD {vr.hmd_battery}", "size": 20, "font": "mono", "color": "muted" },
-        { "type": "button", "x": 124, "y": 262, "w": 150, "h": 48, "shape": "pill", "label": "Wake", "on_click": "set_state:awake" },
-        { "type": "button", "x": 290, "y": 262, "w": 150, "h": 48, "shape": "pill", "visible_if": "media._connected", "label": "{media.play_label}", "on_click": "widget:media:play_pause" },
-        { "type": "button", "x": 456, "y": 262, "w": 150, "h": 48, "shape": "pill", "label": "Settings", "on_click": "set_state:settings" }
+        {"type": "image", "x": 32, "y": 70, "w": 72, "h": 72, "src": "moon.png", "opacity": 0.7},
+        {"type": "text", "x": 124, "y": 0, "w": 520, "text": "{time.hhmm}", "size": 200, "color": "accent"},
+        {"type": "text", "x": 128, "y": 214, "w": 260, "text": "{time.date}", "size": 20, "font": "mono", "color": "muted"},
+        {"type": "text", "x": 470, "y": 214, "w": 200, "text": "HMD {vr.hmd_battery}", "size": 20, "font": "mono", "color": "muted"},
+        {"type": "button", "x": 124, "y": 262, "w": 150, "h": 48, "shape": "pill", "label": "Wake", "on_click": "set_state:awake"},
+        {"type": "button", "x": 290, "y": 262, "w": 150, "h": 48, "shape": "pill", "visible_if": "media._connected", "label": "{media.play_label}", "on_click": "widget:media:play_pause"},
+        {"type": "button", "x": 456, "y": 262, "w": 150, "h": 48, "shape": "pill", "label": "Settings", "on_click": "set_state:settings"}
       ]
     },
     "awake": {
@@ -70,18 +52,38 @@
       "gap": 10,
       "children": [
         {
-          "type": "row", "h": 60, "padding": 10, "gap": 12, "align": "center", "card": "bg", "border": "border",
+          "type": "row",
+          "h": 60,
+          "padding": 10,
+          "gap": 12,
+          "align": "center",
+          "card": "bg",
+          "border": "border",
           "children": [
-            { "type": "text", "w": 130, "text": " {time.hhmm}", "size": 38, "color": "accent" },
-            { "type": "text", "w": 260, "text": "{time.date}  HMD {vr.hmd_battery}", "size": 15, "font": "mono", "color": "muted" },
-            { "type": "spacer", "flex": 1 },
-            { "type": "button", "w": 110, "h": 40, "shape": "pill", "label": "Sleep", "on_click": "set_state:sleep" },
-            { "type": "button", "w": 120, "h": 40, "shape": "pill", "label": "Settings", "on_click": "set_state:settings" }
+            {
+              "type": "row",
+              "w": 422,
+              "h": 40,
+              "padding": 10,
+              "gap": 12,
+              "align": "center",
+              "card": "#140403b8",
+              "border": "none",
+              "radius": 20,
+              "solid": true,
+              "children": [
+                {"type": "text", "w": 130, "text": " {time.hhmm}", "size": 38, "color": "accent"},
+                {"type": "text", "w": 260, "text": "{time.date}  HMD {vr.hmd_battery}", "size": 15, "font": "mono", "color": "muted"}
+              ]
+            },
+            {"type": "spacer", "flex": 1},
+            {"type": "button", "w": 110, "h": 40, "shape": "pill", "label": "Sleep", "on_click": "set_state:sleep"},
+            {"type": "button", "w": 120, "h": 40, "shape": "pill", "label": "Settings", "on_click": "set_state:settings"}
           ]
         },
-        { "type": "widget_embed", "empty_text": "Turn on Media in Settings to get playback controls here." },
-        { "type": "widget_grid", "h": 136, "columns": 4, "rows": 1, "title": "Apps", "empty_text": "No apps turned on yet." },
-        { "type": "list", "h": 150, "title": "While you slept", "items_key": "notifications.items", "empty_text": "Nothing came in." }
+        {"type": "col", "card": "#140403d0", "border": "none", "radius": 18, "solid": true, "children": [{"type": "widget_embed", "empty_text": "Turn on Media in Settings to get playback controls here."}]},
+        {"type": "widget_grid", "h": 136, "columns": 4, "rows": 1, "title": "Apps", "empty_text": "No apps turned on yet."},
+        {"type": "list", "h": 150, "title": "While you slept", "items_key": "notifications.items", "empty_text": "Nothing came in."}
       ]
     },
     "settings": {
@@ -89,16 +91,36 @@
       "gap": 10,
       "children": [
         {
-          "type": "row", "h": 60, "padding": 10, "gap": 12, "align": "center", "card": "bg", "border": "border",
+          "type": "row",
+          "h": 60,
+          "padding": 10,
+          "gap": 12,
+          "align": "center",
+          "card": "bg",
+          "border": "border",
           "children": [
-            { "type": "text", "w": 130, "text": " {time.hhmm}", "size": 38, "color": "accent" },
-            { "type": "spacer", "flex": 1 },
-            { "type": "button", "w": 100, "h": 40, "shape": "pill", "label": "Sleep", "on_click": "set_state:sleep" },
-            { "type": "button", "w": 136, "h": 40, "shape": "pill", "label": "Next colour", "on_click": "cycle_theme" },
-            { "type": "button", "w": 136, "h": 40, "shape": "pill", "label": "Next theme", "on_click": "sys:cycle_theme" }
+            {
+              "type": "row",
+              "w": 150,
+              "h": 40,
+              "padding": 10,
+              "gap": 12,
+              "align": "center",
+              "card": "#140403b8",
+              "border": "none",
+              "radius": 20,
+              "solid": true,
+              "children": [
+                {"type": "text", "w": 130, "text": " {time.hhmm}", "size": 38, "color": "accent"}
+              ]
+            },
+            {"type": "spacer", "flex": 1},
+            {"type": "button", "w": 100, "h": 40, "shape": "pill", "label": "Sleep", "on_click": "set_state:sleep"},
+            {"type": "button", "w": 136, "h": 40, "shape": "pill", "label": "Next colour", "on_click": "cycle_theme"},
+            {"type": "button", "w": 136, "h": 40, "shape": "pill", "label": "Next theme", "on_click": "sys:cycle_theme"}
           ]
         },
-        { "type": "settings_panel", "h": 420, "tab_position": "top", "tab_style": "pill", "layout": "list" }
+        {"type": "settings_panel", "h": 420, "tab_position": "top", "tab_style": "pill", "layout": "list"}
       ]
     }
   }

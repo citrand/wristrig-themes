@@ -9,9 +9,15 @@
   "tags": ["music", "club", "media"],
   "min_wristrig_version": "0.1.10",
   "anchor": "top",
-  "animation": {"transition_ms": 220, "hover_ms": 100, "state_transition": "flicker", "state_transitions": {"settings": "zoom_in"}, "easing": "out"},
+  "animation": {
+    "transition_ms": 220,
+    "hover_ms": 100,
+    "state_transition": "flicker",
+    "state_transitions": {"settings": "zoom_in"},
+    "easing": "out"
+  },
   "canvas": {"width": 780, "height": 560, "transparent": true},
-  "style": {"corner_radius": 28.0, "button_radius": 22.0, "glass_sheen": false, "toggle_style": "pill", "bg_color": "#0d0618f0", "surface_color": "#170a28ee", "border_color": "#ffffff2a", "button_bg": "#ffffff1c", "button_hover_bg": "#ffffff3c", "text_color": "#f6f0ffff", "muted_color": "#b9a8d6ff", "success_color": "#5cf2a6ff", "danger_color": "#ff5c7aff"},
+  "style": {"corner_radius": 28.0, "button_radius": 22.0, "glass_sheen": false, "toggle_style": "pill", "bg_color": "#0d0618f0", "surface_color": "#170a28ee", "border_color": "#ffffff2a", "button_bg": "#26143ad0", "button_hover_bg": "#3c2260f0", "text_color": "#f6f0ffff", "muted_color": "#b9a8d6ff", "success_color": "#5cf2a6ff", "danger_color": "#ff5c7aff"},
   "floating_frame": {"card": "bg", "border": "border", "radius": 28.0, "padding": 14.0, "shadow": false, "close_button_shape": "pill", "default_width_meters": 0.42, "default_distance_meters": 0.65, "default_curvature": 0.05},
   "default_state": "deck",
   "swipe": {"order": ["deck", "apps", "settings"], "wrap": true, "threshold_px": 56.0},
@@ -37,8 +43,9 @@
       "w": 760,
       "h": 476,
       "children": [
-        {"type": "image", "x": 0, "y": 0, "w": 760, "h": 400, "src": "backdrop.png"},
+        {"type": "image", "x": 0, "y": 0, "w": 760, "h": 400, "src": "backdrop.png", "backdrop": true},
         {"type": "image", "x": 28, "y": 28, "w": 220, "h": 220, "src": "record.png"},
+        {"type": "col", "x": 262, "y": 16, "w": 486, "h": 98, "card": "#0d0618a0", "border": "none", "radius": 16, "solid": true},
         {"type": "text", "x": 274, "y": 26, "w": 470, "text": "{media.title}", "size": 26, "visible_if": "media._connected"},
         {"type": "text", "x": 274, "y": 64, "w": 470, "text": "{media.artist}", "size": 16, "color": "muted", "visible_if": "media._connected"},
         {"type": "text", "x": 274, "y": 92, "w": 470, "text": "{media.source}  /  {media.status}", "size": 13, "font": "mono", "color": "accent", "visible_if": "media._connected"},
@@ -46,7 +53,7 @@
         {"type": "button", "x": 374, "y": 126, "w": 170, "h": 88, "shape": "pill", "font_size": 26, "visible_if": "media._connected", "label": "{media.play_label}", "on_click": "widget:media:play_pause"},
         {"type": "button", "x": 556, "y": 126, "w": 88, "h": 88, "shape": "circle", "font_size": 26, "visible_if": "media._connected", "label": ">>", "on_click": "widget:media:next"},
         {"type": "button", "x": 274, "y": 232, "w": 76, "h": 50, "shape": "pill", "font_size": 22, "visible_if": "media._connected", "label": "−", "on_click": "widget:media:vol_down"},
-        {"type": "button", "x": 360, "y": 232, "w": 150, "h": 50, "shape": "pill", "borderless": true, "visible_if": "media._connected", "label": "{media.volume_label}", "on_click": "widget:media:open"},
+        {"type": "button", "x": 360, "y": 232, "w": 150, "h": 50, "shape": "pill", "visible_if": "media._connected", "label": "{media.volume_label}", "on_click": "widget:media:open"},
         {"type": "button", "x": 520, "y": 232, "w": 76, "h": 50, "shape": "pill", "font_size": 22, "visible_if": "media._connected", "label": "+", "on_click": "widget:media:vol_up"},
         {"type": "button", "x": 606, "y": 232, "w": 104, "h": 50, "shape": "pill", "visible_if": "media._connected", "label": "Mute", "on_click": "widget:media:mute"},
         {"type": "text", "x": 274, "y": 60, "w": 460, "text": "No music app connected", "size": 26, "visible_if": "!media._connected"},
@@ -63,9 +70,23 @@
           "border": "border",
           "radius": 32,
           "children": [
-            {"type": "text", "w": 96, "text": " {time.hhmm}", "size": 28},
-            {"type": "text", "w": 96, "text": "{time.date}", "size": 13, "font": "mono", "color": "accent"},
-            {"type": "text", "w": 180, "text": "H {vr.hmd_battery} L {vr.left_battery} R {vr.right_battery}", "size": 12, "font": "mono", "color": "muted"},
+            {
+              "type": "row",
+              "w": 416,
+              "h": 40,
+              "padding": 10,
+              "gap": 12,
+              "align": "center",
+              "card": "#0d0618b8",
+              "border": "none",
+              "radius": 20,
+              "solid": true,
+              "children": [
+                {"type": "text", "w": 96, "text": " {time.hhmm}", "size": 28},
+                {"type": "text", "w": 96, "text": "{time.date}", "size": 13, "font": "mono", "color": "accent"},
+                {"type": "text", "w": 180, "text": "H {vr.hmd_battery} L {vr.left_battery} R {vr.right_battery}", "size": 12, "font": "mono", "color": "muted"}
+              ]
+            },
             {"type": "spacer", "flex": 1},
             {"type": "button", "w": 100, "h": 44, "shape": "pill", "label": "Apps", "on_click": "set_state:apps"},
             {"type": "button", "w": 116, "h": 44, "shape": "pill", "label": "Settings", "on_click": "set_state:settings"}
@@ -91,9 +112,23 @@
           "border": "border",
           "radius": 32,
           "children": [
-            {"type": "text", "w": 96, "text": " {time.hhmm}", "size": 28},
-            {"type": "text", "w": 96, "text": "{time.date}", "size": 13, "font": "mono", "color": "accent"},
-            {"type": "text", "w": 180, "text": "H {vr.hmd_battery} L {vr.left_battery} R {vr.right_battery}", "size": 12, "font": "mono", "color": "muted"},
+            {
+              "type": "row",
+              "w": 416,
+              "h": 40,
+              "padding": 10,
+              "gap": 12,
+              "align": "center",
+              "card": "#0d0618b8",
+              "border": "none",
+              "radius": 20,
+              "solid": true,
+              "children": [
+                {"type": "text", "w": 96, "text": " {time.hhmm}", "size": 28},
+                {"type": "text", "w": 96, "text": "{time.date}", "size": 13, "font": "mono", "color": "accent"},
+                {"type": "text", "w": 180, "text": "H {vr.hmd_battery} L {vr.left_battery} R {vr.right_battery}", "size": 12, "font": "mono", "color": "muted"}
+              ]
+            },
             {"type": "spacer", "flex": 1},
             {"type": "button", "w": 100, "h": 44, "shape": "pill", "label": "Deck", "on_click": "set_state:deck"},
             {"type": "button", "w": 116, "h": 44, "shape": "pill", "label": "Settings", "on_click": "set_state:settings"}
@@ -118,7 +153,21 @@
           "border": "border",
           "radius": 32,
           "children": [
-            {"type": "text", "w": 96, "text": " {time.hhmm}", "size": 28},
+            {
+              "type": "row",
+              "w": 116,
+              "h": 40,
+              "padding": 10,
+              "gap": 10,
+              "align": "center",
+              "card": "#0d0618b8",
+              "border": "none",
+              "radius": 20,
+              "solid": true,
+              "children": [
+                {"type": "text", "w": 96, "text": " {time.hhmm}", "size": 28}
+              ]
+            },
             {"type": "spacer", "flex": 1},
             {"type": "button", "w": 96, "h": 44, "shape": "pill", "label": "Deck", "on_click": "set_state:deck"},
             {"type": "button", "w": 140, "h": 44, "shape": "pill", "label": "Next colour", "on_click": "cycle_theme"},
