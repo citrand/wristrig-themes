@@ -9,7 +9,7 @@
   "tags": ["sleep", "dim", "minimal"],
   "min_wristrig_version": "0.1.10",
   "anchor": "top",
-  "animation": { "transition_ms": 240, "hover_ms": 140 },
+  "animation": {"transition_ms": 420, "hover_ms": 160, "state_transition": "fade", "easing": "in_out", "state_out_ms": 200},
   "canvas": { "width": 760, "height": 560, "transparent": true },
   "style": {
     "corner_radius": 20.0,

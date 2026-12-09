@@ -13,10 +13,7 @@
  ],
  "min_wristrig_version": "0.1.10",
  "anchor": "top",
- "animation": {
-  "transition_ms": 120,
-  "hover_ms": 70
- },
+ "animation": {"transition_ms": 160, "hover_ms": 70, "state_transition": "wipe_right", "easing": "linear"},
  "canvas": {
   "width": 784,
   "height": 560,

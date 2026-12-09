@@ -9,7 +9,7 @@
   "tags": ["cute", "pastel", "round"],
   "min_wristrig_version": "0.1.10",
   "anchor": "center",
-  "animation": {"transition_ms": 200, "hover_ms": 120},
+  "animation": {"transition_ms": 260, "hover_ms": 120, "state_transition": "pop", "easing": "bounce"},
   "canvas": {"width": 460, "height": 760, "transparent": true},
   "style": {"corner_radius": 28.0, "button_radius": 24.0, "glass_sheen": false, "toggle_style": "pill", "bg_color": "#fff8fbff", "surface_color": "#fdeef5ff", "border_color": "#d6b27890", "button_bg": "#ffffffff", "button_hover_bg": "#ffe3f0ff", "text_color": "#6b4a5eff", "muted_color": "#a98a9cff", "success_color": "#4fbf95ff", "danger_color": "#e8708aff"},
   "floating_frame": {"card": "bg", "border": "border", "radius": 28.0, "padding": 14.0, "shadow": false, "close_button_shape": "pill", "default_width_meters": 0.42, "default_distance_meters": 0.65, "default_curvature": 0.05},

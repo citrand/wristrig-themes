@@ -9,7 +9,7 @@
   "tags": ["music", "club", "media"],
   "min_wristrig_version": "0.1.10",
   "anchor": "top",
-  "animation": {"transition_ms": 160, "hover_ms": 100},
+  "animation": {"transition_ms": 220, "hover_ms": 100, "state_transition": "flicker", "state_transitions": {"settings": "zoom_in"}, "easing": "out"},
   "canvas": {"width": 780, "height": 560, "transparent": true},
   "style": {"corner_radius": 28.0, "button_radius": 22.0, "glass_sheen": false, "toggle_style": "pill", "bg_color": "#0d0618f0", "surface_color": "#170a28ee", "border_color": "#ffffff2a", "button_bg": "#ffffff1c", "button_hover_bg": "#ffffff3c", "text_color": "#f6f0ffff", "muted_color": "#b9a8d6ff", "success_color": "#5cf2a6ff", "danger_color": "#ff5c7aff"},
   "floating_frame": {"card": "bg", "border": "border", "radius": 28.0, "padding": 14.0, "shadow": false, "close_button_shape": "pill", "default_width_meters": 0.42, "default_distance_meters": 0.65, "default_curvature": 0.05},

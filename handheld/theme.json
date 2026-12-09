@@ -9,7 +9,7 @@
   "tags": ["retro", "lcd", "playful"],
   "min_wristrig_version": "0.1.10",
   "anchor": "top",
-  "animation": {"transition_ms": 0, "hover_ms": 60},
+  "animation": {"transition_ms": 160, "hover_ms": 60, "state_transition": "wipe_down", "easing": "linear"},
   "canvas": {"width": 760, "height": 640, "transparent": true},
   "style": {"corner_radius": 4.0, "button_radius": 8.0, "glass_sheen": false, "toggle_style": "badge", "bg_color": "#8bac0fff", "surface_color": "#0f380f1c", "border_color": "#0f380f80", "button_bg": "#ece8dcff", "button_hover_bg": "#ffffffff", "text_color": "#0f380fff", "muted_color": "#306230ff", "success_color": "#5f8f1fff", "danger_color": "#8a1f1fff"},
   "floating_frame": {"card": "bg", "border": "border", "radius": 4.0, "padding": 14.0, "shadow": false, "close_button_shape": "rect", "default_width_meters": 0.42, "default_distance_meters": 0.65, "default_curvature": 0.05},

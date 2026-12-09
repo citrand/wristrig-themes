@@ -9,7 +9,7 @@
   "tags": ["photo", "light", "portrait"],
   "min_wristrig_version": "0.1.10",
   "anchor": "center",
-  "animation": { "transition_ms": 160, "hover_ms": 100 },
+  "animation": {"transition_ms": 240, "hover_ms": 100, "state_transition": "flip_y", "state_transitions": {"settings": "slide"}, "easing": "in_out"},
   "canvas": { "width": 480, "height": 760, "transparent": true },
   "style": {
     "corner_radius": 6.0,
