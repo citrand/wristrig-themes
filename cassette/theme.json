@@ -6,7 +6,7 @@
   "author": "WristRig Contributors",
   "license": "MIT",
   "description": "A cassette tape: the time is written on the paper label, the two reels behind the little window open your apps and the settings, and the colour presets change the plastic shell.",
-  "tags": ["wrist", "retro", "music"],
+  "tags": ["retro", "music", "object"],
   "min_wristrig_version": "0.1.10",
   "anchor": "top",
   "animation": {"transition_ms": 180, "hover_ms": 90, "window_open": "slide_up", "window_open_ms": 200, "window_close": "reverse", "easing": "out"},

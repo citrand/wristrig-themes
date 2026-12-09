@@ -6,7 +6,7 @@
   "author": "WristRig Contributors",
   "license": "MIT",
   "description": "A postage stamp: perforated paper, the time as the big printed value, and a postmark that carries today's date. The colour presets change the ink of the whole stamp.",
-  "tags": ["wrist", "paper", "classic"],
+  "tags": ["paper", "classic", "object"],
   "min_wristrig_version": "0.1.10",
   "anchor": "top",
   "animation": {"transition_ms": 200, "hover_ms": 100, "window_open": "scale_fade", "window_open_ms": 220, "window_close": "reverse", "easing": "in_out"},

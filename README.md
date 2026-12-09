@@ -12,9 +12,12 @@ as well as colour.
 
 | Folder | Name | Made for | Who it is for |
 |---|---|---|---|
+| `rosace/` | Rosace | wrist | Gothic and lolita outfits. A rose window drawn in light: fine concentric circles, a ring of beads, and the headset battery as the arc around the time. |
+| `shippo/` | Shippo | wrist | Kimono and other Japanese dress. The time between two bands of the interlocking-circles pattern, with the date written the Japanese way. |
+| `riot/` | Riot | wrist | Punk and street outfits. The time huge and printed twice, slightly off, on a solid slab of colour, with hard cut-corner boxes for buttons. |
 | `festival/` | Festival | wrist | Festivals, live shows and loud outfits. A printed pass in a neon colour with the time on it in black; the tear-off tab opens the settings and the round snap opens your apps. |
-| `cassette/` | Cassette | wrist | Retro looks and music lovers. A cassette tape with the time written on its label; the two reels open your apps and the settings, and the colour presets change the plastic shell. |
-| `stamp/` | Stamp | wrist | Paper goods and classic looks. A postage stamp with the time as its printed value and today's date in the postmark; the colour presets change the ink. |
+| `cassette/` | Cassette | world | Retro looks and music lovers. A cassette tape with the time written on its label; the two reels open your apps and the settings, and the colour presets change the plastic shell. |
+| `stamp/` | Stamp | world | Paper goods and classic looks. A postage stamp with the time as its printed value and today's date in the postmark; the colour presets change the ink. |
 | `charm/` | Charm | wrist or world | Cute avatars and pastel outfits. A round charm trimmed with lace and a ribbon bow. |
 | `ticket/` | Ticket | world (wide enough for the wrist, but its small print is hard to read there) | Lovers of paper goods. A boarding-pass stub whose tear-off end holds the buttons; apps and settings print out below as a receipt. |
 | `instant/` | Instant | world, or held up in the hand | Anyone who wants to wear favourite pictures. An instant-photo print with the time written in the white margin. |
@@ -24,11 +27,14 @@ as well as colour.
 | `on-air/` | On Air | world or head | Streamers. A tally sign, stream and record buttons, scene switching and the session clock. Needs the OBS Remote app. |
 | `handheld/` | Handheld | world, or held in the hand | Retro-game fans. A chunky coloured shell with a pea-green LCD. |
 
-The three wrist themes are small flat things meant to hover over the forearm: read at arm's
-length at about 14 cm wide, with two large targets. Their apps and settings open as floating
-windows in the same colour as the theme. The fixed words printed on them ("APPS", "SETTINGS",
-"ALL ACCESS" and so on) are part of the pictures, drawn by `scripts/make_art.py` with fonts that
-ship with Windows.
+Rosace, Shippo and Riot are holograms: light projected over the back of the hand, with no body
+of their own. They are built from lines, rings and type in the theme colour, so the colour
+presets change the whole projection, and the dark glass behind them follows the Background
+Opacity setting down to nothing. They are read at arm's length at about 14 cm wide, have two
+large targets, and open apps and settings as floating windows.
+
+The fixed words printed on Festival, Cassette and Stamp ("APPS", "SETTINGS" and so on) are part
+of the pictures, drawn by `scripts/make_art.py` with fonts that ship with Windows.
 
 All of them need **WristRig 0.1.10 or later**: their settings view is sized for the five fixed tabs
 of the settings panel introduced in that version, and they use free placement (0.1.7+).
@@ -53,7 +59,7 @@ pictures (newer than 0.1.12); older versions show `instant/photo.png` instead.
 
 ### Dates
 
-The date follows the user's Date Format setting in every theme. Ticket and Handheld ask for the
+The date follows the user's Date Format setting in every theme. Shippo asks for the Japanese form (`"date_format": "ja"`). Ticket and Handheld ask for the
 `WED DEC 09` form (`"date_format": "en"`) because a boarding pass and a dot-matrix LCD read
 wrong otherwise; the user can still override that with Theme Date Style.
 

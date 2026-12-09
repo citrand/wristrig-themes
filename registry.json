@@ -3,6 +3,57 @@
   "themes": [
     {
       "kind": "theme",
+      "id": "rosace",
+      "name": "Rosace",
+      "version": "1.0.0",
+      "author": "citrand",
+      "description": "A rose window drawn in light over your hand, for gothic and lolita outfits: fine concentric circles, a ring of beads, the time in the middle and the headset battery as the glowing arc around it.",
+      "release_notes": "First release.",
+      "tags": [
+        "wrist",
+        "hologram",
+        "gothic"
+      ],
+      "min_wristrig_version": "0.1.10",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-rosace.zip",
+      "sha256": ""
+    },
+    {
+      "kind": "theme",
+      "id": "shippo",
+      "name": "Shippo",
+      "version": "1.0.0",
+      "author": "citrand",
+      "description": "A band of light for kimono and other Japanese dress: the time between two rows of the interlocking-circles pattern, with the date written the Japanese way.",
+      "release_notes": "First release.",
+      "tags": [
+        "wrist",
+        "hologram",
+        "japanese"
+      ],
+      "min_wristrig_version": "0.1.10",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-shippo.zip",
+      "sha256": ""
+    },
+    {
+      "kind": "theme",
+      "id": "riot",
+      "name": "Riot",
+      "version": "1.0.0",
+      "author": "citrand",
+      "description": "Loud light for punk and street outfits: the time huge and printed twice, slightly off, a solid slab of colour under it for the date, and hard cut-corner boxes for the two buttons.",
+      "release_notes": "First release.",
+      "tags": [
+        "wrist",
+        "hologram",
+        "punk"
+      ],
+      "min_wristrig_version": "0.1.10",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-riot.zip",
+      "sha256": ""
+    },
+    {
+      "kind": "theme",
       "id": "festival",
       "name": "Festival",
       "version": "1.0.0",
@@ -27,9 +78,9 @@
       "description": "A cassette tape: the time is written on the paper label, the two reels behind the little window open your apps and the settings, and the colour presets change the plastic shell.",
       "release_notes": "First release.",
       "tags": [
-        "wrist",
         "retro",
-        "music"
+        "music",
+        "object"
       ],
       "min_wristrig_version": "0.1.10",
       "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-cassette.zip",
@@ -44,9 +95,9 @@
       "description": "A postage stamp: perforated paper, the time as the big printed value, and a postmark that carries today's date. The colour presets change the ink of the whole stamp.",
       "release_notes": "First release.",
       "tags": [
-        "wrist",
         "paper",
-        "classic"
+        "classic",
+        "object"
       ],
       "min_wristrig_version": "0.1.10",
       "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-stamp.zip",

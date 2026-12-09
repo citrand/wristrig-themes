@@ -1,0 +1,228 @@
+{
+  "schema_version": 3,
+  "id": "shippo",
+  "name": "Shippo",
+  "version": "1.0.0",
+  "author": "WristRig Contributors",
+  "license": "MIT",
+  "description": "A band of light for kimono and other Japanese dress: the time between two rows of the interlocking-circles pattern, with the date written the Japanese way.",
+  "tags": ["wrist", "hologram", "japanese"],
+  "min_wristrig_version": "0.1.10",
+  "anchor": "top",
+  "animation": {"transition_ms": 260, "hover_ms": 140, "window_open": "fade", "window_open_ms": 260, "window_close": "fade", "easing": "in_out"},
+  "canvas": {"width": 600, "height": 284, "transparent": true},
+  "style": {"corner_radius": 26.0, "button_radius": 22.0, "glass_sheen": false, "toggle_style": "pill", "bg_color": "#08080cd8", "surface_color": "#ffffff12", "border_color": "#ffffff40", "button_bg": "#ffffff1c", "button_hover_bg": "#ffffff4a", "text_color": "#f6f2f2ff", "muted_color": "#c8c4ccff", "success_color": "#7dffb0ff", "danger_color": "#ff6b6bff"},
+  "floating_frame": {"card": "bg", "border": "border", "radius": 26.0, "padding": 14.0, "shadow": false, "close_button_shape": "pill", "default_width_meters": 0.42, "default_distance_meters": 0.65, "default_curvature": 0.05},
+  "default_state": "face",
+  "icon_style": "none",
+  "default_color": "shu",
+  "colors": {
+    "shu": {"label": "Vermilion", "accent": "#ff5a36ff"},
+    "ai": {"label": "Indigo", "accent": "#6e9bffff"},
+    "kin": {"label": "Gold", "accent": "#ffcf4aff"},
+    "sakura": {"label": "Cherry Blossom", "accent": "#ff9ec4ff"},
+    "wakakusa": {"label": "Young Grass", "accent": "#a8e05fff"}
+  },
+  "root": {
+    "type": "col",
+    "padding": 0,
+    "children": [
+      {"type": "state_switch"}
+    ]
+  },
+  "states": {
+    "face": {
+      "type": "col",
+      "w": 600,
+      "h": 284,
+      "children": [
+        {"type": "col", "x": 30, "y": 0, "w": 540, "h": 284, "card": "#0b0a08c4", "border": "none", "radius": 28},
+        {"type": "ring", "x": 70, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 90, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 110, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 130, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 150, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 170, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 190, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 210, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 230, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 250, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 270, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 290, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 310, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 330, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 350, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 370, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 390, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 410, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 430, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 450, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 470, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 490, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 510, "y": 6, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 70, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 90, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 110, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 130, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 150, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 170, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 190, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 210, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 230, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 250, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 270, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 290, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 310, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 330, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 350, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 370, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 390, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 410, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 430, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 450, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 470, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 490, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 510, "y": 26, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 70, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 90, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 110, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 130, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 150, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 170, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 190, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 210, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 230, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 250, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 270, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 290, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 310, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 330, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 350, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 370, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 390, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 410, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 430, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 450, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 470, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 490, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 510, "y": 218, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 70, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 90, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 110, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 130, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 150, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 170, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 190, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 210, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 230, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 250, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 270, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 290, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 310, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 330, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 350, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 370, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 390, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 410, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 430, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 450, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 470, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 490, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "ring", "x": 510, "y": 238, "w": 40, "h": 40, "value_key": "_none.zero", "thickness": 2, "color": "accent", "track_color": "accent"},
+        {"type": "text", "x": 164, "y": 62, "w": 280, "text": "{time.hhmm}", "size": 110, "color": "accent"},
+        {"type": "text", "x": 236, "y": 172, "w": 140, "text": "{time.date}", "size": 22},
+        {"type": "text", "x": 252, "y": 202, "w": 110, "text": "HMD {vr.hmd_battery}", "size": 15, "font": "mono", "color": "#c8c4ccff"},
+        {"type": "ring", "x": 52, "y": 96, "w": 88, "h": 88, "value_key": "_none.zero", "thickness": 3, "color": "accent", "track_color": "accent"},
+        {"type": "text", "x": 66, "y": 126, "w": 64, "text": "アプリ", "size": 20},
+        {"type": "ring", "x": 460, "y": 96, "w": 88, "h": 88, "value_key": "_none.zero", "thickness": 3, "color": "accent", "track_color": "accent"},
+        {"type": "text", "x": 484, "y": 126, "w": 44, "text": "設定", "size": 20},
+        {"type": "button", "x": 52, "y": 96, "w": 88, "h": 88, "shape": "circle", "borderless": true, "label": " ", "on_click": "toggle_window:apps"},
+        {"type": "button", "x": 460, "y": 96, "w": 88, "h": 88, "shape": "circle", "borderless": true, "label": " ", "on_click": "toggle_window:settings"}
+      ]
+    }
+  },
+  "windows": {
+    "apps": {
+      "width_meters": 0.5,
+      "distance_meters": 0.6,
+      "curvature": 0.04,
+      "canvas": {"width": 780, "height": 560, "transparent": true},
+      "default_state": "main",
+      "root": {
+        "type": "col",
+        "padding": 14,
+        "gap": 10,
+        "card": "bg",
+        "border": "accent",
+        "radius": 26,
+        "children": [
+          {
+            "type": "row",
+            "h": 52,
+            "gap": 10,
+            "align": "center",
+            "children": [
+              {"type": "text", "w": 200, "text": " Apps", "size": 24},
+              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "accent"},
+              {"type": "spacer", "flex": 1},
+              {"type": "button", "w": 120, "h": 48, "shape": "pill", "font_size": 18, "label": "Close", "on_click": "close_window:apps"}
+            ]
+          },
+          {"type": "state_switch"}
+        ]
+      },
+      "states": {
+        "main": {
+          "type": "col",
+          "gap": 10,
+          "children": [
+            {"type": "widget_embed", "empty_text": "Turn on Media in Settings to get music buttons here."},
+            {"type": "widget_grid", "h": 216, "columns": 4, "rows": 2, "title": "Apps", "empty_text": "No apps turned on yet."},
+            {"type": "list", "h": 140, "title": "Notifications", "items_key": "notifications.items", "empty_text": "No notifications yet."}
+          ]
+        }
+      }
+    },
+    "settings": {
+      "width_meters": 0.5,
+      "distance_meters": 0.6,
+      "curvature": 0.04,
+      "canvas": {"width": 780, "height": 560, "transparent": true},
+      "default_state": "main",
+      "root": {
+        "type": "col",
+        "padding": 14,
+        "gap": 10,
+        "card": "bg",
+        "border": "accent",
+        "radius": 26,
+        "children": [
+          {
+            "type": "row",
+            "h": 52,
+            "gap": 10,
+            "align": "center",
+            "children": [
+              {"type": "text", "w": 200, "text": " Settings", "size": 24},
+              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "accent"},
+              {"type": "spacer", "flex": 1},
+              {"type": "button", "w": 170, "h": 48, "shape": "pill", "font_size": 18, "label": "Next colour", "on_click": "cycle_theme"},
+              {"type": "button", "w": 120, "h": 48, "shape": "pill", "font_size": 18, "label": "Close", "on_click": "close_window:settings"}
+            ]
+          },
+          {"type": "state_switch"}
+        ]
+      },
+      "states": {
+        "main": {
+          "type": "col",
+          "gap": 10,
+          "children": [
+            {"type": "settings_panel", "h": 440, "tab_position": "top", "tab_style": "underline", "layout": "list"}
+          ]
+        }
+      }
+    }
+  },
+  "date_format": "ja"
+}
