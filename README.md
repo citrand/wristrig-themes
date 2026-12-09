@@ -12,9 +12,9 @@ as well as colour.
 
 | Folder | Name | Made for | Who it is for |
 |---|---|---|---|
-| `festival/` | Festival | wrist | Festivals, live shows and loud outfits. A wristband in a neon colour with the time printed on it in black; the tear-off tab opens the settings and the plastic snap opens your apps. |
-| `beads/` | Beads | wrist | Cute and handmade looks. Letter tiles spell the time between glossy beads, a small tag carries the date, and the big beads at both ends are the buttons. |
-| `flip/` | Flip | wrist | Classic and smart outfits. A leather strap with a brass flip clock and two engraved brass plates as buttons; the colour presets change the leather. |
+| `festival/` | Festival | wrist | Festivals, live shows and loud outfits. A printed pass in a neon colour with the time on it in black; the tear-off tab opens the settings and the round snap opens your apps. |
+| `cassette/` | Cassette | wrist | Retro looks and music lovers. A cassette tape with the time written on its label; the two reels open your apps and the settings, and the colour presets change the plastic shell. |
+| `stamp/` | Stamp | wrist | Paper goods and classic looks. A postage stamp with the time as its printed value and today's date in the postmark; the colour presets change the ink. |
 | `charm/` | Charm | wrist or world | Cute avatars and pastel outfits. A round charm trimmed with lace and a ribbon bow. |
 | `ticket/` | Ticket | world (wide enough for the wrist, but its small print is hard to read there) | Lovers of paper goods. A boarding-pass stub whose tear-off end holds the buttons; apps and settings print out below as a receipt. |
 | `instant/` | Instant | world, or held up in the hand | Anyone who wants to wear favourite pictures. An instant-photo print with the time written in the white margin. |
@@ -24,10 +24,11 @@ as well as colour.
 | `on-air/` | On Air | world or head | Streamers. A tally sign, stream and record buttons, scene switching and the session clock. Needs the OBS Remote app. |
 | `handheld/` | Handheld | world, or held in the hand | Retro-game fans. A chunky coloured shell with a pea-green LCD. |
 
-The three wrist themes are short and wide with two large targets, because they are read at arm's
-length at about 14 cm wide. Their apps and settings open as floating windows instead of crowding
-the band. The fixed words printed on them ("APPS", "SETTINGS", "ALL ACCESS" and so on) are part of
-the pictures, drawn by `scripts/make_art.py` with fonts that ship with Windows.
+The three wrist themes are small flat things meant to hover over the forearm: read at arm's
+length at about 14 cm wide, with two large targets. Their apps and settings open as floating
+windows in the same colour as the theme. The fixed words printed on them ("APPS", "SETTINGS",
+"ALL ACCESS" and so on) are part of the pictures, drawn by `scripts/make_art.py` with fonts that
+ship with Windows.
 
 All of them need **WristRig 0.1.10 or later**: their settings view is sized for the five fixed tabs
 of the settings panel introduced in that version, and they use free placement (0.1.7+).

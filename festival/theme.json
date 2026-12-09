@@ -5,13 +5,13 @@
   "version": "1.0.0",
   "author": "WristRig Contributors",
   "license": "MIT",
-  "description": "A festival wristband: a strip in a loud colour with the time printed on it in black, a tear-off tab that opens the settings and a plastic snap that opens your apps.",
+  "description": "A festival pass: a printed strip in a loud colour with the time printed on it in black, a tear-off tab that opens the settings and a plastic snap that opens your apps.",
   "tags": ["wrist", "print", "bright"],
   "min_wristrig_version": "0.1.10",
   "anchor": "top",
   "animation": {"transition_ms": 160, "hover_ms": 70, "window_open": "slide_down", "window_open_ms": 200, "window_close": "reverse", "easing": "out"},
   "canvas": {"width": 720, "height": 170, "transparent": true},
-  "style": {"corner_radius": 4.0, "button_radius": 3.0, "glass_sheen": false, "toggle_style": "badge", "bg_color": "#fafaf6fa", "surface_color": "#eeeee8ff", "border_color": "#0e0e1066", "button_bg": "#0e0e1014", "button_hover_bg": "#0e0e1038", "text_color": "#0e0e10ff", "muted_color": "#55555cff", "success_color": "#1f9d55ff", "danger_color": "#d92d20ff"},
+  "style": {"corner_radius": 4.0, "button_radius": 3.0, "glass_sheen": false, "toggle_style": "badge", "bg_color": "#fafaf6fa", "surface_color": "#fffffff0", "border_color": "#0e0e10aa", "button_bg": "#ffffff8c", "button_hover_bg": "#ffffffd0", "text_color": "#0e0e10ff", "muted_color": "#55555cff", "success_color": "#1f9d55ff", "danger_color": "#d92d20ff"},
   "floating_frame": {"card": "bg", "border": "border", "radius": 4.0, "padding": 14.0, "shadow": false, "close_button_shape": "rect", "default_width_meters": 0.42, "default_distance_meters": 0.65, "default_curvature": 0.05},
   "default_state": "face",
   "icon_style": "none",
@@ -57,7 +57,7 @@
         "type": "col",
         "padding": 14,
         "gap": 10,
-        "card": "bg",
+        "card": "accent",
         "border": "#0e0e10ff",
         "radius": 4,
         "children": [
@@ -68,7 +68,7 @@
             "align": "center",
             "children": [
               {"type": "text", "w": 200, "text": " APPS", "size": 24},
-              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "accent"},
+              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "#0e0e10ff"},
               {"type": "spacer", "flex": 1},
               {"type": "button", "w": 120, "h": 48, "shape": "rect", "font_size": 18, "label": "CLOSE", "on_click": "close_window:apps"}
             ]
@@ -98,7 +98,7 @@
         "type": "col",
         "padding": 14,
         "gap": 10,
-        "card": "bg",
+        "card": "accent",
         "border": "#0e0e10ff",
         "radius": 4,
         "children": [
@@ -109,7 +109,7 @@
             "align": "center",
             "children": [
               {"type": "text", "w": 200, "text": " SETTINGS", "size": 24},
-              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "accent"},
+              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "#0e0e10ff"},
               {"type": "spacer", "flex": 1},
               {"type": "button", "w": 170, "h": 48, "shape": "rect", "font_size": 18, "label": "NEXT COLOUR", "on_click": "cycle_theme"},
               {"type": "button", "w": 120, "h": 48, "shape": "rect", "font_size": 18, "label": "CLOSE", "on_click": "close_window:settings"}
@@ -123,7 +123,7 @@
           "type": "col",
           "gap": 10,
           "children": [
-            {"type": "settings_panel", "h": 440, "tab_position": "top", "tab_style": "underline", "layout": "list"}
+            {"type": "settings_panel", "h": 440, "tab_position": "top", "tab_style": "rect", "layout": "list"}
           ]
         }
       }

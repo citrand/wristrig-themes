@@ -7,7 +7,7 @@
       "name": "Festival",
       "version": "1.0.0",
       "author": "citrand",
-      "description": "A festival wristband: a strip in a loud colour with the time printed on it in black, a tear-off tab that opens the settings and a plastic snap that opens your apps.",
+      "description": "A festival pass: a printed strip in a loud colour with the time printed on it in black, a tear-off tab that opens the settings and a plastic snap that opens your apps.",
       "release_notes": "First release.",
       "tags": [
         "wrist",
@@ -20,36 +20,36 @@
     },
     {
       "kind": "theme",
-      "id": "beads",
-      "name": "Beads",
+      "id": "cassette",
+      "name": "Cassette",
       "version": "1.0.0",
       "author": "citrand",
-      "description": "A handmade bead bracelet: letter tiles spell out the time between glossy beads, a little tag carries the date, and the two big beads at the ends open your apps and the settings.",
+      "description": "A cassette tape: the time is written on the paper label, the two reels behind the little window open your apps and the settings, and the colour presets change the plastic shell.",
       "release_notes": "First release.",
       "tags": [
         "wrist",
-        "cute",
-        "handmade"
+        "retro",
+        "music"
       ],
       "min_wristrig_version": "0.1.10",
-      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-beads.zip",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-cassette.zip",
       "sha256": ""
     },
     {
       "kind": "theme",
-      "id": "flip",
-      "name": "Flip",
+      "id": "stamp",
+      "name": "Stamp",
       "version": "1.0.0",
       "author": "citrand",
-      "description": "A leather watch strap with a brass flip clock: the time on two split cards, the date under them, and two engraved brass plates riveted to the strap that open your apps and the settings. The colour presets change the leather.",
+      "description": "A postage stamp: perforated paper, the time as the big printed value, and a postmark that carries today's date. The colour presets change the ink of the whole stamp.",
       "release_notes": "First release.",
       "tags": [
         "wrist",
-        "leather",
+        "paper",
         "classic"
       ],
       "min_wristrig_version": "0.1.10",
-      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-flip.zip",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-stamp.zip",
       "sha256": ""
     },
     {

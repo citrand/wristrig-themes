@@ -404,7 +404,7 @@ def festival_print():
         bw = rnd.choice([1, 1, 2, 3]) * SS
         d.rectangle([x, (bot - 20) * SS, x + bw, (bot - 7) * SS], fill=ink)
         x += bw + rnd.choice([1, 2, 2, 3]) * SS
-    d.text((384 * SS, (bot - 19) * SS), "KEEP ON WRIST", font=_font("bahnschrift.ttf", 12), fill=ink)
+    d.text((384 * SS, (bot - 19) * SS), "NO REFUNDS", font=_font("bahnschrift.ttf", 12), fill=ink)
     # perforation and tear tab
     for y in range(top + 4, bot - 2, 8):
         d.ellipse([(518 - 2) * SS, y * SS, (518 + 2) * SS, (y + 4) * SS], fill=(0, 0, 0, 200))
@@ -431,114 +431,141 @@ def festival_print():
     finish(img, w, h, "festival/print.png")
 
 
-def _gloss(w, h, radius, path, label=None, hole=True):
-    """Shading and highlight for a bead of any colour (laid over a card in that colour)."""
-    img = canvas(w, h)
-    d = ImageDraw.Draw(img)
-    W, H, R = w * SS, h * SS, radius * SS
-    shade = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    sd = ImageDraw.Draw(shade)
-    sd.rounded_rectangle([0, 0, W - 1, H - 1], radius=R, fill=(0, 0, 0, 80))
-    sd.rounded_rectangle([-W * 0.08, -H * 0.16, W * 0.9, H * 0.86], radius=R, fill=(0, 0, 0, 0))
-    shade = shade.filter(ImageFilter.GaussianBlur(max(2, w // 10) * SS))
-    img.alpha_composite(shade)
-    hi = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(hi).ellipse([W * 0.16, H * 0.10, W * 0.56, H * 0.34], fill=(255, 255, 255, 190))
-    img.alpha_composite(hi.filter(ImageFilter.GaussianBlur(max(1, w // 22) * SS)))
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle([0, 0, W - 1, H - 1], radius=R, outline=(0, 0, 0, 60), width=SS)
-    if label:
-        f = _font("ariblk.ttf", int(h * 0.2))
-        box = f.getbbox(label)
-        d.text((W / 2 - (box[2] + box[0]) / 2 + SS, H / 2 - (box[3] + box[1]) / 2 + SS), label, font=f, fill=(0, 0, 0, 70))
-        d.text((W / 2 - (box[2] + box[0]) / 2, H / 2 - (box[3] + box[1]) / 2), label, font=f, fill=(255, 255, 255, 255))
-    mask = Image.new("L", img.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, W - 1, H - 1], radius=R, fill=255)
-    img.putalpha(ImageChops.multiply(img.getchannel("A"), mask))
-    finish(img, w, h, path)
+def _centered(d, cx, cy, text, font, fill):
+    box = font.getbbox(text)
+    d.text((cx - (box[2] + box[0]) / 2, cy - (box[3] + box[1]) / 2), text, font=font, fill=fill)
 
 
-def beads_art():
-    """Gloss overlays for the Beads theme: small beads, letter tiles and the two big charm beads."""
-    _gloss(46, 46, 23, "beads/bead.png")
-    _gloss(62, 92, 14, "beads/tile.png")
-    _gloss(104, 104, 52, "beads/charm-apps.png", "APPS")
-    _gloss(104, 104, 52, "beads/charm-set.png", "SET")
+def cassette_shell():
+    """Label, window, reels, screws and moulding of a compact cassette.
 
-
-def flip_strap():
-    """Grain, edge shading, stitches, holes and the engraved brass plates of a leather strap.
-
-    Drawn over a card in the accent colour, so the leather changes with the colour preset.
+    Drawn over a card in the accent colour, so the plastic shell changes with the colour preset.
     """
-    w, h = 720, 120
-    rnd = random.Random(9)
+    w, h = 620, 390
     img = canvas(w, h)
-    d = ImageDraw.Draw(img)
-    for _ in range(2600):
-        x, y = rnd.randrange(w * SS), rnd.randrange(h * SS)
-        r = rnd.randrange(1, 3) * SS
-        d.ellipse([x - r, y - r, x + r, y + r], fill=(0, 0, 0, rnd.randrange(8, 26)) if rnd.random() < 0.6 else (255, 255, 255, rnd.randrange(6, 18)))
-    img = img.filter(ImageFilter.GaussianBlur(SS * 0.6))
     edge = Image.new("RGBA", img.size, (0, 0, 0, 0))
     ed = ImageDraw.Draw(edge)
-    ed.rectangle([0, 0, w * SS, h * SS], fill=(0, 0, 0, 120))
-    ed.rounded_rectangle([5 * SS, 5 * SS, (w - 5) * SS, (h - 5) * SS], radius=8 * SS, fill=(0, 0, 0, 0))
+    ed.rectangle([0, 0, w * SS, h * SS], fill=(0, 0, 0, 110))
+    ed.rounded_rectangle([6 * SS, 5 * SS, (w - 6) * SS, (h - 9) * SS], radius=18 * SS, fill=(0, 0, 0, 0))
     img.alpha_composite(edge.filter(ImageFilter.GaussianBlur(5 * SS)))
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 2 * SS, w * SS, 4 * SS], fill=(255, 255, 255, 40))
-    for y in (13, h - 13):
-        for x in range(16, w - 14, 15):
-            d.line([x * SS, y * SS, (x + 9) * SS, (y - 1) * SS], fill=(244, 232, 204, 255), width=2 * SS)
-            d.line([x * SS, (y + 2) * SS, (x + 9) * SS, (y + 1) * SS], fill=(0, 0, 0, 70), width=SS)
-    for x in (664, 692):
-        d.ellipse([(x - 7) * SS, 53 * SS, (x + 7) * SS, 67 * SS], fill=(10, 8, 6, 235))
-        d.arc([(x - 7) * SS, 53 * SS, (x + 7) * SS, 67 * SS], 20, 160, fill=(255, 255, 255, 70), width=SS)
+    d.rounded_rectangle([3 * SS, 3 * SS, (w - 3) * SS, (h - 3) * SS], radius=20 * SS, outline=(255, 255, 255, 60), width=SS)
+    # lower moulding
+    d.polygon([(118 * SS, 284 * SS), (502 * SS, 284 * SS), (532 * SS, 388 * SS), (88 * SS, 388 * SS)], fill=(0, 0, 0, 46), outline=(0, 0, 0, 120))
+    for cx in (196, 424):
+        d.ellipse([(cx - 13) * SS, 327 * SS, (cx + 13) * SS, 353 * SS], fill=(12, 12, 14, 235))
+    for cx in (268, 352):
+        d.rounded_rectangle([(cx - 9) * SS, 344 * SS, (cx + 9) * SS, 362 * SS], radius=3 * SS, fill=(12, 12, 14, 235))
+    for cx, cy in ((20, 20), (600, 20), (20, 370), (600, 370), (310, 372)):
+        d.ellipse([(cx - 8) * SS, (cy - 8) * SS, (cx + 8) * SS, (cy + 8) * SS], fill=(196, 198, 202, 255), outline=(70, 72, 76, 255), width=SS)
+        d.line([(cx - 5) * SS, cy * SS, (cx + 5) * SS, cy * SS], fill=(70, 72, 76, 255), width=2 * SS)
+        d.line([cx * SS, (cy - 5) * SS, cx * SS, (cy + 5) * SS], fill=(70, 72, 76, 255), width=2 * SS)
+    # paper label
+    d.rounded_rectangle([34 * SS, 26 * SS, 586 * SS, 264 * SS], radius=10 * SS, fill=(247, 241, 226, 255), outline=(0, 0, 0, 90), width=SS)
+    ink = (28, 28, 40, 255)
+    for y in (80, 116):
+        d.line([318 * SS, y * SS, 568 * SS, y * SS], fill=(28, 28, 40, 110), width=SS)
+    for k, a in enumerate((230, 150, 80)):
+        d.rectangle([34 * SS, (130 + k * 7) * SS, 586 * SS, (135 + k * 7) * SS], fill=(28, 28, 40, a))
+    d.rectangle([46 * SS, 166 * SS, 84 * SS, 236 * SS], fill=ink)
+    _centered(d, 65 * SS, 200 * SS, "A", _font("ariblk.ttf", 34), (247, 241, 226, 255))
+    d.rectangle([536 * SS, 166 * SS, 574 * SS, 236 * SS], outline=ink, width=2 * SS)
+    _centered(d, 555 * SS, 200 * SS, "60", _font("ariblk.ttf", 20), ink)
+    f = _font("bahnschrift.ttf", 15)
+    _centered(d, 117 * SS, 178 * SS, "APPS", f, ink)
+    _centered(d, 503 * SS, 178 * SS, "SET", f, ink)
+    d.polygon([(108 * SS, 196 * SS), (108 * SS, 226 * SS), (132 * SS, 211 * SS)], fill=ink)
+    d.polygon([(512 * SS, 196 * SS), (512 * SS, 226 * SS), (488 * SS, 211 * SS)], fill=ink)
+    d.text((46 * SS, 246 * SS), "TYPE I  ·  NORMAL POSITION  ·  HOME TAPING IS MAKING MEMORIES", font=_font("bahnschrift.ttf", 10), fill=(28, 28, 40, 200))
+    # window with reels
+    win = [150 * SS, 158 * SS, 470 * SS, 240 * SS]
+    d.rounded_rectangle(win, radius=10 * SS, fill=(26, 26, 30, 255))
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    for cx, r in ((215, 56), (405, 38)):
+        ld.ellipse([(cx - r) * SS, (199 - r) * SS, (cx + r) * SS, (199 + r) * SS], fill=(74, 48, 34, 255))
+    for cx in (215, 405):
+        ld.ellipse([(cx - 28) * SS, 171 * SS, (cx + 28) * SS, 227 * SS], fill=(238, 238, 234, 255))
+        ld.ellipse([(cx - 15) * SS, 184 * SS, (cx + 15) * SS, 214 * SS], fill=(26, 26, 30, 255))
+        for k in range(6):
+            a = math.tau * k / 6
+            ld.polygon([((cx + 15 * math.cos(a - 0.22)) * SS, (199 + 15 * math.sin(a - 0.22)) * SS), ((cx + 15 * math.cos(a + 0.22)) * SS, (199 + 15 * math.sin(a + 0.22)) * SS), ((cx + 8 * math.cos(a)) * SS, (199 + 8 * math.sin(a)) * SS)], fill=(238, 238, 234, 255))
+    wm = Image.new("L", img.size, 0)
+    ImageDraw.Draw(wm).rounded_rectangle([154 * SS, 162 * SS, 466 * SS, 236 * SS], radius=7 * SS, fill=255)
+    layer.putalpha(ImageChops.multiply(layer.getchannel("A"), wm))
+    img.alpha_composite(layer)
+    glare = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(glare).rounded_rectangle([154 * SS, 162 * SS, 466 * SS, 196 * SS], radius=7 * SS, fill=(255, 255, 255, 26))
+    img.alpha_composite(glare)
     mask = Image.new("L", img.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w * SS - 1, h * SS - 1], radius=10 * SS, fill=255)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w * SS - 1, h * SS - 1], radius=22 * SS, fill=255)
     img.putalpha(ImageChops.multiply(img.getchannel("A"), mask))
-    d = ImageDraw.Draw(img)
-    for x0, label in ((34, "APPS"), (522, "SET")):
-        x1, y0, y1 = x0 + 124, 30, 90
-        d.rounded_rectangle([(x0 + 2) * SS, (y0 + 4) * SS, (x1 + 2) * SS, (y1 + 4) * SS], radius=8 * SS, fill=(0, 0, 0, 90))
-        plate = vgradient((x1 - x0) * SS, (y1 - y0) * SS, [(0, (250, 232, 170)), (0.45, (206, 168, 88)), (1, (150, 112, 48))]).convert("RGBA")
-        pm = Image.new("L", plate.size, 0)
-        ImageDraw.Draw(pm).rounded_rectangle([0, 0, plate.size[0] - 1, plate.size[1] - 1], radius=8 * SS, fill=255)
-        img.paste(plate, (x0 * SS, y0 * SS), pm)
-        d.rounded_rectangle([x0 * SS, y0 * SS, x1 * SS, y1 * SS], radius=8 * SS, outline=(96, 68, 24, 255), width=SS)
-        for rx in (x0 + 12, x1 - 12):
-            d.ellipse([(rx - 5) * SS, 55 * SS, (rx + 5) * SS, 65 * SS], fill=(236, 210, 140, 255), outline=(96, 68, 24, 255), width=SS)
-        f = _font("georgiab.ttf", 22)
-        box = f.getbbox(label)
-        cx, cy = (x0 + x1) / 2 * SS, (y0 + y1) / 2 * SS
-        d.text((cx - (box[2] + box[0]) / 2, cy - (box[3] + box[1]) / 2 + SS), label, font=f, fill=(255, 246, 210, 200))
-        d.text((cx - (box[2] + box[0]) / 2, cy - (box[3] + box[1]) / 2), label, font=f, fill=(74, 50, 14, 255))
-    finish(img, w, h, "flip/strap.png")
+    finish(img, w, h, "cassette/shell.png")
 
 
-def flip_case():
-    """Brass case with two flip cards; the time is drawn over it by the theme."""
-    w, h = 330, 200
+def stamp_art():
+    """Perforated paper, engraved line work and a postmark for the Stamp theme.
+
+    The printed panel between paper and line work is a card in the accent colour.
+    """
+    w, h = 520, 330
     img = canvas(w, h)
-    d = ImageDraw.Draw(img)
     sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(sh).rounded_rectangle([6 * SS, 10 * SS, (w - 2) * SS, (h - 1) * SS], radius=26 * SS, fill=(0, 0, 0, 120))
-    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5 * SS)))
-    brass = vgradient(w * SS, h * SS, [(0, (255, 240, 184)), (0.2, (214, 176, 96)), (0.6, (188, 148, 70)), (1, (126, 92, 36))]).convert("RGBA")
-    m = Image.new("L", img.size, 0)
-    ImageDraw.Draw(m).rounded_rectangle([2 * SS, 2 * SS, (w - 6) * SS, (h - 8) * SS], radius=26 * SS, fill=255)
-    img.paste(brass, (0, 0), m)
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle([2 * SS, 2 * SS, (w - 6) * SS, (h - 8) * SS], radius=26 * SS, outline=(90, 64, 20, 255), width=SS)
-    d.rounded_rectangle([14 * SS, 14 * SS, (w - 18) * SS, (h - 20) * SS], radius=16 * SS, fill=(8, 8, 9, 255), outline=(90, 64, 20, 255), width=2 * SS)
-    for x0 in (29, 170):
-        d.rounded_rectangle([x0 * SS, 26 * SS, (x0 + 126) * SS, 138 * SS], radius=9 * SS, fill=(34, 34, 38, 255))
-        d.rounded_rectangle([x0 * SS, 26 * SS, (x0 + 126) * SS, 82 * SS], radius=9 * SS, fill=(44, 44, 49, 255))
-        d.rectangle([x0 * SS, 70 * SS, (x0 + 126) * SS, 82 * SS], fill=(44, 44, 49, 255))
-        for hx in (x0 - 4, x0 + 126):
-            d.rectangle([hx * SS, 76 * SS, (hx + 4) * SS, 88 * SS], fill=(120, 120, 126, 255))
-    d.line([24 * SS, 144 * SS, 302 * SS, 144 * SS], fill=(60, 60, 64, 255), width=SS)
-    finish(img, w, h, "flip/case.png")
+    ImageDraw.Draw(sh).rectangle([10 * SS, 12 * SS, (w - 6) * SS, (h - 4) * SS], fill=(0, 0, 0, 90))
+    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(4 * SS)))
+    paper = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    pd = ImageDraw.Draw(paper)
+    pd.rectangle([8 * SS, 8 * SS, (w - 8) * SS, (h - 8) * SS], fill=(250, 245, 232, 255))
+    cut = Image.new("L", img.size, 255)
+    cd = ImageDraw.Draw(cut)
+    nx, ny = 22, 14
+    for k in range(nx + 1):
+        x = 8 + (w - 16) * k / nx
+        for y in (8, h - 8):
+            cd.ellipse([(x - 7) * SS, (y - 7) * SS, (x + 7) * SS, (y + 7) * SS], fill=0)
+    for k in range(ny + 1):
+        y = 8 + (h - 16) * k / ny
+        for x in (8, w - 8):
+            cd.ellipse([(x - 7) * SS, (y - 7) * SS, (x + 7) * SS, (y + 7) * SS], fill=0)
+    paper.putalpha(ImageChops.multiply(paper.getchannel("A"), cut))
+    img.alpha_composite(paper)
+    finish(img, w, h, "stamp/paper.png")
+
+    pw, ph = 464, 274
+    ink = canvas(pw, ph)
+    d = ImageDraw.Draw(ink)
+    white = (255, 252, 240, 255)
+    for k in range(34):
+        y0 = (6 + k * 8) * SS
+        pts = [(x * SS, y0 + math.sin(x / 19 + k * 0.7) * 3 * SS) for x in range(0, pw + 4, 4)]
+        d.line(pts, fill=(255, 252, 240, 34), width=SS)
+    d.rectangle([7 * SS, 7 * SS, (pw - 7) * SS, (ph - 7) * SS], outline=white, width=2 * SS)
+    d.rectangle([12 * SS, 12 * SS, (pw - 12) * SS, (ph - 12) * SS], outline=(255, 252, 240, 150), width=SS)
+    d.text((24 * SS, 20 * SS), "VR POST", font=_font("georgiab.ttf", 20), fill=white)
+    f = _font("bahnschrift.ttf", 12)
+    box = f.getbbox("PAR AVION  ·  AIR MAIL")
+    d.text(((pw - 24) * SS - box[2], 26 * SS), "PAR AVION  ·  AIR MAIL", font=f, fill=white)
+    fb = _font("georgiab.ttf", 20)
+    for x0, x1, label in ((24, 184, "APPS"), (280, 440, "SETTINGS")):
+        d.rounded_rectangle([x0 * SS, 196 * SS, x1 * SS, 252 * SS], radius=6 * SS, fill=(255, 252, 240, 34), outline=white, width=2 * SS)
+        _centered(d, (x0 + x1) / 2 * SS, 224 * SS, label, fb, white)
+    finish(ink, pw, ph, "stamp/ink.png")
+
+    mw, mh = 250, 150
+    pm = canvas(mw, mh)
+    d = ImageDraw.Draw(pm)
+    blk = (20, 20, 26, 215)
+    cx, cy, r = 72 * SS, 75 * SS, 66 * SS
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=blk, width=3 * SS)
+    d.ellipse([cx - r + 9 * SS, cy - r + 9 * SS, cx + r - 9 * SS, cy + r - 9 * SS], outline=blk, width=SS)
+    fm = _font("bahnschrift.ttf", 12)
+    _centered(d, cx, cy - 36 * SS, "WRISTRIG", fm, blk)
+    _centered(d, cx, cy + 38 * SS, "VR", fm, blk)
+    for k in range(5):
+        y0 = (40 + k * 17) * SS
+        pts = [(x * SS, y0 + math.sin(x / 11) * 5 * SS) for x in range(144, mw + 2, 2)]
+        d.line(pts, fill=blk, width=3 * SS)
+    finish(pm, mw, mh, "stamp/postmark.png")
 
 
 if __name__ == "__main__":
@@ -556,6 +583,5 @@ if __name__ == "__main__":
     handheld_grille()
     nightlight_moon()
     festival_print()
-    beads_art()
-    flip_strap()
-    flip_case()
+    cassette_shell()
+    stamp_art()
