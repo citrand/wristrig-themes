@@ -29,15 +29,16 @@ as well as colour.
 | `handheld/` | Handheld | world, or held in the hand | Retro-game fans. A chunky coloured shell with a pea-green LCD. |
 
 Rosace, Shippo and Riot are holograms: light projected over the back of the hand, with no body
-of their own. They are built from glowing lines, arcs and type in the theme colour, so the colour
-presets change the whole projection, and the faint veil behind them follows the Background
-Opacity setting down to nothing. Ink is a tattoo: ink drawn straight onto the skin with nothing
-behind it, and a pale outline so that black ink stays readable in a dark world. All four are read
-at arm's length at about 14 cm wide, have two large targets, and open apps and settings as
-floating windows.
+and no card behind them. They are built from glowing lines, arcs and type that add their light
+to whatever is behind, so they are at their best in dim and mid-bright worlds and get faint in
+front of a white wall. The colour presets change the whole projection. Ink is a tattoo: ink
+drawn straight onto the skin with nothing behind it. Each ink has its own edge (a pale one for
+black, a dark one for white) so it stays readable in dark and bright worlds, and only UV Glow
+shines. All four are read at arm's length at about 14 cm wide, have two large targets, and open
+apps and settings as floating windows.
 
-**Ink, Rosace, Shippo and Riot need the WristRig release after v0.1.13.** They use text outlines,
-glows and shadows, `line` and `arc` nodes and `accent/30`-style colours, which v0.1.13 and
+**Ink, Rosace, Shippo and Riot need the WristRig release after v0.1.13.** They use additive
+light, glows, text outlines, `line` and `arc` nodes and per-preset palettes, which v0.1.13 and
 earlier ignore; there the lines and arcs are missing and the lettering has no edge or light.
 
 The fixed words printed on Festival, Cassette and Stamp ("APPS", "SETTINGS" and so on) are part

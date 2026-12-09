@@ -2,7 +2,7 @@
   "schema_version": 3,
   "id": "ink",
   "name": "Ink",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "WristRig Contributors",
   "license": "MIT",
   "description": "A fine-line tattoo: the time in typewriter lettering between two ruled lines, a row of moon phases over it and the date under it, drawn straight onto the skin with nothing behind. The colour presets change the ink.",
@@ -17,11 +17,31 @@
   "icon_style": "none",
   "default_color": "black",
   "colors": {
-    "black": {"label": "Black Ink", "accent": "#16161aff"},
-    "blue": {"label": "Blue-Black", "accent": "#1f3a7aff"},
-    "red": {"label": "Red Ink", "accent": "#b3202aff"},
-    "white": {"label": "White Ink", "accent": "#f6f3ecff"},
-    "uv": {"label": "UV Glow", "accent": "#7dff5aff"}
+    "black": {
+      "label": "Black Ink",
+      "accent": "#16161aff",
+      "palette": {"ink_edge": "#f6f3ec8c", "ink_glow": "#00000000"}
+    },
+    "blue": {
+      "label": "Blue-Black",
+      "accent": "#1f3a7aff",
+      "palette": {"ink_edge": "#f6f3ec8c", "ink_glow": "#00000000"}
+    },
+    "red": {
+      "label": "Red Ink",
+      "accent": "#b3202aff",
+      "palette": {"ink_edge": "#f6f3ec8c", "ink_glow": "#00000000"}
+    },
+    "white": {
+      "label": "White Ink",
+      "accent": "#f6f3ecff",
+      "palette": {"ink_edge": "#16161a8c", "ink_glow": "#00000000"}
+    },
+    "uv": {
+      "label": "UV Glow",
+      "accent": "#7dff5aff",
+      "palette": {"ink_edge": "#0c2a0499", "ink_glow": "#7dff5ab0"}
+    }
   },
   "root": {
     "type": "col",
@@ -36,30 +56,32 @@
       "w": 600,
       "h": 220,
       "children": [
-        {"type": "text", "x": 188, "y": 2, "w": 230, "text": "◯ ◔ ◑ ◕ ● ◕ ◑ ◔ ◯", "size": 22, "font": "mono", "color": "accent", "outline": "#f6f3ec/55", "outline_width": 1},
-        {"type": "line", "x": 150, "y": 38, "w": 300, "h": 10, "color": "accent", "thickness": 2, "glow": "#f6f3ec/35"},
-        {"type": "line", "x": 150, "y": 152, "w": 300, "h": 10, "color": "accent", "thickness": 2, "glow": "#f6f3ec/35"},
-        {"type": "text", "x": 128, "y": 30, "w": 22, "text": "◇", "size": 20, "color": "accent", "outline": "#f6f3ec/55", "outline_width": 1},
-        {"type": "text", "x": 452, "y": 30, "w": 22, "text": "◇", "size": 20, "color": "accent", "outline": "#f6f3ec/55", "outline_width": 1},
-        {"type": "text", "x": 128, "y": 144, "w": 22, "text": "◇", "size": 20, "color": "accent", "outline": "#f6f3ec/55", "outline_width": 1},
-        {"type": "text", "x": 452, "y": 144, "w": 22, "text": "◇", "size": 20, "color": "accent", "outline": "#f6f3ec/55", "outline_width": 1},
-        {"type": "text", "x": 157, "y": 36, "w": 290, "text": "{time.hhmm}", "size": 104, "font": "mono", "color": "accent", "outline": "#f6f3ec/55", "outline_width": 2},
-        {"type": "text", "x": 150, "y": 166, "w": 300, "text": "{time.date}", "size": 20, "font": "mono", "color": "accent", "align": "center", "outline": "#f6f3ec/55", "outline_width": 1.2},
-        {"type": "text", "x": 150, "y": 192, "w": 300, "text": "hmd {vr.hmd_battery}", "size": 15, "font": "mono", "color": "accent", "align": "center", "outline": "#f6f3ec/55", "outline_width": 1},
-        {"type": "arc", "x": 20, "y": 54, "w": 92, "h": 92, "color": "accent", "thickness": 2, "glow": "#f6f3ec/35"},
+        {"type": "text", "x": 150, "y": 2, "w": 300, "text": "◯ ◔ ◑ ◕ ● ◕ ◑ ◔ ◯", "size": 22, "font": "mono", "color": "accent", "align": "center", "outline": "ink_edge", "outline_width": 1},
+        {"type": "line", "x": 150, "y": 38, "w": 300, "h": 10, "color": "accent", "thickness": 2, "cap": "round"},
+        {"type": "line", "x": 150, "y": 152, "w": 300, "h": 10, "color": "accent", "thickness": 2, "cap": "round"},
+        {"type": "text", "x": 128, "y": 30, "w": 22, "text": "◇", "size": 20, "color": "accent", "outline": "ink_edge", "outline_width": 1},
+        {"type": "text", "x": 452, "y": 30, "w": 22, "text": "◇", "size": 20, "color": "accent", "outline": "ink_edge", "outline_width": 1},
+        {"type": "text", "x": 128, "y": 144, "w": 22, "text": "◇", "size": 20, "color": "accent", "outline": "ink_edge", "outline_width": 1},
+        {"type": "text", "x": 452, "y": 144, "w": 22, "text": "◇", "size": 20, "color": "accent", "outline": "ink_edge", "outline_width": 1},
+        {"type": "text", "x": 150, "y": 36, "w": 300, "text": "{time.hhmm}", "size": 104, "font": "mono", "color": "accent", "align": "center", "outline": "ink_edge", "outline_width": 2, "glow": "ink_glow", "glow_radius": 14},
+        {"type": "text", "x": 150, "y": 166, "w": 300, "text": "{time.date}", "size": 20, "font": "mono", "color": "accent", "align": "center", "outline": "ink_edge", "outline_width": 1.2},
+        {"type": "text", "x": 150, "y": 192, "w": 300, "text": "hmd {vr.hmd_battery}", "size": 15, "font": "mono", "color": "accent", "align": "center", "outline": "ink_edge", "outline_width": 1},
+        {"type": "arc", "x": 20, "y": 54, "w": 92, "h": 92, "color": "accent", "thickness": 2},
         {"type": "arc", "x": 36, "y": 70, "w": 60, "h": 60, "color": "accent", "thickness": 1},
-        {"type": "text", "x": 36, "y": 80, "w": 60, "text": "✦", "size": 28, "color": "accent", "align": "center", "outline": "#f6f3ec/55", "outline_width": 1},
-        {"type": "text", "x": 16, "y": 150, "w": 100, "text": "apps", "size": 18, "font": "mono", "color": "accent", "align": "center", "outline": "#f6f3ec/55", "outline_width": 1.2},
-        {"type": "arc", "x": 488, "y": 54, "w": 92, "h": 92, "color": "accent", "thickness": 2, "glow": "#f6f3ec/35"},
+        {"type": "arc", "x": 8, "y": 42, "w": 116, "h": 116, "color": "accent", "thickness": 1, "start": 200, "sweep": 140, "cap": "round"},
+        {"type": "text", "x": 36, "y": 80, "w": 60, "text": "✦", "size": 28, "color": "accent", "align": "center", "outline": "ink_edge", "outline_width": 1},
+        {"type": "text", "x": 16, "y": 152, "w": 100, "text": "apps", "size": 18, "font": "mono", "color": "accent", "align": "center", "outline": "ink_edge", "outline_width": 1.2},
+        {"type": "arc", "x": 488, "y": 54, "w": 92, "h": 92, "color": "accent", "thickness": 2},
         {"type": "arc", "x": 504, "y": 70, "w": 60, "h": 60, "color": "accent", "thickness": 1},
-        {"type": "text", "x": 504, "y": 80, "w": 60, "text": "✧", "size": 28, "color": "accent", "align": "center", "outline": "#f6f3ec/55", "outline_width": 1},
-        {"type": "text", "x": 484, "y": 150, "w": 100, "text": "set", "size": 18, "font": "mono", "color": "accent", "align": "center", "outline": "#f6f3ec/55", "outline_width": 1.2},
-        {"type": "col", "x": 118, "y": 99, "w": 3, "h": 3, "card": "accent", "border": "none", "radius": 2, "solid": true},
-        {"type": "col", "x": 463, "y": 99, "w": 3, "h": 3, "card": "accent", "border": "none", "radius": 2, "solid": true},
-        {"type": "col", "x": 126, "y": 99, "w": 3, "h": 3, "card": "accent", "border": "none", "radius": 2, "solid": true},
-        {"type": "col", "x": 471, "y": 99, "w": 3, "h": 3, "card": "accent", "border": "none", "radius": 2, "solid": true},
-        {"type": "col", "x": 134, "y": 99, "w": 3, "h": 3, "card": "accent", "border": "none", "radius": 2, "solid": true},
-        {"type": "col", "x": 479, "y": 99, "w": 3, "h": 3, "card": "accent", "border": "none", "radius": 2, "solid": true},
+        {"type": "arc", "x": 476, "y": 42, "w": 116, "h": 116, "color": "accent", "thickness": 1, "start": 20, "sweep": 140, "cap": "round"},
+        {"type": "text", "x": 504, "y": 80, "w": 60, "text": "✧", "size": 28, "color": "accent", "align": "center", "outline": "ink_edge", "outline_width": 1},
+        {"type": "text", "x": 484, "y": 152, "w": 100, "text": "set", "size": 18, "font": "mono", "color": "accent", "align": "center", "outline": "ink_edge", "outline_width": 1.2},
+        {"type": "col", "x": 120, "y": 99, "w": 3, "h": 3, "card": "accent", "border": "none", "radius": 2, "solid": true},
+        {"type": "col", "x": 461, "y": 99, "w": 3, "h": 3, "card": "accent", "border": "none", "radius": 2, "solid": true},
+        {"type": "col", "x": 128, "y": 99, "w": 3, "h": 3, "card": "accent", "border": "none", "radius": 2, "solid": true},
+        {"type": "col", "x": 469, "y": 99, "w": 3, "h": 3, "card": "accent", "border": "none", "radius": 2, "solid": true},
+        {"type": "col", "x": 136, "y": 99, "w": 3, "h": 3, "card": "accent", "border": "none", "radius": 2, "solid": true},
+        {"type": "col", "x": 477, "y": 99, "w": 3, "h": 3, "card": "accent", "border": "none", "radius": 2, "solid": true},
         {"type": "button", "x": 14, "y": 48, "w": 104, "h": 128, "borderless": true, "label": " ", "on_click": "toggle_window:apps"},
         {"type": "button", "x": 482, "y": 48, "w": 104, "h": 128, "borderless": true, "label": " ", "on_click": "toggle_window:settings"}
       ]

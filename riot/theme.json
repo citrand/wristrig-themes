@@ -2,7 +2,7 @@
   "schema_version": 3,
   "id": "riot",
   "name": "Riot",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "WristRig Contributors",
   "license": "MIT",
   "description": "Loud light for punk and street outfits: the time huge and printed twice, slightly off, a solid slab of colour under it for the date, and hard cut-corner boxes for the two buttons.",
@@ -17,11 +17,31 @@
   "icon_style": "none",
   "default_color": "acid",
   "colors": {
-    "acid": {"label": "Acid", "accent": "#e6ff00ff"},
-    "pink": {"label": "Hot Pink", "accent": "#ff2d95ff"},
-    "red": {"label": "Red", "accent": "#ff3b30ff"},
-    "blue": {"label": "Electric Blue", "accent": "#4d94ffff"},
-    "orange": {"label": "Orange", "accent": "#ff8a00ff"}
+    "acid": {
+      "label": "Acid",
+      "accent": "#e6ff00ff",
+      "palette": {"core": "#faffc7ff"}
+    },
+    "pink": {
+      "label": "Hot Pink",
+      "accent": "#ff2d95ff",
+      "palette": {"core": "#ffd1e8ff"}
+    },
+    "red": {
+      "label": "Red",
+      "accent": "#ff3b30ff",
+      "palette": {"core": "#ffd4d1ff"}
+    },
+    "blue": {
+      "label": "Electric Blue",
+      "accent": "#4d94ffff",
+      "palette": {"core": "#d8e7ffff"}
+    },
+    "orange": {
+      "label": "Orange",
+      "accent": "#ff8a00ff",
+      "palette": {"core": "#ffe5c7ff"}
+    }
   },
   "root": {
     "type": "col",
@@ -36,20 +56,20 @@
       "w": 600,
       "h": 230,
       "children": [
-        {"type": "col", "x": 8, "y": 14, "w": 404, "h": 150, "card": "#000000/30", "border": "none", "radius": 0, "chamfer": 16},
-        {"type": "text", "x": 18, "y": 4, "w": 390, "text": "{time.hhmm}", "size": 150, "outline": "#000000/70", "outline_width": 2, "shadow": "accent", "shadow_offset": [7, 6], "glow": "accent/40", "glow_radius": 11},
-        {"type": "line", "x": 10, "y": 162, "w": 408, "h": 8, "color": "accent", "thickness": 2, "glow": "accent/70"},
+        {"type": "text", "x": 27, "y": 11, "w": 390, "text": "{time.hhmm}", "size": 150, "color": "accent", "blend": "add"},
+        {"type": "text", "x": 18, "y": 4, "w": 390, "text": "{time.hhmm}", "size": 150, "color": "core", "outline": "#000000/70", "outline_width": 2, "glow": "accent", "glow_radius": 22},
+        {"type": "line", "x": 10, "y": 162, "w": 408, "h": 8, "color": "accent", "thickness": 2, "blend": "add"},
         {"type": "col", "x": 18, "y": 170, "w": 392, "h": 40, "card": "accent", "border": "none", "radius": 0, "solid": true},
         {"type": "text", "x": 30, "y": 178, "w": 180, "text": "{time.date}", "size": 24, "font": "mono", "color": "#0a0a0aff"},
         {"type": "text", "x": 220, "y": 178, "w": 180, "text": "HMD {vr.hmd_battery}", "size": 24, "font": "mono", "color": "#0a0a0aff", "align": "right"},
         {"type": "text", "x": 412, "y": 172, "w": 70, "text": "▓▒░", "size": 30, "font": "mono", "color": "accent"},
         {"type": "text", "x": 424, "y": 6, "w": 170, "text": "////////////", "size": 18, "font": "mono", "color": "accent"},
-        {"type": "col", "x": 424, "y": 32, "w": 166, "h": 60, "card": "accent/14", "border": "accent", "chamfer": 12, "solid": true},
-        {"type": "text", "x": 424, "y": 42, "w": 166, "text": "APPS", "size": 30, "align": "center", "shadow": "#000000/80"},
-        {"type": "col", "x": 424, "y": 100, "w": 166, "h": 60, "card": "accent/14", "border": "accent", "chamfer": 12, "solid": true},
-        {"type": "text", "x": 424, "y": 110, "w": 166, "text": "SET", "size": 30, "align": "center", "shadow": "#000000/80"},
-        {"type": "line", "x": 540, "y": 176, "w": 50, "h": 30, "color": "accent", "thickness": 3, "dir": "up", "glow": "accent/60"},
-        {"type": "line", "x": 562, "y": 176, "w": 34, "h": 30, "color": "accent", "thickness": 3, "dir": "up"},
+        {"type": "col", "x": 424, "y": 32, "w": 166, "h": 60, "card": "accent/22", "border": "accent", "chamfer": 12, "solid": true, "blend": "add"},
+        {"type": "text", "x": 424, "y": 42, "w": 166, "text": "APPS", "size": 30, "color": "core", "align": "center", "outline": "#000000/70", "outline_width": 1.5},
+        {"type": "col", "x": 424, "y": 100, "w": 166, "h": 60, "card": "accent/22", "border": "accent", "chamfer": 12, "solid": true, "blend": "add"},
+        {"type": "text", "x": 424, "y": 110, "w": 166, "text": "SET", "size": 30, "color": "core", "align": "center", "outline": "#000000/70", "outline_width": 1.5},
+        {"type": "line", "x": 540, "y": 176, "w": 50, "h": 30, "color": "accent", "thickness": 3, "dir": "up", "cap": "round", "glow": "accent", "glow_radius": 8, "blend": "add"},
+        {"type": "line", "x": 562, "y": 176, "w": 34, "h": 30, "color": "accent", "thickness": 3, "dir": "up", "cap": "round", "blend": "add"},
         {"type": "button", "x": 424, "y": 32, "w": 166, "h": 60, "borderless": true, "label": " ", "on_click": "toggle_window:apps"},
         {"type": "button", "x": 424, "y": 100, "w": 166, "h": 60, "borderless": true, "label": " ", "on_click": "toggle_window:settings"}
       ]

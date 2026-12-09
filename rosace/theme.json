@@ -2,7 +2,7 @@
   "schema_version": 3,
   "id": "rosace",
   "name": "Rosace",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "WristRig Contributors",
   "license": "MIT",
   "description": "A rose window drawn in light over your hand, for gothic and lolita outfits: fine concentric circles, a ring of beads, the time in the middle and the headset battery as the glowing arc around it.",
@@ -17,11 +17,31 @@
   "icon_style": "none",
   "default_color": "crimson",
   "colors": {
-    "crimson": {"label": "Crimson", "accent": "#ff3358ff"},
-    "violet": {"label": "Violet", "accent": "#b47affff"},
-    "silver": {"label": "Silver", "accent": "#e6e6f2ff"},
-    "rose": {"label": "Rose", "accent": "#ff8fc0ff"},
-    "absinthe": {"label": "Absinthe", "accent": "#9dff7aff"}
+    "crimson": {
+      "label": "Crimson",
+      "accent": "#ff3358ff",
+      "palette": {"core": "#ffd2daff"}
+    },
+    "violet": {
+      "label": "Violet",
+      "accent": "#b47affff",
+      "palette": {"core": "#eee2ffff"}
+    },
+    "silver": {
+      "label": "Silver",
+      "accent": "#e6e6f2ff",
+      "palette": {"core": "#fafafcff"}
+    },
+    "rose": {
+      "label": "Rose",
+      "accent": "#ff8fc0ff",
+      "palette": {"core": "#ffe6f1ff"}
+    },
+    "absinthe": {
+      "label": "Absinthe",
+      "accent": "#9dff7aff",
+      "palette": {"core": "#e9ffe2ff"}
+    }
   },
   "root": {
     "type": "col",
@@ -36,13 +56,10 @@
       "w": 560,
       "h": 300,
       "children": [
-        {"type": "col", "x": 150, "y": 20, "w": 260, "h": 260, "card": "#0a060c/45", "border": "none", "radius": 130},
-        {"type": "col", "x": 18, "y": 103, "w": 94, "h": 94, "card": "#0a060c/45", "border": "none", "radius": 47},
-        {"type": "col", "x": 448, "y": 103, "w": 94, "h": 94, "card": "#0a060c/45", "border": "none", "radius": 47},
-        {"type": "line", "x": 120, "y": 145, "w": 22, "h": 10, "color": "accent", "thickness": 2, "glow": "accent/55"},
-        {"type": "line", "x": 418, "y": 145, "w": 22, "h": 10, "color": "accent", "thickness": 2, "glow": "accent/55"},
-        {"type": "arc", "x": 132, "y": 2, "w": 296, "h": 296, "color": "accent", "thickness": 3, "glow": "accent/55"},
-        {"type": "arc", "x": 166, "y": 36, "w": 228, "h": 228, "color": "accent", "thickness": 1},
+        {"type": "line", "x": 124, "y": 145, "w": 22, "h": 10, "color": "accent", "thickness": 2, "blend": "add"},
+        {"type": "line", "x": 414, "y": 145, "w": 22, "h": 10, "color": "accent", "thickness": 2, "blend": "add"},
+        {"type": "arc", "x": 140, "y": 10, "w": 280, "h": 280, "color": "accent", "thickness": 3, "glow": "accent", "glow_radius": 14, "blend": "add"},
+        {"type": "arc", "x": 166, "y": 36, "w": 228, "h": 228, "color": "accent/70", "thickness": 1, "blend": "add"},
         {"type": "ring", "x": 153, "y": 23, "w": 254, "h": 254, "value_key": "vr.hmd_battery_num", "thickness": 7, "color": "accent", "track_color": "accent/16"},
         {"type": "col", "x": 380, "y": 147, "w": 6, "h": 6, "card": "accent", "border": "none", "radius": 3, "solid": true},
         {"type": "col", "x": 376, "y": 174, "w": 6, "h": 6, "card": "accent", "border": "none", "radius": 3, "solid": true},
@@ -68,27 +85,27 @@
         {"type": "col", "x": 350, "y": 74, "w": 6, "h": 6, "card": "accent", "border": "none", "radius": 3, "solid": true},
         {"type": "col", "x": 366, "y": 95, "w": 6, "h": 6, "card": "accent", "border": "none", "radius": 3, "solid": true},
         {"type": "col", "x": 376, "y": 120, "w": 6, "h": 6, "card": "accent", "border": "none", "radius": 3, "solid": true},
-        {"type": "arc", "x": 317, "y": 117, "w": 66, "h": 66, "color": "accent/28", "thickness": 1},
-        {"type": "arc", "x": 296, "y": 166, "w": 66, "h": 66, "color": "accent/28", "thickness": 1},
-        {"type": "arc", "x": 247, "y": 187, "w": 66, "h": 66, "color": "accent/28", "thickness": 1},
-        {"type": "arc", "x": 198, "y": 166, "w": 66, "h": 66, "color": "accent/28", "thickness": 1},
-        {"type": "arc", "x": 177, "y": 117, "w": 66, "h": 66, "color": "accent/28", "thickness": 1},
-        {"type": "arc", "x": 198, "y": 68, "w": 66, "h": 66, "color": "accent/28", "thickness": 1},
-        {"type": "arc", "x": 247, "y": 47, "w": 66, "h": 66, "color": "accent/28", "thickness": 1},
-        {"type": "arc", "x": 296, "y": 68, "w": 66, "h": 66, "color": "accent/28", "thickness": 1},
-        {"type": "text", "x": 180, "y": 84, "w": 200, "text": "{time.date}", "size": 18, "font": "mono", "color": "accent", "align": "center"},
-        {"type": "text", "x": 160, "y": 92, "w": 240, "text": "{time.hhmm}", "size": 86, "align": "center", "glow": "accent/55", "glow_radius": 16},
-        {"type": "text", "x": 180, "y": 196, "w": 200, "text": "HMD {vr.hmd_battery}", "size": 17, "font": "mono", "color": "#e4e0e8ff", "align": "center", "shadow": "#000000/70"},
+        {"type": "arc", "x": 280, "y": 98, "w": 104, "h": 104, "color": "accent/38", "thickness": 1, "blend": "add"},
+        {"type": "arc", "x": 265, "y": 135, "w": 104, "h": 104, "color": "accent/38", "thickness": 1, "blend": "add"},
+        {"type": "arc", "x": 228, "y": 150, "w": 104, "h": 104, "color": "accent/38", "thickness": 1, "blend": "add"},
+        {"type": "arc", "x": 191, "y": 135, "w": 104, "h": 104, "color": "accent/38", "thickness": 1, "blend": "add"},
+        {"type": "arc", "x": 176, "y": 98, "w": 104, "h": 104, "color": "accent/38", "thickness": 1, "blend": "add"},
+        {"type": "arc", "x": 191, "y": 61, "w": 104, "h": 104, "color": "accent/38", "thickness": 1, "blend": "add"},
+        {"type": "arc", "x": 228, "y": 46, "w": 104, "h": 104, "color": "accent/38", "thickness": 1, "blend": "add"},
+        {"type": "arc", "x": 265, "y": 61, "w": 104, "h": 104, "color": "accent/38", "thickness": 1, "blend": "add"},
+        {"type": "text", "x": 180, "y": 84, "w": 200, "text": "{time.date}", "size": 18, "font": "mono", "color": "core", "align": "center", "outline": "#000000/55", "outline_width": 1.2},
+        {"type": "text", "x": 160, "y": 92, "w": 240, "text": "{time.hhmm}", "size": 86, "color": "core", "align": "center", "glow": "accent", "glow_radius": 18, "outline": "#000000/55", "outline_width": 1.5},
+        {"type": "text", "x": 180, "y": 196, "w": 200, "text": "HMD {vr.hmd_battery}", "size": 17, "font": "mono", "color": "core", "align": "center", "outline": "#000000/55", "outline_width": 1.2},
         {"type": "text", "x": 260, "y": 44, "w": 40, "text": "✠", "size": 26, "color": "accent", "align": "center"},
         {"type": "text", "x": 260, "y": 222, "w": 40, "text": "❖", "size": 24, "color": "accent", "align": "center"},
-        {"type": "arc", "x": 2, "y": 87, "w": 126, "h": 126, "color": "accent", "thickness": 3, "glow": "accent/55"},
-        {"type": "arc", "x": 22, "y": 107, "w": 86, "h": 86, "color": "accent", "thickness": 1},
+        {"type": "arc", "x": 10, "y": 95, "w": 110, "h": 110, "color": "accent", "thickness": 3, "glow": "accent", "glow_radius": 12, "blend": "add"},
+        {"type": "arc", "x": 22, "y": 107, "w": 86, "h": 86, "color": "accent/70", "thickness": 1, "blend": "add"},
         {"type": "text", "x": 35, "y": 108, "w": 60, "text": "❖", "size": 32, "color": "accent", "align": "center"},
-        {"type": "text", "x": 25, "y": 154, "w": 80, "text": "APPS", "size": 17, "font": "mono", "align": "center", "shadow": "#000000/70"},
-        {"type": "arc", "x": 432, "y": 87, "w": 126, "h": 126, "color": "accent", "thickness": 3, "glow": "accent/55"},
-        {"type": "arc", "x": 452, "y": 107, "w": 86, "h": 86, "color": "accent", "thickness": 1},
+        {"type": "text", "x": 25, "y": 154, "w": 80, "text": "APPS", "size": 17, "font": "mono", "color": "core", "align": "center", "outline": "#000000/55", "outline_width": 1.2},
+        {"type": "arc", "x": 440, "y": 95, "w": 110, "h": 110, "color": "accent", "thickness": 3, "glow": "accent", "glow_radius": 12, "blend": "add"},
+        {"type": "arc", "x": 452, "y": 107, "w": 86, "h": 86, "color": "accent/70", "thickness": 1, "blend": "add"},
         {"type": "text", "x": 465, "y": 108, "w": 60, "text": "✦", "size": 32, "color": "accent", "align": "center"},
-        {"type": "text", "x": 455, "y": 154, "w": 80, "text": "SET", "size": 17, "font": "mono", "align": "center", "shadow": "#000000/70"},
+        {"type": "text", "x": 455, "y": 154, "w": 80, "text": "SET", "size": 17, "font": "mono", "color": "core", "align": "center", "outline": "#000000/55", "outline_width": 1.2},
         {"type": "button", "x": 10, "y": 95, "w": 110, "h": 110, "shape": "circle", "borderless": true, "label": " ", "on_click": "toggle_window:apps"},
         {"type": "button", "x": 440, "y": 95, "w": 110, "h": 110, "shape": "circle", "borderless": true, "label": " ", "on_click": "toggle_window:settings"}
       ]
