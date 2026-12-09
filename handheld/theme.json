@@ -1,0 +1,163 @@
+{
+  "schema_version": 3,
+  "id": "handheld",
+  "name": "Handheld",
+  "version": "1.0.0",
+  "author": "WristRig Contributors",
+  "license": "MIT",
+  "description": "A retro pocket console: a chunky coloured shell, cream buttons and a pea-green LCD that shows the time, batteries and the track that is playing in blocky type.",
+  "tags": ["retro", "lcd", "playful"],
+  "min_wristrig_version": "0.1.10",
+  "anchor": "top",
+  "animation": {"transition_ms": 0, "hover_ms": 60},
+  "canvas": {"width": 760, "height": 640, "transparent": true},
+  "style": {"corner_radius": 4.0, "button_radius": 8.0, "glass_sheen": false, "toggle_style": "badge", "bg_color": "#8bac0fff", "surface_color": "#0f380f1c", "border_color": "#0f380f80", "button_bg": "#ece8dcff", "button_hover_bg": "#ffffffff", "text_color": "#0f380fff", "muted_color": "#306230ff", "success_color": "#5f8f1fff", "danger_color": "#8a1f1fff"},
+  "floating_frame": {"card": "bg", "border": "border", "radius": 4.0, "padding": 14.0, "shadow": false, "close_button_shape": "rect", "default_width_meters": 0.42, "default_distance_meters": 0.65, "default_curvature": 0.05},
+  "default_state": "play",
+  "swipe": {"order": ["play", "apps", "settings"], "wrap": true, "threshold_px": 56.0},
+  "icon_style": "none",
+  "default_color": "grape",
+  "colors": {
+    "grape": {"label": "Grape", "accent": "#5b3fa6ff"},
+    "berry": {"label": "Berry", "accent": "#b81d5bff"},
+    "teal": {"label": "Teal", "accent": "#00796bff"},
+    "graphite": {"label": "Graphite", "accent": "#3c3f46ff"},
+    "brick": {"label": "Brick", "accent": "#c2410cff"}
+  },
+  "icon_color": "text",
+  "root": {
+    "type": "col",
+    "padding": 10,
+    "children": [
+      {"type": "state_switch"}
+    ]
+  },
+  "states": {
+    "play": {
+      "type": "col",
+      "w": 740,
+      "h": 330,
+      "children": [
+        {"type": "col", "x": 0, "y": 0, "w": 740, "h": 330, "card": "accent", "border": "#00000040", "radius": 40},
+        {"type": "button", "x": 24, "y": 74, "w": 106, "h": 64, "font_size": 18, "label": "APPS", "on_click": "set_state:apps"},
+        {"type": "button", "x": 24, "y": 152, "w": 106, "h": 64, "font_size": 18, "label": "COLOUR", "on_click": "cycle_theme"},
+        {"type": "image", "x": 28, "y": 246, "w": 96, "h": 60, "src": "grille.png"},
+        {"type": "col", "x": 148, "y": 20, "w": 454, "h": 290, "card": "#22241fff", "border": "#00000060", "radius": 10},
+        {
+          "type": "col",
+          "x": 160,
+          "y": 32,
+          "w": 430,
+          "h": 266,
+          "card": "#9bbc0fff",
+          "border": "#0f380f60",
+          "radius": 4,
+          "children": [
+            {"type": "text", "x": 16, "y": 0, "w": 280, "text": "{time.hhmm}", "size": 96, "font": "mono"},
+            {"type": "text", "x": 296, "y": 22, "w": 130, "text": "{time.date}", "size": 17, "font": "mono"},
+            {"type": "text", "x": 296, "y": 50, "w": 130, "text": "HMD {vr.hmd_battery}", "size": 15, "font": "mono", "color": "muted"},
+            {"type": "text", "x": 296, "y": 70, "w": 130, "text": "L   {vr.left_battery}", "size": 15, "font": "mono", "color": "muted"},
+            {"type": "text", "x": 296, "y": 90, "w": 130, "text": "R   {vr.right_battery}", "size": 15, "font": "mono", "color": "muted"},
+            {"type": "col", "x": 16, "y": 122, "w": 398, "h": 2, "card": "#0f380fff", "border": "#0f380fff", "radius": 0},
+            {"type": "text", "x": 16, "y": 134, "w": 400, "text": "> {media.title}", "size": 15, "font": "mono", "visible_if": "media._connected"},
+            {"type": "text", "x": 16, "y": 134, "w": 400, "text": "> NO MUSIC APP. OPEN SET, APPS.", "size": 15, "font": "mono", "visible_if": "!media._connected"},
+            {"type": "button", "x": 16, "y": 164, "w": 90, "h": 42, "visible_if": "media._connected", "label": "<<", "on_click": "widget:media:prev"},
+            {"type": "button", "x": 116, "y": 164, "w": 140, "h": 42, "visible_if": "media._connected", "label": "{media.play_label}", "on_click": "widget:media:play_pause"},
+            {"type": "button", "x": 266, "y": 164, "w": 90, "h": 42, "visible_if": "media._connected", "label": ">>", "on_click": "widget:media:next"},
+            {"type": "text", "x": 16, "y": 226, "w": 200, "text": "IN VR {vr.elapsed}", "size": 15, "font": "mono", "color": "muted"},
+            {"type": "text", "x": 296, "y": 226, "w": 130, "text": "ALERTS {notifications.count}", "size": 15, "font": "mono", "color": "muted"}
+          ]
+        },
+        {"type": "button", "x": 626, "y": 56, "w": 92, "h": 92, "shape": "circle", "font_size": 20, "label": "Set", "on_click": "set_state:settings"},
+        {"type": "button", "x": 626, "y": 176, "w": 92, "h": 92, "shape": "circle", "font_size": 20, "visible_if": "media._connected", "label": "Mute", "on_click": "widget:media:mute"}
+      ]
+    },
+    "apps": {
+      "type": "col",
+      "w": 740,
+      "padding": 22,
+      "gap": 12,
+      "card": "accent",
+      "border": "#00000040",
+      "radius": 40,
+      "children": [
+        {
+          "type": "row",
+          "h": 48,
+          "gap": 10,
+          "align": "center",
+          "children": [
+            {"type": "button", "w": 110, "h": 44, "font_size": 18, "label": "BACK", "on_click": "set_state:play"},
+            {"type": "text", "w": 110, "text": "{time.hhmm}", "size": 26, "font": "mono", "color": "#ece8dcff"},
+            {"type": "spacer", "flex": 1},
+            {"type": "button", "w": 130, "h": 44, "font_size": 18, "label": "SETTINGS", "on_click": "set_state:settings"}
+          ]
+        },
+        {
+          "type": "col",
+          "padding": 10,
+          "card": "#22241fff",
+          "border": "#00000060",
+          "radius": 10,
+          "children": [
+            {
+              "type": "col",
+              "padding": 8,
+              "gap": 8,
+              "card": "#9bbc0fff",
+              "border": "#0f380f60",
+              "radius": 4,
+              "children": [
+                {"type": "widget_grid", "h": 136, "columns": 4, "rows": 1, "title": "APPS", "empty_text": "NO APPS TURNED ON YET."},
+                {"type": "list", "h": 150, "title": "ALERTS", "items_key": "notifications.items", "empty_text": "NOTHING WAITING."}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "settings": {
+      "type": "col",
+      "w": 740,
+      "padding": 22,
+      "gap": 12,
+      "card": "accent",
+      "border": "#00000040",
+      "radius": 40,
+      "children": [
+        {
+          "type": "row",
+          "h": 48,
+          "gap": 10,
+          "align": "center",
+          "children": [
+            {"type": "button", "w": 110, "h": 44, "font_size": 18, "label": "BACK", "on_click": "set_state:play"},
+            {"type": "spacer", "flex": 1},
+            {"type": "button", "w": 120, "h": 44, "font_size": 18, "label": "COLOUR", "on_click": "cycle_theme"},
+            {"type": "button", "w": 160, "h": 44, "font_size": 18, "label": "NEXT THEME", "on_click": "sys:cycle_theme"}
+          ]
+        },
+        {
+          "type": "col",
+          "padding": 10,
+          "card": "#22241fff",
+          "border": "#00000060",
+          "radius": 10,
+          "children": [
+            {
+              "type": "col",
+              "padding": 8,
+              "gap": 8,
+              "card": "#9bbc0fff",
+              "border": "#0f380f60",
+              "radius": 4,
+              "children": [
+                {"type": "settings_panel", "h": 420, "tab_position": "top", "tab_style": "rect", "layout": "list", "tab_bg": "#ece8dcff", "tab_active_bg": "#0f380f40", "row_bg": "#0f380f18"}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

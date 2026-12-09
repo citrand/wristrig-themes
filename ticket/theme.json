@@ -1,0 +1,119 @@
+{
+  "schema_version": 3,
+  "id": "ticket",
+  "name": "Ticket",
+  "version": "1.0.0",
+  "author": "WristRig Contributors",
+  "license": "MIT",
+  "description": "A paper ticket stub: the time, date and how long you have been in VR printed like a boarding pass, with the tear-off end as the buttons. Apps and settings print out underneath as a receipt.",
+  "tags": ["paper", "light", "retro"],
+  "min_wristrig_version": "0.1.10",
+  "anchor": "top",
+  "animation": {"transition_ms": 140, "hover_ms": 80},
+  "canvas": {"width": 760, "height": 820, "transparent": true},
+  "style": {"corner_radius": 4.0, "button_radius": 4.0, "glass_sheen": false, "toggle_style": "badge", "bg_color": "#f6eedcff", "surface_color": "#efe5ceff", "border_color": "#26305448", "button_bg": "#26305410", "button_hover_bg": "#2630542c", "text_color": "#263054ff", "muted_color": "#6f7391ff", "success_color": "#2f7d4fff", "danger_color": "#c8372dff"},
+  "floating_frame": {"card": "bg", "border": "border", "radius": 4.0, "padding": 14.0, "shadow": false, "close_button_shape": "rect", "default_width_meters": 0.42, "default_distance_meters": 0.65, "default_curvature": 0.05},
+  "default_state": "stub",
+  "swipe": {"order": ["stub", "apps", "settings"], "wrap": true, "threshold_px": 56.0},
+  "icon_style": "none",
+  "default_color": "stamp",
+  "colors": {
+    "stamp": {"label": "Stamp Red", "accent": "#c8372dff"},
+    "teal": {"label": "Teal Ink", "accent": "#1c7c7cff"},
+    "plum": {"label": "Plum Ink", "accent": "#7a3b8fff"},
+    "olive": {"label": "Olive Ink", "accent": "#6b7a1fff"},
+    "rust": {"label": "Rust Ink", "accent": "#c9621aff"}
+  },
+  "root": {
+    "type": "col",
+    "padding": 10,
+    "gap": 8,
+    "children": [
+      {
+        "type": "col",
+        "w": 740,
+        "h": 260,
+        "children": [
+          {"type": "image", "x": 0, "y": 0, "w": 740, "h": 260, "src": "ticket.png"},
+          {"type": "text", "x": 34, "y": 22, "w": 300, "text": "WRISTRIG  /  ADMIT ONE", "size": 15, "font": "mono"},
+          {"type": "text", "x": 380, "y": 24, "w": 150, "text": "VALID IN VR ONLY", "size": 12, "font": "mono", "color": "muted"},
+          {"type": "text", "x": 34, "y": 62, "w": 60, "text": "TIME", "size": 11, "font": "mono", "color": "muted"},
+          {"type": "text", "x": 30, "y": 64, "w": 200, "text": "{time.hhmm}", "size": 76},
+          {"type": "text", "x": 250, "y": 62, "w": 60, "text": "DATE", "size": 11, "font": "mono", "color": "muted"},
+          {"type": "text", "x": 250, "y": 78, "w": 170, "text": "{time.date}", "size": 22, "font": "mono"},
+          {"type": "text", "x": 250, "y": 114, "w": 60, "text": "IN VR", "size": 11, "font": "mono", "color": "muted"},
+          {"type": "text", "x": 250, "y": 130, "w": 170, "text": "{vr.elapsed}", "size": 22, "font": "mono"},
+          {"type": "text", "x": 34, "y": 176, "w": 380, "text": "HMD {vr.hmd_battery}    L {vr.left_battery}    R {vr.right_battery}", "size": 15, "font": "mono"},
+          {"type": "col", "x": 426, "y": 66, "w": 100, "h": 100, "card": "none", "border": "accent", "radius": 50},
+          {"type": "col", "x": 434, "y": 74, "w": 84, "h": 84, "card": "none", "border": "accent", "radius": 42},
+          {"type": "text", "x": 454, "y": 92, "w": 60, "text": "VR", "size": 34, "color": "accent"},
+          {"type": "button", "x": 566, "y": 26, "w": 156, "h": 60, "active_state": "apps", "label": "APPS", "on_click": "set_state:apps"},
+          {"type": "button", "x": 566, "y": 98, "w": 156, "h": 60, "visible_if": "media._connected", "label": "{media.play_label}", "on_click": "widget:media:play_pause"},
+          {"type": "button", "x": 566, "y": 170, "w": 156, "h": 60, "active_state": "settings", "label": "SETTINGS", "on_click": "set_state:settings"}
+        ]
+      },
+      {"type": "state_switch"}
+    ]
+  },
+  "states": {
+    "stub": {"type": "col", "children": []},
+    "apps": {
+      "type": "col",
+      "w": 740,
+      "children": [
+        {
+          "type": "col",
+          "padding": 14,
+          "gap": 10,
+          "card": "bg",
+          "children": [
+            {
+              "type": "row",
+              "h": 40,
+              "gap": 10,
+              "align": "center",
+              "children": [
+                {"type": "text", "w": 260, "text": "RECEIPT  /  APPS", "size": 15, "font": "mono"},
+                {"type": "spacer", "flex": 1},
+                {"type": "button", "w": 130, "h": 38, "label": "TEAR OFF", "on_click": "set_state:stub"}
+              ]
+            },
+            {"type": "widget_embed", "empty_text": "Turn on Media or OBS in SETTINGS to get controls here."},
+            {"type": "widget_grid", "h": 136, "columns": 4, "rows": 1, "title": "APPS", "empty_text": "No apps turned on yet."},
+            {"type": "list", "h": 150, "title": "NOTIFICATIONS", "items_key": "notifications.items", "empty_text": "No notifications yet."}
+          ]
+        },
+        {"type": "image", "w": 740, "h": 14, "src": "edge.png"}
+      ]
+    },
+    "settings": {
+      "type": "col",
+      "w": 740,
+      "children": [
+        {
+          "type": "col",
+          "padding": 14,
+          "gap": 10,
+          "card": "bg",
+          "children": [
+            {
+              "type": "row",
+              "h": 40,
+              "gap": 10,
+              "align": "center",
+              "children": [
+                {"type": "text", "w": 260, "text": "RECEIPT  /  SETTINGS", "size": 15, "font": "mono"},
+                {"type": "spacer", "flex": 1},
+                {"type": "button", "w": 150, "h": 38, "label": "NEXT COLOUR", "on_click": "cycle_theme"},
+                {"type": "button", "w": 140, "h": 38, "label": "NEXT THEME", "on_click": "sys:cycle_theme"},
+                {"type": "button", "w": 120, "h": 38, "label": "TEAR OFF", "on_click": "set_state:stub"}
+              ]
+            },
+            {"type": "settings_panel", "h": 420, "tab_position": "top", "tab_style": "underline", "layout": "list"}
+          ]
+        },
+        {"type": "image", "w": 740, "h": 14, "src": "edge.png"}
+      ]
+    }
+  }
+}

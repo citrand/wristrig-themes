@@ -7,19 +7,36 @@ Each theme is a single `theme.json` rendered by the WristRig core. No code runs 
 
 ## Themes
 
-| Folder | Name | What it looks like |
-|---|---|---|
-| `paper-slate/` | Paper Slate | Light theme. One flat sheet of warm paper, ink-coloured text, an editorial header and underlined tabs. |
-| `bento/` | Bento | Dark lunch-box home screen made of freely placed tiles: clock, batteries, favourites, now playing, notifications. Apps and Settings open from their own tiles. |
-| `pocket/` | Pocket | Tall phone-shaped panel in soft pastels, with a status line on top and a navigation bar at the bottom. |
-| `dial/` | Dial | Round night-sky watch face with battery rings. Apps and Settings open under it, or a floating tablet opens in front of you with the home screen, all apps and settings. |
-| `slim-bar/` | Slim Bar | A thin smoked-glass strip (clock, batteries, favourites). Apps and Settings drop down only when asked for. |
+Each theme starts from a situation or a look instead of a list of widgets, so they differ in shape
+as well as colour.
 
-All five need **WristRig 0.1.10 or later**: their settings view is sized for the five fixed tabs of
-the settings panel introduced in that version, and Bento uses free placement (0.1.7+).
+| Folder | Name | Who it is for |
+|---|---|---|
+| `instant/` | Instant | Anyone who wants to wear a favourite picture. An instant-photo print with the time written in the white margin. |
+| `tape/` | Tape | Streetwear and sticker looks. A black label with a huge clock, off-white stickers and strips of masking tape. |
+| `nightlight/` | Nightlight | People who sleep in VR. Huge dim red digits on nothing, and one button to wake the rest up. |
+| `booth/` | Booth | Music listeners and club worlds. The playing track, a big transport and the volume in front of a club backdrop. Needs the Media app. |
+| `on-air/` | On Air | Streamers. A tally sign, stream and record buttons, scene switching and the session clock. Needs the OBS Remote app. |
+| `ticket/` | Ticket | Lovers of paper goods. A boarding-pass stub whose tear-off end holds the buttons; apps and settings print out below as a receipt. |
+| `charm/` | Charm | Cute avatars and pastel outfits. A round charm trimmed with lace and a ribbon bow. |
+| `handheld/` | Handheld | Retro-game fans. A chunky coloured shell with a pea-green LCD. |
+
+All eight need **WristRig 0.1.10 or later**: their settings view is sized for the five fixed tabs
+of the settings panel introduced in that version, and they use free placement (0.1.7+).
 
 Every theme has five colour presets. The settings view of each theme has a **Next colour** button
 to step through them and a **Next theme** button to step through the installed themes.
+
+### Pictures
+
+Several themes are built around PNG files that sit next to `theme.json` (`instant/photo.png`,
+`booth/backdrop.png`, `ticket/ticket.png`, `charm/lace.png` and so on). All of them were drawn for
+this repository by `scripts/make_art.py`; none is a photograph or third-party artwork.
+
+To use your own picture, replace the file and keep its name, for example put a square picture at
+`themes/instant/photo.png`. WristRig stretches a picture to the box the theme gives it (it does
+not crop), so keep the proportions of the file you replace. Pictures are drawn only when WristRig
+renders with the GPU, which is the default.
 
 ## Getting a theme into WristRig
 
@@ -34,8 +51,8 @@ https://raw.githubusercontent.com/citrand/wristrig-themes/main/registry.json
 ```
 
 **Straight from a checkout (to try a theme before it is released).** Copy the theme's folder,
-for example `bento/`, into the `themes` folder next to `wristrig.exe`, so that
-`themes/bento/theme.json` exists. Then pick it under Settings → Display → Theme, or step to it
+for example `instant/`, into the `themes` folder next to `wristrig.exe`, so that
+`themes/instant/theme.json` exists (with its pictures beside it). Then pick it under Settings → Display → Theme, or step to it
 with a theme's **Next theme** button. If it is not in the list yet, restart WristRig.
 
 **By hand from a release.** Download `wristrig-theme-<id>.zip` from the
@@ -47,6 +64,8 @@ named `<id>` inside the `themes` folder next to `wristrig.exe` (so that
 
 ```text
 <id>/theme.json              one folder per theme; the folder name is the theme id
+<id>/*.png                   pictures the theme draws
+scripts/make_art.py          draws those pictures (needs Pillow)
 registry.json                theme catalog read by WristRig
 scripts/check.py             checks that theme folders and the catalog agree
 .github/workflows/release.yml  zips every theme and publishes a release on a v* tag
@@ -71,7 +90,7 @@ visually.
 4. Try it: copy the folder into WristRig's `themes` folder. With `"hot_reload": true` in
    `wristrig.json` a saved `theme.json` is reloaded within about a second.
 5. Release: push a `v*` tag. The workflow publishes one `wristrig-theme-<id>.zip` per theme,
-   with `theme.json` at the root of the archive. Push the `registry.json` change to `main` only
+   with `theme.json` and its pictures at the root of the archive. Push the `registry.json` change to `main` only
    after the release is published, because WristRig reads the catalog straight from `main`.
 
 Keep themes light: WristRig is a tool on the side of whatever runs in the headset. Motion is

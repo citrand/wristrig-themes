@@ -1,0 +1,107 @@
+{
+  "schema_version": 3,
+  "id": "instant",
+  "name": "Instant",
+  "version": "1.0.0",
+  "author": "WristRig Contributors",
+  "license": "MIT",
+  "description": "An instant-film print on your wrist: your favourite picture fills the frame and the time is written in the white margin under it. Replace photo.png with your own square picture.",
+  "tags": ["photo", "light", "portrait"],
+  "min_wristrig_version": "0.1.10",
+  "anchor": "center",
+  "animation": { "transition_ms": 160, "hover_ms": 100 },
+  "canvas": { "width": 480, "height": 760, "transparent": true },
+  "style": {
+    "corner_radius": 6.0,
+    "button_radius": 6.0,
+    "glass_sheen": false,
+    "toggle_style": "pill",
+    "bg_color": "#fbfaf6ff",
+    "surface_color": "#f0ede4ff",
+    "border_color": "#1f1d1a2e",
+    "button_bg": "#1f1d1a12",
+    "button_hover_bg": "#1f1d1a2a",
+    "text_color": "#262420ff",
+    "muted_color": "#77726aff",
+    "success_color": "#2f855aff",
+    "danger_color": "#c53030ff"
+  },
+  "floating_frame": {
+    "card": "bg", "border": "border", "radius": 6.0, "padding": 14.0, "shadow": true,
+    "close_button_shape": "rect",
+    "default_width_meters": 0.42, "default_distance_meters": 0.65, "default_curvature": 0.04
+  },
+  "default_state": "photo",
+  "swipe": { "order": ["photo", "apps", "settings"], "wrap": true, "threshold_px": 52.0 },
+  "icon_style": "none",
+  "icon_color": "accent",
+  "default_color": "tomato",
+  "colors": {
+    "tomato":  { "label": "Tomato",  "accent": "#d94a34ff" },
+    "teal":    { "label": "Teal",    "accent": "#1f8a8aff" },
+    "violet":  { "label": "Violet",  "accent": "#6d4bc4ff" },
+    "mustard": { "label": "Mustard", "accent": "#b98a12ff" },
+    "navy":    { "label": "Navy",    "accent": "#27467fff" }
+  },
+  "root": {
+    "type": "col",
+    "padding": 20,
+    "card": "bg",
+    "border": "border",
+    "shadow": true,
+    "children": [
+      { "type": "state_switch" }
+    ]
+  },
+  "states": {
+    "photo": {
+      "type": "col",
+      "w": 440,
+      "h": 562,
+      "children": [
+        { "type": "image", "x": 0, "y": 0, "w": 440, "h": 440, "src": "photo.png" },
+        { "type": "text", "x": 0, "y": 438, "w": 170, "text": "{time.hhmm}", "size": 60, "color": "text" },
+        { "type": "text", "x": 180, "y": 458, "w": 258, "text": "{time.date}", "size": 16, "font": "mono", "color": "accent" },
+        { "type": "text", "x": 180, "y": 482, "w": 258, "text": "HMD {vr.hmd_battery}  L {vr.left_battery}  R {vr.right_battery}", "size": 12, "font": "mono", "color": "muted" },
+        { "type": "button", "x": 0, "y": 518, "w": 215, "h": 44, "shape": "pill", "label": "Apps", "on_click": "set_state:apps" },
+        { "type": "button", "x": 225, "y": 518, "w": 215, "h": 44, "shape": "pill", "label": "Settings", "on_click": "set_state:settings" }
+      ]
+    },
+    "apps": {
+      "type": "col",
+      "w": 440,
+      "gap": 10,
+      "children": [
+        {
+          "type": "row", "h": 44, "gap": 10, "align": "center",
+          "children": [
+            { "type": "button", "w": 110, "h": 40, "shape": "pill", "label": "Photo", "on_click": "set_state:photo" },
+            { "type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "text" },
+            { "type": "spacer", "flex": 1 },
+            { "type": "button", "w": 110, "h": 40, "shape": "pill", "label": "Settings", "on_click": "set_state:settings" }
+          ]
+        },
+        { "type": "widget_embed", "empty_text": "Turn on Media or OBS in Settings to get controls here." },
+        { "type": "widget_grid", "h": 216, "columns": 2, "rows": 2, "title": "Apps", "empty_text": "No apps turned on yet." },
+        { "type": "list", "h": 160, "title": "Notifications", "items_key": "notifications.items", "empty_text": "No notifications yet." }
+      ]
+    },
+    "settings": {
+      "type": "col",
+      "w": 440,
+      "gap": 10,
+      "children": [
+        {
+          "type": "row", "h": 44, "gap": 8, "align": "center",
+          "children": [
+            { "type": "button", "w": 96, "h": 40, "shape": "pill", "label": "Photo", "on_click": "set_state:photo" },
+            { "type": "spacer", "flex": 1 },
+            { "type": "button", "w": 136, "h": 40, "shape": "pill", "label": "Next colour", "on_click": "cycle_theme" },
+            { "type": "button", "w": 136, "h": 40, "shape": "pill", "label": "Next theme", "on_click": "sys:cycle_theme" }
+          ]
+        },
+        { "type": "settings_panel", "h": 440, "tab_position": "top", "tab_style": "underline", "layout": "list" }
+      ]
+    }
+  }
+}

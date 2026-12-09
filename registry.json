@@ -3,67 +3,138 @@
   "themes": [
     {
       "kind": "theme",
-      "id": "paper-slate",
-      "name": "Paper Slate",
+      "id": "instant",
+      "name": "Instant",
       "version": "1.0.0",
       "author": "citrand",
-      "description": "A light theme: one flat sheet of warm paper with ink-coloured text, an editorial header and underlined tabs.",
+      "description": "An instant-film print on your wrist: your favourite picture fills the frame and the time is written in the white margin under it. Replace photo.png with your own square picture.",
       "release_notes": "First release.",
-      "tags": ["light", "flat", "paper"],
+      "tags": [
+        "photo",
+        "light",
+        "portrait"
+      ],
       "min_wristrig_version": "0.1.10",
-      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-paper-slate.zip",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-instant.zip",
       "sha256": ""
     },
     {
       "kind": "theme",
-      "id": "bento",
-      "name": "Bento",
+      "id": "tape",
+      "name": "Tape",
       "version": "1.0.0",
       "author": "citrand",
-      "description": "A lunch-box home screen: freely placed tiles for the clock, batteries, now playing, favourites and notifications, with Apps and Settings one tap away.",
+      "description": "Streetwear for your wrist: a black label with a huge clock, off-white stickers with hard edges and a loud accent colour, held on with strips of tape.",
       "release_notes": "First release.",
-      "tags": ["dark", "tiles", "free-placement"],
+      "tags": [
+        "street",
+        "bold",
+        "sharp"
+      ],
       "min_wristrig_version": "0.1.10",
-      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-bento.zip",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-tape.zip",
       "sha256": ""
     },
     {
       "kind": "theme",
-      "id": "pocket",
-      "name": "Pocket",
+      "id": "nightlight",
+      "name": "Nightlight",
       "version": "1.0.0",
       "author": "citrand",
-      "description": "A tall, phone-shaped panel in soft pastel colours with a status line on top, a home screen you arrange yourself and a navigation bar at the bottom.",
+      "description": "For sleeping in VR: nothing but huge, dim digits in a warm night-light colour, the headset battery, and one tap to pause the music. Everything else stays out of sight until you wake it.",
       "release_notes": "First release.",
-      "tags": ["portrait", "phone", "pastel"],
+      "tags": [
+        "sleep",
+        "dim",
+        "minimal"
+      ],
       "min_wristrig_version": "0.1.10",
-      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-pocket.zip",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-nightlight.zip",
       "sha256": ""
     },
     {
       "kind": "theme",
-      "id": "slim-bar",
-      "name": "Slim Bar",
+      "id": "booth",
+      "name": "Booth",
       "version": "1.0.0",
       "author": "citrand",
-      "description": "A thin smoked-glass strip that stays out of the way: clock, batteries and favourites on one line, with Apps and Settings dropping down only when you ask for them.",
+      "description": "A DJ booth for the wrist: the track that is playing, a big transport and the volume sit in front of a club backdrop, with everything else tucked into a strip underneath. Needs the Media app.",
       "release_notes": "First release.",
-      "tags": ["minimal", "glass", "low-profile"],
+      "tags": [
+        "music",
+        "club",
+        "media"
+      ],
       "min_wristrig_version": "0.1.10",
-      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-slim-bar.zip",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-booth.zip",
       "sha256": ""
     },
     {
       "kind": "theme",
-      "id": "dial",
-      "name": "Dial",
+      "id": "on-air",
+      "name": "On Air",
       "version": "1.0.0",
       "author": "citrand",
-      "description": "A round night-sky watch face with battery rings on your wrist. Apps and Settings open under it, or summon a floating tablet in front of you with your home screen, all apps and settings.",
+      "description": "A control deck for streaming from inside VR: a tally sign that reads LIVE, start and stop for stream and recording, scene switching, replay, and the clock and session time a broadcaster watches. Needs the OBS Remote app.",
       "release_notes": "First release.",
-      "tags": ["watch", "round", "tablet"],
+      "tags": [
+        "streaming",
+        "obs",
+        "broadcast"
+      ],
       "min_wristrig_version": "0.1.10",
-      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-dial.zip",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-on-air.zip",
+      "sha256": ""
+    },
+    {
+      "kind": "theme",
+      "id": "ticket",
+      "name": "Ticket",
+      "version": "1.0.0",
+      "author": "citrand",
+      "description": "A paper ticket stub: the time, date and how long you have been in VR printed like a boarding pass, with the tear-off end as the buttons. Apps and settings print out underneath as a receipt.",
+      "release_notes": "First release.",
+      "tags": [
+        "paper",
+        "light",
+        "retro"
+      ],
+      "min_wristrig_version": "0.1.10",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-ticket.zip",
+      "sha256": ""
+    },
+    {
+      "kind": "theme",
+      "id": "charm",
+      "name": "Charm",
+      "version": "1.0.0",
+      "author": "citrand",
+      "description": "A cute accessory: a round face in your favourite pastel, trimmed with lace and a ribbon bow, with the time in the middle and three little buttons dangling under it.",
+      "release_notes": "First release.",
+      "tags": [
+        "cute",
+        "pastel",
+        "round"
+      ],
+      "min_wristrig_version": "0.1.10",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-charm.zip",
+      "sha256": ""
+    },
+    {
+      "kind": "theme",
+      "id": "handheld",
+      "name": "Handheld",
+      "version": "1.0.0",
+      "author": "citrand",
+      "description": "A retro pocket console: a chunky coloured shell, cream buttons and a pea-green LCD that shows the time, batteries and the track that is playing in blocky type.",
+      "release_notes": "First release.",
+      "tags": [
+        "retro",
+        "lcd",
+        "playful"
+      ],
+      "min_wristrig_version": "0.1.10",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-handheld.zip",
       "sha256": ""
     }
   ]
