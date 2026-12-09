@@ -2,10 +2,10 @@
   "schema_version": 3,
   "id": "riot",
   "name": "Riot",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "author": "WristRig Contributors",
   "license": "MIT",
-  "description": "Loud light for punk and street outfits: the time huge and printed twice, slightly off, a solid slab of colour under it for the date, and hard cut-corner boxes for the two buttons. Lettering: Anton by Vernon Adams, SIL Open Font License 1.1 (fonts/OFL-Anton.txt).",
+  "description": "Loud light for punk and street outfits: the time huge and printed twice, slightly off, a solid slab of colour under it for the date, and hard cut-corner boxes for the two buttons.",
   "tags": ["wrist", "hologram", "punk"],
   "min_wristrig_version": "0.1.14",
   "anchor": "top",
@@ -56,8 +56,8 @@
       "w": 600,
       "h": 230,
       "children": [
-        {"type": "text", "x": 27, "y": -10, "w": 390, "text": "{time.hhmm}", "size": 148, "color": "accent", "font": "poster", "align": "center", "blend": "add"},
-        {"type": "text", "x": 18, "y": -17, "w": 390, "text": "{time.hhmm}", "size": 148, "color": "core", "font": "poster", "align": "center", "outline": "#000000/70", "outline_width": 2, "glow": "accent", "glow_radius": 22},
+        {"type": "text", "x": 27, "y": 11, "w": 390, "text": "{time.hhmm}", "size": 148, "color": "accent", "font": "poster", "align": "center", "blend": "add"},
+        {"type": "text", "x": 18, "y": -17, "w": 390, "text": "{time.hhmm}", "size": 148, "color": "core", "font": "poster_glow", "align": "center", "outline": "#000000/70", "outline_width": 2, "glow": "accent", "glow_radius": 22},
         {"type": "line", "x": 10, "y": 162, "w": 408, "h": 8, "color": "accent", "thickness": 2, "blend": "add"},
         {"type": "col", "x": 18, "y": 170, "w": 392, "h": 40, "card": "accent", "border": "none", "radius": 0, "solid": true},
         {"type": "text", "x": 30, "y": 178, "w": 180, "text": "{time.date}", "size": 24, "font": "mono", "color": "#0a0a0aff"},
@@ -65,9 +65,9 @@
         {"type": "text", "x": 412, "y": 172, "w": 70, "text": "▓▒░", "size": 30, "font": "mono", "color": "accent"},
         {"type": "text", "x": 424, "y": 6, "w": 170, "text": "////////////", "size": 18, "font": "mono", "color": "accent"},
         {"type": "col", "x": 424, "y": 32, "w": 166, "h": 60, "card": "accent/22", "border": "accent", "chamfer": 12, "solid": true, "blend": "add"},
-        {"type": "text", "x": 424, "y": 38, "w": 166, "text": "APPS", "size": 32, "color": "core", "font": "poster", "letter_spacing": 2, "align": "center", "outline": "#000000/70", "outline_width": 1.5},
+        {"type": "text", "x": 424, "y": 42, "w": 166, "text": "APPS", "size": 32, "color": "core", "font": "poster", "letter_spacing": 2, "align": "center", "outline": "#000000/70", "outline_width": 1.5},
         {"type": "col", "x": 424, "y": 100, "w": 166, "h": 60, "card": "accent/22", "border": "accent", "chamfer": 12, "solid": true, "blend": "add"},
-        {"type": "text", "x": 424, "y": 106, "w": 166, "text": "SET", "size": 32, "color": "core", "font": "poster", "letter_spacing": 2, "align": "center", "outline": "#000000/70", "outline_width": 1.5},
+        {"type": "text", "x": 424, "y": 110, "w": 166, "text": "SET", "size": 32, "color": "core", "font": "poster", "letter_spacing": 2, "align": "center", "outline": "#000000/70", "outline_width": 1.5},
         {"type": "line", "x": 540, "y": 176, "w": 50, "h": 30, "color": "accent", "thickness": 3, "dir": "up", "cap": "round", "glow": "accent", "glow_radius": 8, "blend": "add"},
         {"type": "line", "x": 562, "y": 176, "w": 34, "h": 30, "color": "accent", "thickness": 3, "dir": "up", "cap": "round", "blend": "add"},
         {"type": "button", "x": 424, "y": 32, "w": 166, "h": 60, "borderless": true, "label": " ", "on_click": "toggle_window:apps"},
@@ -158,5 +158,8 @@
       }
     }
   },
-  "fonts": {"poster": "fonts/Anton-Regular.ttf"}
+  "fonts": {
+    "poster": {"file": "fonts/Anton-Regular.ttf", "shift_y": -0.14},
+    "poster_glow": "fonts/Anton-Regular.ttf"
+  }
 }

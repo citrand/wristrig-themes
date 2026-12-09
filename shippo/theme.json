@@ -2,7 +2,7 @@
   "schema_version": 3,
   "id": "shippo",
   "name": "Shippo",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "author": "WristRig Contributors",
   "license": "MIT",
   "description": "A band of light for kimono and other Japanese dress: the time between two rows of the interlocking-circles pattern, with the date written the Japanese way. Lettering: Zen Antique by Yoshimichi Ohira, SIL Open Font License 1.1 (fonts/OFL-ZenAntique.txt).",
