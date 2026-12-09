@@ -2,7 +2,7 @@
   "schema_version": 3,
   "id": "cassette",
   "name": "Cassette",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "WristRig Contributors",
   "license": "MIT",
   "description": "A cassette tape: the time is written on the paper label, the two reels behind the little window open your apps and the settings, and the colour presets change the plastic shell.",
@@ -41,8 +41,8 @@
         {"type": "text", "x": 50, "y": 26, "w": 250, "text": "{time.hhmm}", "size": 96, "color": "#1c1c28ff"},
         {"type": "text", "x": 320, "y": 50, "w": 246, "text": "{time.date}", "size": 24, "font": "mono", "color": "#1c1c28ff"},
         {"type": "text", "x": 320, "y": 88, "w": 246, "text": "HMD {vr.hmd_battery}", "size": 22, "font": "mono", "color": "#1c1c28ff"},
-        {"type": "button", "x": 40, "y": 154, "w": 268, "h": 94, "borderless": true, "label": " ", "on_click": "toggle_window:apps"},
-        {"type": "button", "x": 312, "y": 154, "w": 268, "h": 94, "borderless": true, "label": " ", "on_click": "toggle_window:settings"}
+        {"type": "button", "x": 40, "y": 154, "w": 263, "h": 94, "borderless": true, "label": " ", "on_click": "toggle_window:apps"},
+        {"type": "button", "x": 313, "y": 154, "w": 263, "h": 94, "borderless": true, "label": " ", "on_click": "toggle_window:settings"}
       ]
     }
   },

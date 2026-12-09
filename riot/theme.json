@@ -2,7 +2,7 @@
   "schema_version": 3,
   "id": "riot",
   "name": "Riot",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "author": "WristRig Contributors",
   "license": "MIT",
   "description": "Loud light for punk and street outfits: the time huge and printed twice, slightly off, a solid slab of colour under it for the date, and hard cut-corner boxes for the two buttons.",
@@ -64,13 +64,13 @@
         {"type": "text", "x": 220, "y": 178, "w": 180, "text": "HMD {vr.hmd_battery}", "size": 24, "font": "mono", "color": "#0a0a0aff", "align": "right"},
         {"type": "text", "x": 412, "y": 172, "w": 70, "text": "▓▒░", "size": 30, "font": "mono", "color": "accent"},
         {"type": "text", "x": 424, "y": 6, "w": 170, "text": "////////////", "size": 18, "font": "mono", "color": "accent"},
-        {"type": "col", "x": 424, "y": 32, "w": 166, "h": 60, "card": "accent/22", "border": "accent", "chamfer": 12, "solid": true, "blend": "add"},
-        {"type": "text", "x": 424, "y": 42, "w": 166, "text": "APPS", "size": 32, "color": "core", "font": "poster", "letter_spacing": 2, "align": "center", "outline": "#000000/70", "outline_width": 1.5},
+        {"type": "col", "x": 424, "y": 30, "w": 166, "h": 60, "card": "accent/22", "border": "accent", "chamfer": 12, "solid": true, "blend": "add"},
+        {"type": "text", "x": 424, "y": 40, "w": 166, "text": "APPS", "size": 32, "color": "core", "font": "poster", "letter_spacing": 2, "align": "center", "outline": "#000000/70", "outline_width": 1.5},
         {"type": "col", "x": 424, "y": 100, "w": 166, "h": 60, "card": "accent/22", "border": "accent", "chamfer": 12, "solid": true, "blend": "add"},
         {"type": "text", "x": 424, "y": 110, "w": 166, "text": "MENU", "size": 32, "color": "core", "font": "poster", "letter_spacing": 2, "align": "center", "outline": "#000000/70", "outline_width": 1.5},
         {"type": "line", "x": 540, "y": 176, "w": 50, "h": 30, "color": "accent", "thickness": 3, "dir": "up", "cap": "round", "glow": "accent", "glow_radius": 8, "blend": "add"},
         {"type": "line", "x": 562, "y": 176, "w": 34, "h": 30, "color": "accent", "thickness": 3, "dir": "up", "cap": "round", "blend": "add"},
-        {"type": "button", "x": 424, "y": 32, "w": 166, "h": 60, "borderless": true, "label": " ", "on_click": "toggle_window:apps"},
+        {"type": "button", "x": 424, "y": 30, "w": 166, "h": 60, "borderless": true, "label": " ", "on_click": "toggle_window:apps"},
         {"type": "button", "x": 424, "y": 100, "w": 166, "h": 60, "borderless": true, "label": " ", "on_click": "toggle_window:settings"}
       ]
     }

@@ -20,12 +20,12 @@ as well as colour.
 | `cassette/` | Cassette | world | Retro looks and music lovers. A cassette tape with the time written on its label; the two reels open your apps and the settings, and the colour presets change the plastic shell. |
 | `stamp/` | Stamp | world | Paper goods and classic looks. A postage stamp with the time as its printed value and today's date in the postmark; the colour presets change the ink. |
 | `charm/` | Charm | wrist or world | Cute avatars and pastel outfits. A round charm trimmed with lace and a ribbon bow. |
-| `ticket/` | Ticket | world (wide enough for the wrist, but its small print is hard to read there) | Lovers of paper goods. A boarding-pass stub whose tear-off end holds the buttons; apps and settings print out below as a receipt. |
+| `ticket/` | Ticket | world or wrist | Lovers of paper goods. A boarding-pass stub whose tear-off end holds the buttons. |
 | `instant/` | Instant | world, or held up in the hand | Anyone who wants to wear favourite pictures. An instant-photo print with the time written in the white margin. |
-| `tape/` | Tape | world | Streetwear and sticker looks. A black label with a huge clock, off-white stickers and strips of masking tape. |
-| `nightlight/` | Nightlight | world (bedside) or head | People who sleep in VR. Huge dim red digits on nothing, and one button to wake the rest up. |
-| `booth/` | Booth | world | Music listeners and club worlds. The playing track, a big transport and the volume in front of a club backdrop. Needs the Media app. |
-| `on-air/` | On Air | world or head | Streamers. A tally sign, stream and record buttons, scene switching and the session clock. Needs the OBS Remote app. |
+| `tape/` | Tape | world or wrist | Streetwear and sticker looks. A black label with a huge clock, a sticker button and strips of masking tape. |
+| `nightlight/` | Nightlight | world (bedside) or head | People who sleep in VR. Huge dim red digits on nothing, and one tap to pause the music. |
+| `booth/` | Booth | world | Music listeners and club worlds. The playing track and a big transport in front of a club backdrop; the volume is in the Apps window. Needs the Media app. |
+| `on-air/` | On Air | world or head | Streamers. A tally sign, stream and record buttons and the session clock; scene switching and replay are in the Scenes window. Needs the OBS Remote app. |
 | `handheld/` | Handheld | world, or held in the hand | Retro-game fans. A chunky coloured shell with a pea-green LCD. |
 
 Rosace, Shippo and Riot are holograms: light projected over the back of the hand, with no body
@@ -40,6 +40,16 @@ apps and settings as floating windows.
 **Ink, Rosace, Shippo and Riot need the WristRig release after v0.1.13.** They use additive
 light, glows, text outlines, `line` and `arc` nodes and per-preset palettes, which v0.1.13 and
 earlier ignore; there the lines and arcs are missing and the lettering has no edge or light.
+
+### Size standard
+
+People set the panel anywhere from 8 cm to 30 cm wide, so every theme is judged at the smallest
+size, as a share of its canvas width: text at least 2.5 %, the time and button labels at least
+3 %, buttons at least 10 % both ways, and 1.5 % between two buttons. Lists, app grids and the
+settings do not fit on a panel at that size, so every theme keeps its main panel to the time and
+a few large buttons and opens apps and settings as floating windows. `scripts/check.py` fails a
+theme that is below the standard. A text that carries no information can be marked
+`"decorative": true` to be exempt; none of the bundled themes needs it.
 
 ### Fonts shipped with themes
 
@@ -112,7 +122,7 @@ named `<id>` inside the `themes` folder next to `wristrig.exe` (so that
 <id>/*.png                   pictures the theme draws
 scripts/make_art.py          draws those pictures (needs Pillow)
 registry.json                theme catalog read by WristRig
-scripts/check.py             checks that theme folders and the catalog agree
+scripts/check.py             checks the catalog and the size standard
 .github/workflows/release.yml  zips every theme and publishes a release on a v* tag
 ```
 

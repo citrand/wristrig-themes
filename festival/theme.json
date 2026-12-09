@@ -2,7 +2,7 @@
   "schema_version": 3,
   "id": "festival",
   "name": "Festival",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "WristRig Contributors",
   "license": "MIT",
   "description": "A festival pass: a printed strip in a loud colour with the time printed on it in black, a tear-off tab that opens the settings and a plastic snap that opens your apps.",
@@ -41,7 +41,7 @@
         {"type": "text", "x": 126, "y": 34, "w": 240, "text": "{time.hhmm}", "size": 92, "color": "#0e0e10ff"},
         {"type": "text", "x": 384, "y": 62, "w": 130, "text": "{time.date}", "size": 20, "font": "mono", "color": "#0e0e10ff"},
         {"type": "text", "x": 384, "y": 88, "w": 130, "text": "HMD {vr.hmd_battery}", "size": 20, "font": "mono", "color": "#0e0e10ff"},
-        {"type": "button", "x": 524, "y": 27, "w": 68, "h": 116, "borderless": true, "label": " ", "on_click": "toggle_window:settings"},
+        {"type": "button", "x": 510, "y": 27, "w": 72, "h": 116, "borderless": true, "label": " ", "on_click": "toggle_window:settings"},
         {"type": "button", "x": 594, "y": 27, "w": 116, "h": 116, "shape": "circle", "borderless": true, "label": " ", "on_click": "toggle_window:apps"}
       ]
     }

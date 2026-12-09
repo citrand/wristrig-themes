@@ -2,19 +2,18 @@
   "schema_version": 3,
   "id": "on-air",
   "name": "On Air",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "WristRig Contributors",
   "license": "MIT",
-  "description": "A control deck for streaming from inside VR: a tally sign that reads LIVE, start and stop for stream and recording, scene switching, replay, and the clock and session time a broadcaster watches. Needs the OBS Remote app.",
+  "description": "A control deck for streaming from inside VR: a tally sign that reads LIVE, start and stop for stream and recording, and the clock and session time a broadcaster watches. Scene switching and replay open as a floating window. Needs the OBS Remote app.",
   "tags": ["streaming", "obs", "broadcast"],
   "min_wristrig_version": "0.1.10",
   "anchor": "top",
-  "animation": {"transition_ms": 160, "hover_ms": 70, "state_transition": "wipe_right", "easing": "linear"},
-  "canvas": {"width": 784, "height": 560, "transparent": true},
-  "style": {"corner_radius": 8.0, "button_radius": 6.0, "glass_sheen": false, "toggle_style": "badge", "bg_color": "#0c0c0ef6", "surface_color": "#16161aff", "border_color": "#ffffff26", "button_bg": "#202026e6", "button_hover_bg": "#36363ef4", "text_color": "#f2f2f2ff", "muted_color": "#9a9aa4ff", "success_color": "#2ee66bff", "danger_color": "#ff3b3bff"},
+  "animation": {"transition_ms": 160, "hover_ms": 70, "state_transition": "wipe_right", "easing": "linear", "window_open": "slide_up", "window_open_ms": 180, "window_close": "reverse"},
+  "canvas": {"width": 640, "height": 360, "transparent": true},
   "floating_frame": {"card": "bg", "border": "border", "radius": 8.0, "padding": 14.0, "shadow": false, "close_button_shape": "rect", "default_width_meters": 0.42, "default_distance_meters": 0.65, "default_curvature": 0.05},
+  "style": {"corner_radius": 8.0, "button_radius": 6.0, "glass_sheen": false, "toggle_style": "badge", "bg_color": "#0c0c0ef6", "surface_color": "#16161aff", "border_color": "#ffffff26", "button_bg": "#202026e6", "button_hover_bg": "#36363ef4", "text_color": "#f2f2f2ff", "muted_color": "#9a9aa4ff", "success_color": "#2ee66bff", "danger_color": "#ff3b3bff"},
   "default_state": "deck",
-  "swipe": {"order": ["deck", "apps", "settings"], "wrap": true, "threshold_px": 56.0},
   "icon_style": "none",
   "default_color": "tally",
   "colors": {
@@ -34,156 +33,197 @@
   "states": {
     "deck": {
       "type": "col",
-      "w": 764,
-      "h": 412,
+      "w": 620,
+      "h": 334,
       "children": [
-        {"type": "col", "x": 0, "y": 0, "w": 764, "h": 412, "card": "bg", "border": "border", "chamfer": 18},
+        {"type": "col", "x": 0, "y": 0, "w": 620, "h": 334, "card": "bg", "border": "border", "radius": 0, "chamfer": 18},
         {
           "type": "col",
           "x": 12,
           "y": 12,
-          "w": 300,
+          "w": 292,
           "h": 150,
           "card": "#1c0708ff",
           "solid": true,
           "border": "accent",
           "chamfer": 14,
           "children": [
-            {"type": "text", "x": 20, "y": 12, "w": 120, "text": "ON AIR", "size": 14, "font": "mono", "color": "muted"},
-            {"type": "text", "x": 18, "y": 26, "w": 270, "text": "{obs.stream_state}", "size": 58, "color": "accent", "visible_if": "obs._connected"},
-            {"type": "text", "x": 18, "y": 26, "w": 270, "text": "OBS OFF", "size": 58, "color": "muted", "visible_if": "!obs._connected"},
-            {"type": "text", "x": 20, "y": 114, "w": 200, "text": "REC  {obs.record_state}", "size": 16, "font": "mono", "visible_if": "obs._connected"}
+            {"type": "text", "x": 18, "y": 10, "w": 120, "text": "ON AIR", "size": 16, "font": "mono", "color": "muted"},
+            {"type": "text", "x": 16, "y": 26, "w": 262, "text": "{obs.stream_state}", "size": 58, "color": "accent", "visible_if": "obs._connected"},
+            {"type": "text", "x": 16, "y": 26, "w": 262, "text": "OBS OFF", "size": 58, "color": "muted", "visible_if": "!obs._connected"},
+            {"type": "text", "x": 18, "y": 114, "w": 260, "text": "REC  {obs.record_state}", "size": 17, "font": "mono", "visible_if": "obs._connected"}
           ]
         },
-        {"type": "button", "x": 12, "y": 172, "w": 300, "h": 66, "font_size": 22, "visible_if": "obs._connected", "label": "{obs.stream_label}", "on_click": "widget:obs:toggle_stream"},
-        {"type": "button", "x": 12, "y": 248, "w": 145, "h": 64, "font_size": 18, "visible_if": "obs._connected", "label": "{obs.record_label}", "on_click": "widget:obs:toggle_record"},
-        {"type": "button", "x": 167, "y": 248, "w": 145, "h": 64, "font_size": 18, "visible_if": "obs._connected", "label": "Save Replay", "on_click": "widget:obs:save_replay"},
-        {"type": "text", "x": 16, "y": 182, "w": 290, "text": "Turn on OBS Remote in", "size": 17, "color": "muted", "visible_if": "!obs._connected"},
-        {"type": "text", "x": 16, "y": 206, "w": 290, "text": "Settings, Apps.", "size": 17, "color": "muted", "visible_if": "!obs._connected"},
-        {"type": "button", "x": 12, "y": 248, "w": 300, "h": 64, "font_size": 18, "visible_if": "!obs._connected", "label": "Open Settings", "on_click": "set_state:settings"},
         {
           "type": "col",
-          "x": 328,
+          "x": 316,
           "y": 12,
-          "w": 424,
+          "w": 292,
           "h": 150,
           "card": "#16161ae0",
           "solid": true,
           "border": "border",
           "chamfer": 14,
           "children": [
-            {"type": "text", "x": 20, "y": 12, "w": 100, "text": "SCENE", "size": 14, "font": "mono", "color": "muted"},
-            {"type": "text", "x": 18, "y": 30, "w": 390, "text": "{obs.scene}", "size": 34, "visible_if": "obs._connected"},
-            {"type": "text", "x": 18, "y": 30, "w": 390, "text": "not connected", "size": 34, "color": "muted", "visible_if": "!obs._connected"},
-            {"type": "button", "x": 18, "y": 94, "w": 120, "h": 42, "shape": "pill", "visible_if": "obs._connected", "label": "‹ Prev", "on_click": "widget:obs:prev_scene"},
-            {"type": "button", "x": 148, "y": 94, "w": 120, "h": 42, "shape": "pill", "visible_if": "obs._connected", "label": "Next ›", "on_click": "widget:obs:next_scene"},
-            {"type": "text", "x": 284, "y": 108, "w": 130, "text": "{obs.last_msg}", "size": 12, "font": "mono", "color": "muted", "visible_if": "obs._connected"}
+            {"type": "text", "x": 16, "y": 2, "w": 200, "text": "{time.hhmm}", "size": 66},
+            {"type": "text", "x": 18, "y": 88, "w": 256, "text": "{time.date}", "size": 17, "font": "mono", "color": "muted"},
+            {"type": "text", "x": 18, "y": 114, "w": 130, "text": "{vr.elapsed}", "size": 17, "font": "mono", "color": "accent"},
+            {"type": "text", "x": 150, "y": 114, "w": 126, "text": "HMD {vr.hmd_battery}", "size": 17, "font": "mono", "color": "muted", "align": "right"}
           ]
         },
-        {
-          "type": "col",
-          "x": 328,
-          "y": 172,
-          "w": 424,
-          "h": 140,
-          "card": "#16161ae0",
-          "solid": true,
-          "border": "border",
-          "chamfer": 14,
-          "children": [
-            {"type": "text", "x": 18, "y": 4, "w": 170, "text": "{time.hhmm}", "size": 60},
-            {"type": "text", "x": 20, "y": 84, "w": 170, "text": "{time.date}", "size": 15, "font": "mono", "color": "muted"},
-            {"type": "text", "x": 200, "y": 16, "w": 100, "text": "SESSION", "size": 12, "font": "mono", "color": "muted"},
-            {"type": "text", "x": 198, "y": 30, "w": 210, "text": "{vr.elapsed}", "size": 28, "font": "mono", "color": "accent"},
-            {"type": "text", "x": 200, "y": 78, "w": 100, "text": "HMD {vr.hmd_battery}", "size": 12, "font": "mono", "color": "muted"},
-            {"type": "bar", "x": 300, "y": 82, "w": 106, "h": 8, "value_key": "vr.hmd_battery_num"},
-            {"type": "text", "x": 200, "y": 102, "w": 210, "text": "L {vr.left_battery} R {vr.right_battery}", "size": 12, "font": "mono", "color": "muted"}
-          ]
-        },
-        {"type": "favorites_bar", "x": 12, "y": 324, "w": 480, "h": 76, "max_items": 4, "shape": "rect", "gap": 8},
-        {"type": "button", "x": 506, "y": 324, "w": 118, "h": 76, "font_size": 18, "label": "Apps", "on_click": "set_state:apps"},
-        {"type": "button", "x": 634, "y": 324, "w": 118, "h": 76, "font_size": 18, "label": "Settings", "on_click": "set_state:settings"}
+        {"type": "button", "x": 12, "y": 174, "w": 292, "h": 68, "font_size": 22, "visible_if": "obs._connected", "label": "{obs.stream_label}", "on_click": "widget:obs:toggle_stream"},
+        {"type": "button", "x": 316, "y": 174, "w": 292, "h": 68, "font_size": 22, "visible_if": "obs._connected", "label": "{obs.record_label}", "on_click": "widget:obs:toggle_record"},
+        {"type": "text", "x": 18, "y": 196, "w": 590, "text": "Turn on OBS Remote in Settings, Apps.", "size": 19, "color": "muted", "visible_if": "!obs._connected"},
+        {"type": "button", "x": 12, "y": 254, "w": 190, "h": 68, "font_size": 20, "label": "Scenes", "on_click": "toggle_window:scenes"},
+        {"type": "button", "x": 214, "y": 254, "w": 190, "h": 68, "font_size": 20, "label": "Apps", "on_click": "toggle_window:apps"},
+        {"type": "button", "x": 416, "y": 254, "w": 192, "h": 68, "font_size": 20, "label": "Settings", "on_click": "toggle_window:settings"}
       ]
-    },
+    }
+  },
+  "windows": {
     "apps": {
-      "type": "col",
-      "w": 764,
-      "gap": 10,
-      "children": [
-        {
-          "type": "row",
-          "h": 60,
-          "padding": 10,
-          "gap": 12,
-          "align": "center",
-          "card": "bg",
-          "border": "accent",
-          "chamfer": 10,
+      "width_meters": 0.5,
+      "distance_meters": 0.6,
+      "curvature": 0.04,
+      "canvas": {"width": 780, "height": 560, "transparent": true},
+      "default_state": "main",
+      "root": {
+        "type": "col",
+        "padding": 14,
+        "gap": 10,
+        "card": "bg",
+        "border": "border",
+        "radius": 8.0,
+        "children": [
+          {
+            "type": "row",
+            "h": 52,
+            "gap": 10,
+            "align": "center",
+            "children": [
+              {"type": "text", "w": 200, "text": " Apps", "size": 24},
+              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "accent"},
+              {"type": "spacer", "flex": 1},
+              {"type": "button", "w": 120, "h": 48, "shape": "rect", "font_size": 18, "label": "Close", "on_click": "close_window:apps"}
+            ]
+          },
+          {"type": "state_switch"}
+        ]
+      },
+      "states": {
+        "main": {
+          "type": "col",
+          "gap": 10,
           "children": [
-            {
-              "type": "row",
-              "w": 364,
-              "h": 40,
-              "padding": 10,
-              "gap": 12,
-              "align": "center",
-              "card": "#0c0c0ec8",
-              "border": "none",
-              "radius": 4,
-              "solid": true,
-              "children": [
-                {"type": "text", "w": 100, "text": " {time.hhmm}", "size": 30},
-                {"type": "text", "w": 110, "text": "{obs.stream_state}", "size": 18, "font": "mono", "color": "accent", "visible_if": "obs._connected"},
-                {"type": "text", "w": 110, "text": "REC {obs.record_state}", "size": 14, "font": "mono", "color": "muted", "visible_if": "obs._connected"}
-              ]
-            },
-            {"type": "spacer", "flex": 1},
-            {"type": "button", "w": 100, "h": 40, "label": "Deck", "on_click": "set_state:deck"},
-            {"type": "button", "w": 120, "h": 40, "label": "Settings", "on_click": "set_state:settings"}
+            {"type": "widget_embed", "empty_text": "Turn on Media in Settings to get music buttons here."},
+            {"type": "widget_grid", "h": 216, "columns": 4, "rows": 2, "title": "Apps", "empty_text": "No apps turned on yet."},
+            {"type": "list", "h": 140, "title": "Notifications", "items_key": "notifications.items", "empty_text": "No notifications yet."}
           ]
-        },
-        {"type": "widget_grid", "h": 216, "columns": 4, "rows": 2, "title": "APPS", "empty_text": "No apps turned on yet."},
-        {"type": "list", "h": 170, "title": "NOTIFICATIONS", "items_key": "notifications.items", "empty_text": "No notifications yet."}
-      ]
+        }
+      }
     },
     "settings": {
-      "type": "col",
-      "w": 764,
-      "gap": 10,
-      "children": [
-        {
-          "type": "row",
-          "h": 60,
-          "padding": 10,
+      "width_meters": 0.5,
+      "distance_meters": 0.6,
+      "curvature": 0.04,
+      "canvas": {"width": 780, "height": 560, "transparent": true},
+      "default_state": "main",
+      "root": {
+        "type": "col",
+        "padding": 14,
+        "gap": 10,
+        "card": "bg",
+        "border": "border",
+        "radius": 8.0,
+        "children": [
+          {
+            "type": "row",
+            "h": 52,
+            "gap": 10,
+            "align": "center",
+            "children": [
+              {"type": "text", "w": 200, "text": " Settings", "size": 24},
+              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "accent"},
+              {"type": "spacer", "flex": 1},
+              {"type": "button", "w": 170, "h": 48, "shape": "rect", "font_size": 18, "label": "Next colour", "on_click": "cycle_theme"},
+              {"type": "button", "w": 120, "h": 48, "shape": "rect", "font_size": 18, "label": "Close", "on_click": "close_window:settings"}
+            ]
+          },
+          {"type": "state_switch"}
+        ]
+      },
+      "states": {
+        "main": {
+          "type": "col",
           "gap": 10,
-          "align": "center",
-          "card": "bg",
-          "border": "accent",
-          "chamfer": 10,
+          "children": [
+            {"type": "settings_panel", "h": 440, "tab_position": "left", "tab_style": "rect", "layout": "list"}
+          ]
+        }
+      }
+    },
+    "scenes": {
+      "width_meters": 0.5,
+      "distance_meters": 0.6,
+      "curvature": 0.04,
+      "canvas": {"width": 780, "height": 560, "transparent": true},
+      "default_state": "main",
+      "root": {
+        "type": "col",
+        "padding": 14,
+        "gap": 10,
+        "card": "bg",
+        "border": "border",
+        "radius": 8.0,
+        "children": [
+          {
+            "type": "row",
+            "h": 52,
+            "gap": 10,
+            "align": "center",
+            "children": [
+              {"type": "text", "w": 200, "text": " Scenes", "size": 24},
+              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "accent"},
+              {"type": "spacer", "flex": 1},
+              {"type": "button", "w": 120, "h": 48, "shape": "rect", "font_size": 18, "label": "Close", "on_click": "close_window:scenes"}
+            ]
+          },
+          {"type": "state_switch"}
+        ]
+      },
+      "states": {
+        "main": {
+          "type": "col",
+          "gap": 10,
           "children": [
             {
-              "type": "row",
-              "w": 230,
-              "h": 40,
-              "padding": 10,
-              "gap": 10,
-              "align": "center",
-              "card": "#0c0c0ec8",
-              "border": "none",
-              "radius": 4,
+              "type": "col",
+              "h": 150,
+              "card": "surface",
+              "border": "border",
+              "radius": 8,
               "solid": true,
               "children": [
-                {"type": "text", "w": 100, "text": " {time.hhmm}", "size": 30},
-                {"type": "text", "w": 100, "text": "{obs.stream_state}", "size": 18, "font": "mono", "color": "accent", "visible_if": "obs._connected"}
+                {"type": "text", "x": 20, "y": 14, "w": 200, "text": "SCENE", "size": 18, "font": "mono", "color": "muted"},
+                {"type": "text", "x": 18, "y": 44, "w": 700, "text": "{obs.scene}", "size": 44, "visible_if": "obs._connected"},
+                {"type": "text", "x": 18, "y": 44, "w": 700, "text": "OBS is not connected", "size": 44, "color": "muted", "visible_if": "!obs._connected"},
+                {"type": "text", "x": 20, "y": 108, "w": 700, "text": "{obs.last_msg}", "size": 18, "font": "mono", "color": "muted", "visible_if": "obs._connected"}
               ]
             },
-            {"type": "spacer", "flex": 1},
-            {"type": "button", "w": 90, "h": 40, "label": "Deck", "on_click": "set_state:deck"},
-            {"type": "button", "w": 146, "h": 40, "label": "Next colour", "on_click": "cycle_theme"}
+            {
+              "type": "row",
+              "h": 72,
+              "gap": 12,
+              "children": [
+                {"type": "button", "w": 240, "h": 72, "font_size": 22, "visible_if": "obs._connected", "label": "< Prev scene", "on_click": "widget:obs:prev_scene"},
+                {"type": "button", "w": 240, "h": 72, "font_size": 22, "visible_if": "obs._connected", "label": "Next scene >", "on_click": "widget:obs:next_scene"},
+                {"type": "button", "w": 240, "h": 72, "font_size": 22, "visible_if": "obs._connected", "label": "Save Replay", "on_click": "widget:obs:save_replay"}
+              ]
+            },
+            {"type": "favorites_bar", "h": 76, "max_items": 5, "shape": "rect", "gap": 10}
           ]
-        },
-        {"type": "settings_panel", "h": 420, "tab_position": "left", "tab_style": "rect", "layout": "list"}
-      ]
+        }
+      }
     }
   }
 }

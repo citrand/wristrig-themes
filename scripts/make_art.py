@@ -242,14 +242,14 @@ def booth_record():
 
 def ticket_body():
     """Ticket stub for the Ticket theme: notched edges, a perforation and a barcode."""
-    w, h = 740, 260
+    w, h = 620, 250
     rnd = random.Random(21)
     img = canvas(w, h)
     d = ImageDraw.Draw(img)
     paper = (246, 238, 220, 255)
     ink = (38, 48, 84, 255)
     d.rounded_rectangle([0, 0, w * SS - 1, h * SS - 1], radius=14 * SS, fill=paper)
-    perf = 548
+    perf = 456
     cut = Image.new("L", img.size, 255)
     cd = ImageDraw.Draw(cut)
     for cy in (0, h):  # semicircular notches where the stub tears off
@@ -268,20 +268,6 @@ def ticket_body():
         d.rectangle([x * SS, (h - 50) * SS, (x + bw) * SS, (h - 24) * SS], fill=ink)
         x += bw + rnd.choice([1, 2, 2, 3])
     finish(img, w, h, "ticket/ticket.png")
-
-
-def ticket_receipt_edge():
-    """Zigzag paper edge drawn under the receipt of the Ticket theme."""
-    w, h = 740, 14
-    img = canvas(w, h)
-    d = ImageDraw.Draw(img)
-    pts = [(0, 0)]
-    step = 14
-    for i, x in enumerate(range(0, w + step, step)):
-        pts.append((x * SS, (h if i % 2 else 2) * SS))
-    pts.append((w * SS, 0))
-    d.polygon(pts, fill=(246, 238, 220, 255))
-    finish(img, w, h, "ticket/edge.png")
 
 
 def charm_lace():
@@ -577,7 +563,6 @@ if __name__ == "__main__":
     booth_backdrop()
     booth_record()
     ticket_body()
-    ticket_receipt_edge()
     charm_lace()
     charm_bow()
     handheld_grille()
