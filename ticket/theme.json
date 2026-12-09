@@ -9,6 +9,7 @@
   "tags": ["paper", "light", "retro"],
   "min_wristrig_version": "0.1.10",
   "anchor": "top",
+  "date_format": "en",
   "animation": {"transition_ms": 360, "hover_ms": 80, "state_transition": "cascade", "easing": "out"},
   "canvas": {"width": 760, "height": 820, "transparent": true},
   "style": {"corner_radius": 4.0, "button_radius": 4.0, "glass_sheen": false, "toggle_style": "badge", "bg_color": "#f6eedcff", "surface_color": "#efe5ceff", "border_color": "#26305448", "button_bg": "#26305410", "button_hover_bg": "#2630542c", "text_color": "#263054ff", "muted_color": "#6f7391ff", "success_color": "#2f7d4fff", "danger_color": "#c8372dff"},

@@ -44,10 +44,16 @@ To use your own picture, replace the file and keep its name. WristRig stretches 
 box the theme gives it (it does not crop), so keep the proportions of the file you replace.
 Pictures are drawn only when WristRig renders with the GPU, which is the default.
 
-**Instant** shows a slideshow: put square `.png` / `.jpg` pictures into `themes/instant/photos/`
-and it shows one at random and changes it every minute (`interval_secs` on the image node).
-This needs a WristRig version with folder pictures (newer than 0.1.12); older versions show
-`instant/photo.png` instead.
+**Instant** shows a slideshow: put `.png` / `.jpg` pictures of any shape into
+`themes/instant/photos/` and it shows one at random, cropped to the square frame, and changes it
+every minute (`interval_secs` on the image node). This needs a WristRig version with folder
+pictures (newer than 0.1.12); older versions show `instant/photo.png` instead.
+
+### Dates
+
+The date follows the user's Date Format setting in every theme. Ticket and Handheld ask for the
+`WED DEC 09` form (`"date_format": "en"`) because a boarding pass and a dot-matrix LCD read
+wrong otherwise; the user can still override that with Theme Date Style.
 
 ## Getting a theme into WristRig
 

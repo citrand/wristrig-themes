@@ -58,7 +58,7 @@
       "name": "Instant",
       "version": "1.0.0",
       "author": "citrand",
-      "description": "An instant-film print on your wrist: your favourite picture fills the frame and the time is written in the white margin under it. Drop your own square pictures into the photos folder and it shows one at random, changing every minute.",
+      "description": "An instant-film print on your wrist: your favourite picture fills the frame and the time is written in the white margin under it. Drop your own pictures into the photos folder and it shows one at random, changing every minute.",
       "release_notes": "First release.",
       "tags": [
         "photo",
