@@ -124,7 +124,16 @@
       "type": "col",
       "gap": 10,
       "children": [
-        { "type": "settings_panel", "h": 636, "tab_position": "top", "tab_style": "pill", "layout": "list" }
+        {
+          "type": "row", "h": 48, "padding": 6, "gap": 10, "align": "center", "card": "surface", "border": "border", "radius": 24,
+          "children": [
+            { "type": "text", "text": "   Look", "size": 14, "color": "text" },
+            { "type": "spacer", "flex": 1 },
+            { "type": "button", "w": 126, "h": 36, "shape": "pill", "label": "Next colour", "on_click": "cycle_theme" },
+            { "type": "button", "w": 126, "h": 36, "shape": "pill", "label": "Next theme", "on_click": "sys:cycle_theme" }
+          ]
+        },
+        { "type": "settings_panel", "h": 578, "tab_position": "top", "tab_style": "pill", "layout": "list" }
       ]
     }
   }

@@ -121,7 +121,9 @@
             { "type": "button", "w": 110, "h": 40, "shape": "pill", "label": "Home", "on_click": "set_state:home" },
             { "type": "text", "text": "Settings", "size": 18, "color": "text" },
             { "type": "spacer", "flex": 1 },
-            { "type": "button", "w": 110, "h": 40, "shape": "pill", "label": "Colour", "on_click": "cycle_theme" },
+            { "type": "text", "text": "{time.hhmm}", "size": 16, "font": "mono", "color": "accent" },
+            { "type": "button", "w": 130, "h": 40, "shape": "pill", "label": "Next colour", "on_click": "cycle_theme" },
+            { "type": "button", "w": 130, "h": 40, "shape": "pill", "label": "Next theme", "on_click": "sys:cycle_theme" },
             { "type": "button", "w": 110, "h": 40, "shape": "pill", "label": "Apps", "on_click": "set_state:apps" }
           ]
         },

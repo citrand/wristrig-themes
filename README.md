@@ -12,13 +12,14 @@ Each theme is a single `theme.json` rendered by the WristRig core. No code runs 
 | `paper-slate/` | Paper Slate | Light theme. One flat sheet of warm paper, ink-coloured text, an editorial header and underlined tabs. |
 | `bento/` | Bento | Dark lunch-box home screen made of freely placed tiles: clock, batteries, favourites, now playing, notifications. Apps and Settings open from their own tiles. |
 | `pocket/` | Pocket | Tall phone-shaped panel in soft pastels, with a status line on top and a navigation bar at the bottom. |
+| `dial/` | Dial | Round night-sky watch face with battery rings. Apps and Settings open under it, or a floating tablet opens in front of you with the home screen, all apps and settings. |
 | `slim-bar/` | Slim Bar | A thin smoked-glass strip (clock, batteries, favourites). Apps and Settings drop down only when asked for. |
 
-All four need **WristRig 0.1.10 or later**: their settings view is sized for the five fixed tabs of
+All five need **WristRig 0.1.10 or later**: their settings view is sized for the five fixed tabs of
 the settings panel introduced in that version, and Bento uses free placement (0.1.7+).
 
-Every theme has several colour presets; switch them in VR with the theme's colour button or from
-the settings.
+Every theme has five colour presets. The settings view of each theme has a **Next colour** button
+to step through them and a **Next theme** button to step through the installed themes.
 
 ## Getting a theme into WristRig
 
@@ -32,7 +33,12 @@ The catalog of this repository is:
 https://raw.githubusercontent.com/citrand/wristrig-themes/main/registry.json
 ```
 
-**By hand.** Download `wristrig-theme-<id>.zip` from the
+**Straight from a checkout (to try a theme before it is released).** Copy the theme's folder,
+for example `bento/`, into the `themes` folder next to `wristrig.exe`, so that
+`themes/bento/theme.json` exists. Then pick it under Settings → Display → Theme, or step to it
+with a theme's **Next theme** button. If it is not in the list yet, restart WristRig.
+
+**By hand from a release.** Download `wristrig-theme-<id>.zip` from the
 [latest release](https://github.com/citrand/wristrig-themes/releases/latest), unpack it into a folder
 named `<id>` inside the `themes` folder next to `wristrig.exe` (so that
 `themes/<id>/theme.json` exists), then pick it under Settings → Display → Theme.

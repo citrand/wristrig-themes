@@ -10,7 +10,7 @@
   "min_wristrig_version": "0.1.10",
   "anchor": "top",
   "animation": { "transition_ms": 140, "hover_ms": 90 },
-  "canvas": { "width": 720, "height": 600, "transparent": true },
+  "canvas": { "width": 720, "height": 660, "transparent": true },
   "style": {
     "corner_radius": 10.0,
     "button_radius": 8.0,
@@ -117,6 +117,15 @@
       "type": "col",
       "gap": 10,
       "children": [
+        {
+          "type": "row", "h": 48, "padding": 6, "gap": 10, "align": "center", "card": "surface", "border": "border",
+          "children": [
+            { "type": "text", "text": "   Look", "size": 14, "color": "text" },
+            { "type": "spacer", "flex": 1 },
+            { "type": "button", "w": 126, "h": 36, "shape": "pill", "label": "Next colour", "on_click": "cycle_theme" },
+            { "type": "button", "w": 126, "h": 36, "shape": "pill", "label": "Next theme", "on_click": "sys:cycle_theme" }
+          ]
+        },
         { "type": "settings_panel", "h": 400, "tab_position": "top", "tab_style": "underline", "layout": "list" }
       ]
     }

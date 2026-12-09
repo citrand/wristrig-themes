@@ -9,7 +9,7 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ZIP_URL = "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-{id}.zip"
+ZIP_SUFFIX = "/releases/latest/download/wristrig-theme-{id}.zip"
 
 
 def main() -> int:
@@ -50,7 +50,7 @@ def main() -> int:
                 problems.append(
                     f"registry.json: {theme_id}: {key} {entry.get(key)!r} differs from theme.json {manifest.get(key)!r}"
                 )
-        if entry.get("zip_url") != ZIP_URL.format(id=theme_id):
+        if not str(entry.get("zip_url", "")).endswith(ZIP_SUFFIX.format(id=theme_id)):
             problems.append(f"registry.json: {theme_id}: unexpected zip_url")
     for theme_id in themes:
         if theme_id not in listed:

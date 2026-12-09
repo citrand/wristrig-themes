@@ -52,6 +52,19 @@
       "min_wristrig_version": "0.1.10",
       "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-slim-bar.zip",
       "sha256": ""
+    },
+    {
+      "kind": "theme",
+      "id": "dial",
+      "name": "Dial",
+      "version": "1.0.0",
+      "author": "citrand",
+      "description": "A round night-sky watch face with battery rings on your wrist. Apps and Settings open under it, or summon a floating tablet in front of you with your home screen, all apps and settings.",
+      "release_notes": "First release.",
+      "tags": ["watch", "round", "tablet"],
+      "min_wristrig_version": "0.1.10",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-dial.zip",
+      "sha256": ""
     }
   ]
 }
