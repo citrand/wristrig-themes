@@ -1,0 +1,134 @@
+{
+  "schema_version": 3,
+  "id": "flip",
+  "name": "Flip",
+  "version": "1.0.0",
+  "author": "WristRig Contributors",
+  "license": "MIT",
+  "description": "A leather watch strap with a brass flip clock: the time on two split cards, the date under them, and two engraved brass plates riveted to the strap that open your apps and the settings. The colour presets change the leather.",
+  "tags": ["wrist", "leather", "classic"],
+  "min_wristrig_version": "0.1.10",
+  "anchor": "top",
+  "animation": {"transition_ms": 200, "hover_ms": 100, "window_open": "scale_fade", "window_open_ms": 220, "window_close": "reverse", "easing": "in_out"},
+  "canvas": {"width": 720, "height": 200, "transparent": true},
+  "style": {"corner_radius": 8.0, "button_radius": 8.0, "glass_sheen": false, "toggle_style": "badge", "bg_color": "#f6efe0fa", "surface_color": "#ebe1caff", "border_color": "#7a5a2a80", "button_bg": "#7a5a2a1c", "button_hover_bg": "#fff2c060", "text_color": "#3a2a14ff", "muted_color": "#7d6a4cff", "success_color": "#3f7f4fff", "danger_color": "#b23a2aff"},
+  "floating_frame": {"card": "bg", "border": "border", "radius": 8.0, "padding": 14.0, "shadow": false, "close_button_shape": "rect", "default_width_meters": 0.42, "default_distance_meters": 0.65, "default_curvature": 0.05},
+  "default_state": "face",
+  "icon_style": "none",
+  "default_color": "tan",
+  "colors": {
+    "tan": {"label": "Tan", "accent": "#b0703aff"},
+    "oxblood": {"label": "Oxblood", "accent": "#7c2a2cff"},
+    "navy": {"label": "Navy", "accent": "#27406aff"},
+    "forest": {"label": "Forest", "accent": "#2f5a40ff"},
+    "black": {"label": "Black", "accent": "#2a2623ff"}
+  },
+  "root": {
+    "type": "col",
+    "padding": 0,
+    "children": [
+      {"type": "state_switch"}
+    ]
+  },
+  "states": {
+    "face": {
+      "type": "col",
+      "w": 720,
+      "h": 200,
+      "children": [
+        {"type": "col", "x": 0, "y": 40, "w": 720, "h": 120, "card": "accent", "border": "none", "radius": 10, "solid": true},
+        {"type": "image", "x": 0, "y": 40, "w": 720, "h": 120, "src": "strap.png"},
+        {"type": "image", "x": 195, "y": 0, "w": 330, "h": 200, "src": "case.png"},
+        {"type": "text", "x": 229, "y": 20, "w": 266, "text": "{time.hhmm}", "size": 104, "color": "#f4f1e8ff"},
+        {"type": "col", "x": 224, "y": 81, "w": 267, "h": 3, "card": "#050506ff", "border": "none", "radius": 0, "solid": true},
+        {"type": "text", "x": 229, "y": 148, "w": 132, "text": "{time.date}", "size": 18, "font": "mono", "color": "#d8d2c0ff"},
+        {"type": "text", "x": 372, "y": 148, "w": 120, "text": "HMD {vr.hmd_battery}", "size": 18, "font": "mono", "color": "#d8d2c0ff"},
+        {"type": "button", "x": 34, "y": 70, "w": 124, "h": 60, "borderless": true, "label": " ", "on_click": "toggle_window:apps"},
+        {"type": "button", "x": 522, "y": 70, "w": 124, "h": 60, "borderless": true, "label": " ", "on_click": "toggle_window:settings"}
+      ]
+    }
+  },
+  "windows": {
+    "apps": {
+      "width_meters": 0.5,
+      "distance_meters": 0.6,
+      "curvature": 0.04,
+      "canvas": {"width": 780, "height": 560, "transparent": true},
+      "default_state": "main",
+      "root": {
+        "type": "col",
+        "padding": 14,
+        "gap": 10,
+        "card": "bg",
+        "border": "border",
+        "radius": 10,
+        "children": [
+          {
+            "type": "row",
+            "h": 52,
+            "gap": 10,
+            "align": "center",
+            "children": [
+              {"type": "text", "w": 200, "text": " Apps", "size": 24},
+              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "accent"},
+              {"type": "spacer", "flex": 1},
+              {"type": "button", "w": 120, "h": 48, "shape": "rect", "font_size": 18, "label": "Close", "on_click": "close_window:apps"}
+            ]
+          },
+          {"type": "state_switch"}
+        ]
+      },
+      "states": {
+        "main": {
+          "type": "col",
+          "gap": 10,
+          "children": [
+            {"type": "widget_embed", "empty_text": "Turn on Media in Settings to get music buttons here."},
+            {"type": "widget_grid", "h": 216, "columns": 4, "rows": 2, "title": "Apps", "empty_text": "No apps turned on yet."},
+            {"type": "list", "h": 140, "title": "Notifications", "items_key": "notifications.items", "empty_text": "No notifications yet."}
+          ]
+        }
+      }
+    },
+    "settings": {
+      "width_meters": 0.5,
+      "distance_meters": 0.6,
+      "curvature": 0.04,
+      "canvas": {"width": 780, "height": 560, "transparent": true},
+      "default_state": "main",
+      "root": {
+        "type": "col",
+        "padding": 14,
+        "gap": 10,
+        "card": "bg",
+        "border": "border",
+        "radius": 10,
+        "children": [
+          {
+            "type": "row",
+            "h": 52,
+            "gap": 10,
+            "align": "center",
+            "children": [
+              {"type": "text", "w": 200, "text": " Settings", "size": 24},
+              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "accent"},
+              {"type": "spacer", "flex": 1},
+              {"type": "button", "w": 170, "h": 48, "shape": "rect", "font_size": 18, "label": "Next colour", "on_click": "cycle_theme"},
+              {"type": "button", "w": 120, "h": 48, "shape": "rect", "font_size": 18, "label": "Close", "on_click": "close_window:settings"}
+            ]
+          },
+          {"type": "state_switch"}
+        ]
+      },
+      "states": {
+        "main": {
+          "type": "col",
+          "gap": 10,
+          "children": [
+            {"type": "settings_panel", "h": 440, "tab_position": "left", "tab_style": "rect", "layout": "list"}
+          ]
+        }
+      }
+    }
+  }
+}

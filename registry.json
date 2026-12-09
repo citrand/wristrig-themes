@@ -3,53 +3,53 @@
   "themes": [
     {
       "kind": "theme",
-      "id": "band",
-      "name": "Band",
+      "id": "festival",
+      "name": "Festival",
       "version": "1.0.0",
       "author": "citrand",
-      "description": "A sports band for the wrist: a wide rubber strap with the time in huge digits, the headset battery as a ring and two big round buttons. Apps and settings open as floating windows so the strap stays clear.",
+      "description": "A festival wristband: a strip in a loud colour with the time printed on it in black, a tear-off tab that opens the settings and a plastic snap that opens your apps.",
       "release_notes": "First release.",
       "tags": [
         "wrist",
-        "sport",
-        "dark"
+        "print",
+        "bright"
       ],
       "min_wristrig_version": "0.1.10",
-      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-band.zip",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-festival.zip",
       "sha256": ""
     },
     {
       "kind": "theme",
-      "id": "cuff",
-      "name": "Cuff",
+      "id": "beads",
+      "name": "Beads",
       "version": "1.0.0",
       "author": "citrand",
-      "description": "A piece of jewellery for the wrist: a polished metal cuff with the time engraved in it and a cut stone at each end. The stones are the buttons; apps and settings open as floating windows.",
+      "description": "A handmade bead bracelet: letter tiles spell out the time between glossy beads, a little tag carries the date, and the two big beads at the ends open your apps and the settings.",
       "release_notes": "First release.",
       "tags": [
         "wrist",
-        "jewellery",
-        "light"
+        "cute",
+        "handmade"
       ],
       "min_wristrig_version": "0.1.10",
-      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-cuff.zip",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-beads.zip",
       "sha256": ""
     },
     {
       "kind": "theme",
-      "id": "gauge",
-      "name": "Gauge",
+      "id": "flip",
+      "name": "Flip",
       "version": "1.0.0",
       "author": "citrand",
-      "description": "A wrist instrument: a compact round face inside a knurled bezel, with the headset battery as the outer ring and both controllers as bars. Two wide keys under it open apps and settings as floating windows.",
+      "description": "A leather watch strap with a brass flip clock: the time on two split cards, the date under them, and two engraved brass plates riveted to the strap that open your apps and the settings. The colour presets change the leather.",
       "release_notes": "First release.",
       "tags": [
         "wrist",
-        "instrument",
-        "dark"
+        "leather",
+        "classic"
       ],
       "min_wristrig_version": "0.1.10",
-      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-gauge.zip",
+      "zip_url": "https://github.com/citrand/wristrig-themes/releases/latest/download/wristrig-theme-flip.zip",
       "sha256": ""
     },
     {

@@ -12,9 +12,9 @@ as well as colour.
 
 | Folder | Name | Made for | Who it is for |
 |---|---|---|---|
-| `band/` | Band | wrist | Sporty outfits and people who move a lot. A rubber sports band with the time in huge digits, the headset battery as a ring and two round buttons. |
-| `cuff/` | Cuff | wrist | Dresses and smart outfits. A polished metal cuff with the time engraved in it; the cut stones at both ends are the buttons. |
-| `gauge/` | Gauge | wrist | Techwear, military and sci-fi looks. A round instrument in a knurled bezel; the outer ring is the headset battery. |
+| `festival/` | Festival | wrist | Festivals, live shows and loud outfits. A wristband in a neon colour with the time printed on it in black; the tear-off tab opens the settings and the plastic snap opens your apps. |
+| `beads/` | Beads | wrist | Cute and handmade looks. Letter tiles spell the time between glossy beads, a small tag carries the date, and the big beads at both ends are the buttons. |
+| `flip/` | Flip | wrist | Classic and smart outfits. A leather strap with a brass flip clock and two engraved brass plates as buttons; the colour presets change the leather. |
 | `charm/` | Charm | wrist or world | Cute avatars and pastel outfits. A round charm trimmed with lace and a ribbon bow. |
 | `ticket/` | Ticket | world (wide enough for the wrist, but its small print is hard to read there) | Lovers of paper goods. A boarding-pass stub whose tear-off end holds the buttons; apps and settings print out below as a receipt. |
 | `instant/` | Instant | world, or held up in the hand | Anyone who wants to wear favourite pictures. An instant-photo print with the time written in the white margin. |
@@ -24,9 +24,10 @@ as well as colour.
 | `on-air/` | On Air | world or head | Streamers. A tally sign, stream and record buttons, scene switching and the session clock. Needs the OBS Remote app. |
 | `handheld/` | Handheld | world, or held in the hand | Retro-game fans. A chunky coloured shell with a pea-green LCD. |
 
-The three wrist themes are short and wide (or a compact face) with few, large targets, because
-they are read at arm's length at about 14 cm wide. Their apps and settings open as floating
-windows instead of crowding the face.
+The three wrist themes are short and wide with two large targets, because they are read at arm's
+length at about 14 cm wide. Their apps and settings open as floating windows instead of crowding
+the band. The fixed words printed on them ("APPS", "SETTINGS", "ALL ACCESS" and so on) are part of
+the pictures, drawn by `scripts/make_art.py` with fonts that ship with Windows.
 
 All of them need **WristRig 0.1.10 or later**: their settings view is sized for the five fixed tabs
 of the settings panel introduced in that version, and they use free placement (0.1.7+).

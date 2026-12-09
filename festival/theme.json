@@ -1,0 +1,132 @@
+{
+  "schema_version": 3,
+  "id": "festival",
+  "name": "Festival",
+  "version": "1.0.0",
+  "author": "WristRig Contributors",
+  "license": "MIT",
+  "description": "A festival wristband: a strip in a loud colour with the time printed on it in black, a tear-off tab that opens the settings and a plastic snap that opens your apps.",
+  "tags": ["wrist", "print", "bright"],
+  "min_wristrig_version": "0.1.10",
+  "anchor": "top",
+  "animation": {"transition_ms": 160, "hover_ms": 70, "window_open": "slide_down", "window_open_ms": 200, "window_close": "reverse", "easing": "out"},
+  "canvas": {"width": 720, "height": 170, "transparent": true},
+  "style": {"corner_radius": 4.0, "button_radius": 3.0, "glass_sheen": false, "toggle_style": "badge", "bg_color": "#fafaf6fa", "surface_color": "#eeeee8ff", "border_color": "#0e0e1066", "button_bg": "#0e0e1014", "button_hover_bg": "#0e0e1038", "text_color": "#0e0e10ff", "muted_color": "#55555cff", "success_color": "#1f9d55ff", "danger_color": "#d92d20ff"},
+  "floating_frame": {"card": "bg", "border": "border", "radius": 4.0, "padding": 14.0, "shadow": false, "close_button_shape": "rect", "default_width_meters": 0.42, "default_distance_meters": 0.65, "default_curvature": 0.05},
+  "default_state": "face",
+  "icon_style": "none",
+  "default_color": "pink",
+  "colors": {
+    "pink": {"label": "Hot Pink", "accent": "#ff3d8bff"},
+    "lime": {"label": "Lime", "accent": "#b6f032ff"},
+    "orange": {"label": "Orange", "accent": "#ff8a1fff"},
+    "aqua": {"label": "Aqua", "accent": "#2fd6e6ff"},
+    "yellow": {"label": "Yellow", "accent": "#ffe234ff"}
+  },
+  "root": {
+    "type": "col",
+    "padding": 0,
+    "children": [
+      {"type": "state_switch"}
+    ]
+  },
+  "states": {
+    "face": {
+      "type": "col",
+      "w": 720,
+      "h": 170,
+      "children": [
+        {"type": "col", "x": 0, "y": 25, "w": 640, "h": 120, "card": "accent", "border": "none", "radius": 3, "solid": true},
+        {"type": "image", "x": 0, "y": 0, "w": 720, "h": 170, "src": "print.png"},
+        {"type": "text", "x": 126, "y": 34, "w": 240, "text": "{time.hhmm}", "size": 92, "color": "#0e0e10ff"},
+        {"type": "text", "x": 384, "y": 62, "w": 130, "text": "{time.date}", "size": 20, "font": "mono", "color": "#0e0e10ff"},
+        {"type": "text", "x": 384, "y": 88, "w": 130, "text": "HMD {vr.hmd_battery}", "size": 20, "font": "mono", "color": "#0e0e10ff"},
+        {"type": "button", "x": 524, "y": 27, "w": 68, "h": 116, "borderless": true, "label": " ", "on_click": "toggle_window:settings"},
+        {"type": "button", "x": 594, "y": 27, "w": 116, "h": 116, "shape": "circle", "borderless": true, "label": " ", "on_click": "toggle_window:apps"}
+      ]
+    }
+  },
+  "windows": {
+    "apps": {
+      "width_meters": 0.5,
+      "distance_meters": 0.6,
+      "curvature": 0.04,
+      "canvas": {"width": 780, "height": 560, "transparent": true},
+      "default_state": "main",
+      "root": {
+        "type": "col",
+        "padding": 14,
+        "gap": 10,
+        "card": "bg",
+        "border": "#0e0e10ff",
+        "radius": 4,
+        "children": [
+          {
+            "type": "row",
+            "h": 52,
+            "gap": 10,
+            "align": "center",
+            "children": [
+              {"type": "text", "w": 200, "text": " APPS", "size": 24},
+              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "accent"},
+              {"type": "spacer", "flex": 1},
+              {"type": "button", "w": 120, "h": 48, "shape": "rect", "font_size": 18, "label": "CLOSE", "on_click": "close_window:apps"}
+            ]
+          },
+          {"type": "state_switch"}
+        ]
+      },
+      "states": {
+        "main": {
+          "type": "col",
+          "gap": 10,
+          "children": [
+            {"type": "widget_embed", "empty_text": "Turn on Media in Settings to get music buttons here."},
+            {"type": "widget_grid", "h": 216, "columns": 4, "rows": 2, "title": "APPS", "empty_text": "No apps turned on yet."},
+            {"type": "list", "h": 140, "title": "NOTIFICATIONS", "items_key": "notifications.items", "empty_text": "No notifications yet."}
+          ]
+        }
+      }
+    },
+    "settings": {
+      "width_meters": 0.5,
+      "distance_meters": 0.6,
+      "curvature": 0.04,
+      "canvas": {"width": 780, "height": 560, "transparent": true},
+      "default_state": "main",
+      "root": {
+        "type": "col",
+        "padding": 14,
+        "gap": 10,
+        "card": "bg",
+        "border": "#0e0e10ff",
+        "radius": 4,
+        "children": [
+          {
+            "type": "row",
+            "h": 52,
+            "gap": 10,
+            "align": "center",
+            "children": [
+              {"type": "text", "w": 200, "text": " SETTINGS", "size": 24},
+              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "accent"},
+              {"type": "spacer", "flex": 1},
+              {"type": "button", "w": 170, "h": 48, "shape": "rect", "font_size": 18, "label": "NEXT COLOUR", "on_click": "cycle_theme"},
+              {"type": "button", "w": 120, "h": 48, "shape": "rect", "font_size": 18, "label": "CLOSE", "on_click": "close_window:settings"}
+            ]
+          },
+          {"type": "state_switch"}
+        ]
+      },
+      "states": {
+        "main": {
+          "type": "col",
+          "gap": 10,
+          "children": [
+            {"type": "settings_panel", "h": 440, "tab_position": "top", "tab_style": "underline", "layout": "list"}
+          ]
+        }
+      }
+    }
+  }
+}

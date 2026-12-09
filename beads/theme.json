@@ -1,0 +1,154 @@
+{
+  "schema_version": 3,
+  "id": "beads",
+  "name": "Beads",
+  "version": "1.0.0",
+  "author": "WristRig Contributors",
+  "license": "MIT",
+  "description": "A handmade bead bracelet: letter tiles spell out the time between glossy beads, a little tag carries the date, and the two big beads at the ends open your apps and the settings.",
+  "tags": ["wrist", "cute", "handmade"],
+  "min_wristrig_version": "0.1.10",
+  "anchor": "top",
+  "animation": {"transition_ms": 220, "hover_ms": 120, "window_open": "pop", "window_open_ms": 240, "window_close": "reverse", "easing": "bounce"},
+  "canvas": {"width": 700, "height": 190, "transparent": true},
+  "style": {"corner_radius": 24.0, "button_radius": 22.0, "glass_sheen": false, "toggle_style": "pill", "bg_color": "#fffaf4fa", "surface_color": "#f7ecf2ff", "border_color": "#d9b56c99", "button_bg": "#ffffffff", "button_hover_bg": "#ffffff70", "text_color": "#2b2b36ff", "muted_color": "#8a6f8fff", "success_color": "#3fb489ff", "danger_color": "#e5637cff"},
+  "floating_frame": {"card": "bg", "border": "border", "radius": 24.0, "padding": 14.0, "shadow": false, "close_button_shape": "pill", "default_width_meters": 0.42, "default_distance_meters": 0.65, "default_curvature": 0.05},
+  "default_state": "face",
+  "icon_style": "none",
+  "default_color": "bubblegum",
+  "colors": {
+    "bubblegum": {"label": "Bubblegum", "accent": "#ff6fa5ff"},
+    "grape": {"label": "Grape", "accent": "#9a6cf0ff"},
+    "sky": {"label": "Sky", "accent": "#3fa9f5ff"},
+    "tangerine": {"label": "Tangerine", "accent": "#ff9838ff"},
+    "mint": {"label": "Mint", "accent": "#2fc4a0ff"}
+  },
+  "root": {
+    "type": "col",
+    "padding": 0,
+    "children": [
+      {"type": "state_switch"}
+    ]
+  },
+  "states": {
+    "face": {
+      "type": "col",
+      "w": 700,
+      "h": 190,
+      "children": [
+        {"type": "col", "x": 20, "y": 75, "w": 660, "h": 3, "card": "#9c7b5aff", "border": "none", "radius": 1, "solid": true},
+        {"type": "col", "x": 262, "y": 122, "w": 2, "h": 20, "card": "#9c7b5aff", "border": "none", "radius": 1, "solid": true},
+        {"type": "col", "x": 500, "y": 122, "w": 2, "h": 20, "card": "#9c7b5aff", "border": "none", "radius": 1, "solid": true},
+        {"type": "col", "x": 4, "y": 24, "w": 104, "h": 104, "card": "accent", "border": "none", "radius": 52, "solid": true},
+        {"type": "image", "x": 4, "y": 24, "w": 104, "h": 104, "src": "charm-apps.png"},
+        {"type": "col", "x": 114, "y": 53, "w": 46, "h": 46, "card": "#fff4ecff", "border": "none", "radius": 23, "solid": true},
+        {"type": "image", "x": 114, "y": 53, "w": 46, "h": 46, "src": "bead.png"},
+        {"type": "col", "x": 164, "y": 53, "w": 46, "h": 46, "card": "accent", "border": "none", "radius": 23, "solid": true},
+        {"type": "image", "x": 164, "y": 53, "w": 46, "h": 46, "src": "bead.png"},
+        {"type": "col", "x": 218, "y": 30, "w": 62, "h": 92, "card": "#fffdf8ff", "border": "none", "radius": 14, "solid": true},
+        {"type": "image", "x": 218, "y": 30, "w": 62, "h": 92, "src": "tile.png"},
+        {"type": "col", "x": 284, "y": 30, "w": 62, "h": 92, "card": "#fffdf8ff", "border": "none", "radius": 14, "solid": true},
+        {"type": "image", "x": 284, "y": 30, "w": 62, "h": 92, "src": "tile.png"},
+        {"type": "col", "x": 416, "y": 30, "w": 62, "h": 92, "card": "#fffdf8ff", "border": "none", "radius": 14, "solid": true},
+        {"type": "image", "x": 416, "y": 30, "w": 62, "h": 92, "src": "tile.png"},
+        {"type": "col", "x": 482, "y": 30, "w": 62, "h": 92, "card": "#fffdf8ff", "border": "none", "radius": 14, "solid": true},
+        {"type": "image", "x": 482, "y": 30, "w": 62, "h": 92, "src": "tile.png"},
+        {"type": "col", "x": 358, "y": 53, "w": 46, "h": 46, "card": "accent", "border": "none", "radius": 23, "solid": true},
+        {"type": "image", "x": 358, "y": 53, "w": 46, "h": 46, "src": "bead.png"},
+        {"type": "col", "x": 549, "y": 53, "w": 46, "h": 46, "card": "#fff4ecff", "border": "none", "radius": 23, "solid": true},
+        {"type": "image", "x": 549, "y": 53, "w": 46, "h": 46, "src": "bead.png"},
+        {"type": "col", "x": 594, "y": 24, "w": 104, "h": 104, "card": "accent", "border": "none", "radius": 52, "solid": true},
+        {"type": "image", "x": 594, "y": 24, "w": 104, "h": 104, "src": "charm-set.png"},
+        {"type": "text", "x": 216, "y": 20, "w": 340, "text": "{time.hhmm}", "size": 120, "font": "mono", "color": "#2b2b36ff"},
+        {"type": "col", "x": 226, "y": 140, "w": 310, "h": 44, "card": "#fffdf8ff", "border": "#d9b56cff", "radius": 10, "solid": true},
+        {"type": "text", "x": 240, "y": 151, "w": 140, "text": "{time.date}", "size": 20, "font": "mono", "color": "#2b2b36ff"},
+        {"type": "text", "x": 400, "y": 151, "w": 126, "text": "HMD {vr.hmd_battery}", "size": 20, "font": "mono", "color": "#8a6f8fff"},
+        {"type": "button", "x": 4, "y": 24, "w": 104, "h": 104, "shape": "circle", "borderless": true, "label": " ", "on_click": "toggle_window:apps"},
+        {"type": "button", "x": 594, "y": 24, "w": 104, "h": 104, "shape": "circle", "borderless": true, "label": " ", "on_click": "toggle_window:settings"}
+      ]
+    }
+  },
+  "windows": {
+    "apps": {
+      "width_meters": 0.5,
+      "distance_meters": 0.6,
+      "curvature": 0.04,
+      "canvas": {"width": 780, "height": 560, "transparent": true},
+      "default_state": "main",
+      "root": {
+        "type": "col",
+        "padding": 14,
+        "gap": 10,
+        "card": "bg",
+        "border": "border",
+        "radius": 26,
+        "children": [
+          {
+            "type": "row",
+            "h": 52,
+            "gap": 10,
+            "align": "center",
+            "children": [
+              {"type": "text", "w": 200, "text": " Apps", "size": 24},
+              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "accent"},
+              {"type": "spacer", "flex": 1},
+              {"type": "button", "w": 120, "h": 48, "shape": "pill", "font_size": 18, "label": "Close", "on_click": "close_window:apps"}
+            ]
+          },
+          {"type": "state_switch"}
+        ]
+      },
+      "states": {
+        "main": {
+          "type": "col",
+          "gap": 10,
+          "children": [
+            {"type": "widget_embed", "empty_text": "Turn on Media in Settings to get music buttons here."},
+            {"type": "widget_grid", "h": 216, "columns": 4, "rows": 2, "title": "Apps", "empty_text": "No apps turned on yet."},
+            {"type": "list", "h": 140, "title": "Notifications", "items_key": "notifications.items", "empty_text": "No notifications yet."}
+          ]
+        }
+      }
+    },
+    "settings": {
+      "width_meters": 0.5,
+      "distance_meters": 0.6,
+      "curvature": 0.04,
+      "canvas": {"width": 780, "height": 560, "transparent": true},
+      "default_state": "main",
+      "root": {
+        "type": "col",
+        "padding": 14,
+        "gap": 10,
+        "card": "bg",
+        "border": "border",
+        "radius": 26,
+        "children": [
+          {
+            "type": "row",
+            "h": 52,
+            "gap": 10,
+            "align": "center",
+            "children": [
+              {"type": "text", "w": 200, "text": " Settings", "size": 24},
+              {"type": "text", "w": 90, "text": "{time.hhmm}", "size": 22, "color": "accent"},
+              {"type": "spacer", "flex": 1},
+              {"type": "button", "w": 170, "h": 48, "shape": "pill", "font_size": 18, "label": "Next colour", "on_click": "cycle_theme"},
+              {"type": "button", "w": 120, "h": 48, "shape": "pill", "font_size": 18, "label": "Close", "on_click": "close_window:settings"}
+            ]
+          },
+          {"type": "state_switch"}
+        ]
+      },
+      "states": {
+        "main": {
+          "type": "col",
+          "gap": 10,
+          "children": [
+            {"type": "settings_panel", "h": 440, "tab_position": "top", "tab_style": "pill", "layout": "list"}
+          ]
+        }
+      }
+    }
+  }
+}
